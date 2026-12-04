@@ -275,6 +275,22 @@ const LIST = operation({
     name: 'items.query',
 });
 
+/** `LIST` with the cursor and the recurrence of Staff API. */
+const PAGED = operation({
+    method: 'GET',
+    path: '/api/items',
+    path_keys: [],
+    params: parameters({
+        q: string(),
+        offset: integer('UInt32'),
+        cursor: nullable(string()),
+        recurrence: integer('UInt32'),
+    }),
+    body: null,
+    response: array(Item),
+    name: 'items.paged',
+});
+
 /** A page of the list. `next` is the offset of the `Link` header, or no header. */
 function pageResponse(ids: readonly string[], next: number | null): Response {
     const response = jsonResponse(ids.map((id) => ({ id })));
@@ -332,6 +348,50 @@ describe('pages', () => {
     test('a link to this offset or an earlier one ends the pages, so a loop ends', async () => {
         const back = clientWith(async () => pageResponse(['a'], 4));
         const page = await call(LIST, { offset: 4 }, { client: back });
+        expect(page.ok && page.value.next()).toBeNull();
+    });
+
+    test('next() sends the cursor of the link in place of the offset', async () => {
+        const urls: string[] = [];
+        const client = clientWith(async (url) => {
+            urls.push(url);
+            const cursor = new URL(url).searchParams.get('cursor');
+            const response = jsonResponse([{ id: cursor ?? 'a' }]);
+            if (cursor === null)
+                response.headers.set('link', '</api/items/?q=lobby&cursor=b&limit=1>; rel="next"');
+            return response;
+        });
+        const first = await call(PAGED, { q: 'lobby', offset: 5 }, { client });
+        if (!first.ok) throw new Error('the first page is ok');
+        const second = await first.value.next();
+        expect(second?.ok && second.value.data.map((item) => item.id)).toEqual(['b']);
+        expect(urls[1]).toBe('https://placeos.test/api/items?q=lobby&cursor=b');
+        expect(second?.ok && second.value.next()).toBeNull();
+    });
+
+    test('next() moves through a recurring series at the same offset', async () => {
+        const urls: string[] = [];
+        const client = clientWith(async (url) => {
+            urls.push(url);
+            const response = jsonResponse([{ id: 'a' }]);
+            response.headers.set('link', '</api/items?offset=2&recurrence=3>; rel="next"');
+            return response;
+        });
+        const first = await call(PAGED, { offset: 2 }, { client });
+        if (!first.ok) throw new Error('the first page is ok');
+        const second = await first.value.next();
+        expect(urls[1]).toBe('https://placeos.test/api/items?offset=2&recurrence=3');
+        // The same link again goes back to this page, so the pages end.
+        expect(second?.ok && second.value.next()).toBeNull();
+    });
+
+    test('a cursor link to an operation without a cursor ends the pages', async () => {
+        const client = clientWith(async () => {
+            const response = jsonResponse([{ id: 'a' }]);
+            response.headers.set('link', '</api/items?cursor=b>; rel="next"');
+            return response;
+        });
+        const page = await call(LIST, {}, { client });
         expect(page.ok && page.value.next()).toBeNull();
     });
 

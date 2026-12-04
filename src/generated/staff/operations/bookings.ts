@@ -265,10 +265,22 @@ const BOOKED = /* @__PURE__ */ operation({
         /** the maximum number of bookings to inspect, defaults to 100000 */
         limit: /* @__PURE__ */ integer('Int32'),
         /**
-         * the number of bookings to skip, used for pagination (take the next value from the `Link`
-         * header)
+         * the number of bookings to skip, prefer following the `Link` header which pages with
+         * `cursor`.
+         * Ignored when `cursor` is set
          */
         offset: /* @__PURE__ */ integer('Int32'),
+        /**
+         * opaque position to continue listing from, used for pagination (take the next value from
+         * the
+         * `Link` header)
+         */
+        cursor: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /**
+         * position within the expanded recurring bookings, used for pagination (take the next value
+         * from the `Link` header)
+         */
+        recurrence: /* @__PURE__ */ integer('Int32'),
         /**
          * only include bookings with this permission level: PRIVATE, OPEN or PUBLIC. Ignored for
          * unauthenticated requests, which only see PUBLIC bookings
@@ -848,10 +860,17 @@ const QUERY = /* @__PURE__ */ operation({
         /** the maximum number of bookings to return, defaults to 100 */
         limit: /* @__PURE__ */ integer('Int32'),
         /**
-         * the number of bookings to skip, used for pagination (take the next value from the `Link`
-         * header)
+         * the number of bookings to skip, prefer following the `Link` header which pages with
+         * `cursor`.
+         * Ignored when `cursor` is set
          */
         offset: /* @__PURE__ */ integer('Int32'),
+        /**
+         * opaque position to continue listing from, used for pagination (take the next value from
+         * the
+         * `Link` header)
+         */
+        cursor: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /**
          * position within the expanded recurring bookings, used for pagination (take the next value
          * from the `Link` header)
