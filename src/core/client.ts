@@ -1,6 +1,6 @@
 import { assert, unreachable } from './assert.ts';
 import { scopedLog, type LogFunction } from './log.ts';
-import { pageInfo } from './pagination.ts';
+import { PAGE_KEYS, pageInfo } from './pagination.ts';
 import type { Result } from './result.ts';
 import {
     checkRequest,
@@ -235,10 +235,11 @@ export interface Reply<T> {
  */
 export interface PageReply<O, T> extends Reply<T> {
     /**
-     * Requests the next page: the same input with the `offset` of the `Link` header. Each field of
-     * `options` replaces that field of the request that gave this page, and the other fields stay,
-     * also `client` and `signal`. `null` on the last page, and
-     * when the offset does not move forward, so that a loop over the pages ends.
+     * Requests the next page: the same input with the position of the `Link` header (`offset`,
+     * `cursor` and `recurrence`). Each field of `options` replaces that field of the request that
+     * gave this page, and the other fields stay, also `client` and `signal`. `null` on the last
+     * page, and when the link goes back to this page or an earlier one, so that a loop over the
+     * pages ends.
      */
     next(options?: CallOptions): Promise<CallResult<O>> | null;
 }
@@ -390,7 +391,11 @@ function paged(operation: AnyOperation): boolean {
     return node.kind === 'object' && node.keys.has('offset');
 }
 
-/** The request of the next page, or `null` when the `Link` header has no offset after this one. */
+/**
+ * The request of the next page: the input with the position of the `Link` header (`offset`,
+ * `cursor` and `recurrence`) in place of its own. `null` when the link has no position, when the
+ * operation does not have its parameters, and when the position is this page or an earlier one.
+ */
 function nextPage(
     client: Client,
     operation: AnyOperation,
@@ -399,12 +404,30 @@ function nextPage(
     options: CallOptions,
 ): Promise<RawResult> | null {
     assert(isRecord(input), 'the input is an object');
-    const next_offset = pageInfo(headers).next_offset;
-    if (next_offset === null) return null;
-    const offset = typeof input['offset'] === 'number' ? input['offset'] : 0;
-    // A link back to this page or an earlier one would make a loop over the pages endless.
-    if (next_offset <= offset) return null;
-    return request(options.client ?? client, operation, { ...input, offset: next_offset }, options);
+    const node = operation.params.node;
+    assert(node.kind === 'object', 'the parameters are an object');
+    const position = pageInfo(headers).next_page;
+    if (position === null) return null;
+    const next: Record<string, unknown> = { ...input };
+    for (const key of PAGE_KEYS) {
+        delete next[key];
+        const value = position[key];
+        if (value === undefined) continue;
+        // An older client cannot send a parameter that the server added later.
+        if (!node.keys.has(key)) return null;
+        next[key] = value;
+    }
+    // A link back to this page or an earlier one would make a loop over the pages endless. A
+    // cursor is opaque, so only a link to the same cursor is found.
+    if (PAGE_KEYS.every((key) => next[key] === input[key])) return null;
+    if (position.cursor === undefined && input['cursor'] === undefined) {
+        const offset = typeof input['offset'] === 'number' ? input['offset'] : 0;
+        const recurrence = typeof input['recurrence'] === 'number' ? input['recurrence'] : 0;
+        const next_offset = position.offset ?? 0;
+        if (next_offset < offset) return null;
+        if (next_offset === offset && (position.recurrence ?? 0) <= recurrence) return null;
+    }
+    return request(options.client ?? client, operation, next, options);
 }
 
 async function send(

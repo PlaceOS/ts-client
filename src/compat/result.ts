@@ -40,11 +40,14 @@ export interface Page<T> {
     readonly data: T;
     /** The `X-Total-Count` header, or `0` without it, as in 6.x. */
     readonly total: number;
-    /** Give it as the `offset` of the next call. `null` on the last page. */
+    /**
+     * Give it as the `offset` of the next call. `null` on the last page, and when the server gives
+     * the next page with a `cursor`. `next` follows both.
+     */
     readonly next_offset: number | null;
     /**
      * Requests the next page, as in 6.x. `null` on the last page. The promise rejects on an error.
-     * The function gives `null` when the link does not move the offset forward.
+     * The function gives `null` when the link goes back to this page or an earlier one.
      */
     readonly next: (() => Promise<Page<T>> | null) | null;
 }
@@ -66,7 +69,7 @@ export function orThrowPage<T>(result: Result<PagedReply<T>, CallError>): Page<T
     const reply = result.value;
     const page = pageInfo(reply.headers);
     const next =
-        reply.next === undefined || page.next_offset === null
+        reply.next === undefined || page.next_page === null
             ? null
             : () => reply.next?.()?.then(orThrowPage) ?? null;
     return { data: reply.data, total: page.total ?? 0, next_offset: page.next_offset, next };

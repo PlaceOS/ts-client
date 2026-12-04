@@ -121,12 +121,13 @@ In a project without `strictNullChecks`, `if (!result.ok)` does not narrow the `
 ### Pages
 
 An operation with an `offset` parameter, such as `zones.query`, returns one page. To get the next
-page, call `next()` on the reply. It sends the same input again, with the offset from the `Link`
-header. On the last page, `next()` gives `null`:
+page, call `next()` on the reply. It sends the same input again, with the position from the
+`Link` header: `offset`, or `cursor` for `staff.bookings.query`, and `recurrence`. On the last page,
+`next()` gives `null`:
 
 ```ts
 let result = await zones.query({ limit: 100 });
-while (result.ok) {
+for (let page = 0; result.ok && page < 50; page++) {
     show(result.value.data);
     const next = result.value.next();
     if (next === null) break;
@@ -138,9 +139,12 @@ while (result.ok) {
   `history.query` and `staff.bookings.query`. The type of the reply shows if it has `next()`.
 - `next(options)` replaces each option that you give, such as `timeout_ms`. The options that you
   do not give stay as in the request that returned this page, also `client` and `signal`.
-- `next()` also gives `null` when the offset of the link does not move forward, so that a loop over
-  the pages always ends.
-- `pageInfo(result.value.headers)` gives the `total` (`X-Total-Count`) and the `next_offset`.
+- `next()` also gives `null` when the link goes back to this page or an earlier one. A `cursor` is
+  opaque, so for a cursor this only finds a link to the same cursor. Put a limit on the number of
+  pages in a loop.
+- `pageInfo(result.value.headers)` gives the `total` (`X-Total-Count`), the `next_offset` and the
+  `next_page` position. Staff API sends `X-Total-Count` only on the first page, and `next_offset` is
+  `null` when the link has a `cursor`.
 
 ### Timeouts and cancel
 
