@@ -11,7 +11,7 @@ import {
     type CallResult,
     type OperationInput,
 } from '../../core/client.ts';
-import { array, parameters, string } from '../../core/schema.ts';
+import { array, nullable, parameters, string } from '../../core/schema.ts';
 import { Broker } from '../schemas.ts';
 
 /**
@@ -30,7 +30,15 @@ const COLLECTION = /* @__PURE__ */ operation({
     method: 'GET',
     path: '/api/engine/v2/brokers',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: null,
     response: /* @__PURE__ */ array(Broker),
     name: 'brokers.collection',
@@ -52,7 +60,15 @@ const CREATE = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/brokers',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: Broker,
     response: Broker,
     name: 'brokers.create',
@@ -77,6 +93,13 @@ const DESTROY = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -104,6 +127,13 @@ const SHOW = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -131,6 +161,13 @@ const UPDATE = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),

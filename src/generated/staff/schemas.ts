@@ -104,6 +104,20 @@ export interface AssetType extends Output<typeof AssetTypeSchema> {}
 export interface AssetTypeInput extends Input<typeof AssetTypeSchema> {}
 export const AssetType: Schema<AssetType, AssetTypeInput> = AssetTypeSchema;
 
+const ControlSystemCameraFeedSchema = /* @__PURE__ */ object(
+    {
+        name: /* @__PURE__ */ string(),
+        url: /* @__PURE__ */ string(),
+    },
+    ['name', 'url'],
+);
+export interface ControlSystemCameraFeed extends Output<typeof ControlSystemCameraFeedSchema> {}
+export interface ControlSystemCameraFeedInput extends Input<typeof ControlSystemCameraFeedSchema> {}
+export const ControlSystemCameraFeed: Schema<
+    ControlSystemCameraFeed,
+    ControlSystemCameraFeedInput
+> = ControlSystemCameraFeedSchema;
+
 const ControlSystemSchema = /* @__PURE__ */ object(
     {
         /** Unix time in seconds. */
@@ -124,9 +138,11 @@ const ControlSystemSchema = /* @__PURE__ */ object(
         approval: /* @__PURE__ */ nullable(/* @__PURE__ */ boolean()),
         images: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
         security_groups: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         timezone: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         support_url: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         timetable_url: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        camera_feeds: /* @__PURE__ */ nullable(/* @__PURE__ */ array(ControlSystemCameraFeed)),
         camera_snapshot_urls: /* @__PURE__ */ nullable(
             /* @__PURE__ */ array(/* @__PURE__ */ string()),
         ),
@@ -775,6 +791,7 @@ const ZoneSchema = /* @__PURE__ */ object(
         triggers: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
         images: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
         playlists: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         place_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         parent_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         remove_triggers: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
@@ -1396,6 +1413,7 @@ const SpacesSpaceEventSchema = /* @__PURE__ */ object(
         event_end: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
         all_day: /* @__PURE__ */ boolean(),
         private: /* @__PURE__ */ boolean(),
+        status: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     },
     ['event_start', 'all_day', 'private'],
 );
@@ -1415,6 +1433,7 @@ const SpacesSpaceScheduleSchema = /* @__PURE__ */ object(
         period_end: /* @__PURE__ */ integer(),
         events: /* @__PURE__ */ nullable(/* @__PURE__ */ array(SpacesSpaceEvent)),
         events_error: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        events_from_cache: /* @__PURE__ */ nullable(/* @__PURE__ */ boolean()),
     },
     ['space', 'zones', 'timezone', 'period_start', 'period_end'],
 );

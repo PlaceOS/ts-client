@@ -39,6 +39,13 @@ const CANCEL = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -63,7 +70,15 @@ const CAPABILITIES = /* @__PURE__ */ operation({
     method: 'GET',
     path: '/api/engine/v2/maps/ai/capabilities',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: null,
     response: MapAiCapabilities,
     name: 'map_ai.capabilities',
@@ -85,7 +100,15 @@ const EDIT = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/maps/ai/edit',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: MapAiEditParams,
     response: MapAiJobResponse,
     name: 'map_ai.edit',
@@ -115,6 +138,13 @@ const INDEX_JOBS = /* @__PURE__ */ operation({
         /** map_edit; another kind lists that kind instead */
         kind: /* @__PURE__ */ string(),
         limit: /* @__PURE__ */ integer('Int32'),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(MapAiJobResponse),
@@ -124,8 +154,7 @@ const INDEX_JOBS = /* @__PURE__ */ operation({
 /**
  * Record what the person did with the answer: which ops were applied or.
  *
- * record what the person did with the answer: which ops were applied or rejected and why, and the
- * upload the saved map became
+ * rejected and why, and the upload the saved map became
  *
  * `POST /api/engine/v2/maps/ai/jobs/{id}/resolve`
  */
@@ -143,6 +172,13 @@ const RESOLVE = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -174,6 +210,13 @@ const SHOW_JOB = /* @__PURE__ */ operation({
             wait: /* @__PURE__ */ integer('Int32'),
             /** the version the caller already has */
             since: /* @__PURE__ */ nullable(/* @__PURE__ */ integer('Int32')),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -203,6 +246,13 @@ const USAGE = /* @__PURE__ */ operation({
         from: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
         /** unix seconds, defaults to now */
         to: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(SignageAiJobUsageRow),

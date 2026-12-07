@@ -78,8 +78,7 @@ const CATERING = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ union([/* @__PURE__ */ integer(), /* @__PURE__ */ string()]),
             /**
              * the id of the visitor's booking, optional for guest access tokens which default to
-             * the
-             * booking the token was issued for, otherwise required
+             * the booking the token was issued for, otherwise required
              */
             booking_id: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
         },
@@ -112,8 +111,7 @@ const CATERING_DESTROY = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ union([/* @__PURE__ */ integer(), /* @__PURE__ */ string()]),
             /**
              * the id of the visitor's booking, optional for guest access tokens which default to
-             * the
-             * booking the token was issued for, otherwise required
+             * the booking the token was issued for, otherwise required
              */
             booking_id: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
         },
@@ -146,8 +144,7 @@ const CATERING_MENU = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ union([/* @__PURE__ */ integer(), /* @__PURE__ */ string()]),
             /**
              * the id of the visitor's booking, optional for guest access tokens which default to
-             * the
-             * booking the token was issued for, otherwise required
+             * the booking the token was issued for, otherwise required
              */
             booking_id: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
         },
@@ -180,8 +177,7 @@ const CATERING_UPDATE = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ union([/* @__PURE__ */ integer(), /* @__PURE__ */ string()]),
             /**
              * the id of the visitor's booking, optional for guest access tokens which default to
-             * the
-             * booking the token was issued for, otherwise required
+             * the booking the token was issued for, otherwise required
              */
             booking_id: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
         },
@@ -307,8 +303,7 @@ const QUERY = /* @__PURE__ */ operation({
         calendars: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /**
          * [deprecated] a comma separated list of zone ids, filters bookings and selects the rooms
-         * whose
-         * events are searched
+         * whose events are searched
          */
         zone_ids: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** [deprecated] a comma separated list of room system ids whose events are searched */

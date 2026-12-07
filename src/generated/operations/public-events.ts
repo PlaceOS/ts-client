@@ -17,8 +17,6 @@ import { PublicEventsRegistrationRequest, PublicEventsTokenRequest } from '../sc
 /**
  * Issues a short-lived guest JWT after verifying the reCAPTCHA challenge.
  *
- * Issues a short-lived guest JWT after verifying the reCAPTCHA challenge.
- *
  * The resulting token is scoped to the requested public system and grants: - read access to the
  * cached `:public_events` driver status - the ability to call `register_attendee` via the
  * `/register` route
@@ -42,6 +40,13 @@ const GUEST_TOKEN = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             system_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['system_id'],
     ),
@@ -51,8 +56,6 @@ const GUEST_TOKEN = /* @__PURE__ */ operation({
 });
 
 /**
- * Returns the cached list of public events for the given system.
- *
  * Returns the cached list of public events for the given system.
  *
  * Reads the `:public_events` status key directly from Redis — no live driver round-trip is made.
@@ -79,9 +82,8 @@ const QUERY = /* @__PURE__ */ operation({
             system_id: /* @__PURE__ */ string(),
             /**
              * filters results by the given text: a record matches when any word matches its
-             * searchable
-             * fields as a whole word, and the last word also matches as a prefix (search as you
-             * type)
+             * searchable fields as a whole word, and the last word also matches as a prefix (search
+             * as you type)
              */
             q: /* @__PURE__ */ string(),
             /** the maximum number of results to return */
@@ -92,6 +94,13 @@ const QUERY = /* @__PURE__ */ operation({
             ref: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /** deprecated, ignored — search covers the resource's indexed fields */
             fields: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['system_id'],
     ),
@@ -101,8 +110,6 @@ const QUERY = /* @__PURE__ */ operation({
 });
 
 /**
- * Registers an external attendee for a public calendar event.
- *
  * Registers an external attendee for a public calendar event.
  *
  * Delegates to the `register_attendee(event_id, name, email)` function on the PublicEvents driver.
@@ -126,6 +133,13 @@ const REGISTER = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             system_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['system_id'],
     ),

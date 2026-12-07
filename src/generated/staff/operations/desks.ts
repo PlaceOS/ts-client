@@ -94,14 +94,12 @@ const NEARBY = /* @__PURE__ */ operation({
         email: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /**
          * period start as a unix epoch in seconds, defaults to now, or to the start of the
-         * colleague's
-         * desk booking
+         * colleague's desk booking
          */
         period_start: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
         /**
          * period end as a unix epoch in seconds, defaults to the end of the day, or of the
-         * colleague's
-         * desk booking
+         * colleague's desk booking
          */
         period_end: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
         /** the maximum number of desks to return, up to 100 */
@@ -142,9 +140,8 @@ const QUERY = /* @__PURE__ */ operation({
             period_end: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
             /**
              * filters results by the given text: a record matches when any word matches its
-             * searchable
-             * fields as a whole word, and the last word also matches as a prefix (search as you
-             * type)
+             * searchable fields as a whole word, and the last word also matches as a prefix (search
+             * as you type)
              */
             q: /* @__PURE__ */ string(),
             /** the maximum number of results to return */

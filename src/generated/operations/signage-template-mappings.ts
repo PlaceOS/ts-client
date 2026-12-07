@@ -18,9 +18,9 @@ import { SignageTemplateSystemTemplate } from '../schemas.ts';
 /**
  * Apply a template to a display (control system) or a zone — exactly one.
  *
- * apply a template to a display (control system) or a zone — exactly one of the two. A mapping
- * without a schedule is the default template for the pairing (at most one); scheduled mappings show
- * the template during the schedule. Requires Create permission on the template's groups.
+ * of the two. A mapping without a schedule is the default template for the pairing (at most one);
+ * scheduled mappings show the template during the schedule. Requires Create permission on the
+ * template's groups.
  *
  * `POST /api/engine/v2/signage/template_mappings`
  */
@@ -35,7 +35,15 @@ const CREATE = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/signage/template_mappings',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: SignageTemplateSystemTemplate,
     response: SignageTemplateSystemTemplate,
     name: 'signage_template_mappings.create',
@@ -60,6 +68,13 @@ const DESTROY = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -71,10 +86,9 @@ const DESTROY = /* @__PURE__ */ operation({
 /**
  * List the template mappings in the current authority — what templates.
  *
- * list the template mappings in the current authority — what templates are applied to which
- * displays and zones. Filtering by display also returns the mappings on the zones that display
- * belongs to. Non-admin callers see only mappings of templates linked to groups they hold Read on,
- * or applied to displays / zones they can view.
+ * are applied to which displays and zones. Filtering by display also returns the mappings on the
+ * zones that display belongs to. Non-admin callers see only mappings of templates linked to groups
+ * they hold Read on, or applied to displays / zones they can view.
  *
  * `GET /api/engine/v2/signage/template_mappings`
  */
@@ -92,8 +106,7 @@ const QUERY = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters({
         /**
          * filter to mappings applied to this display (control system id), including those applied
-         * to
-         * the zones it belongs to
+         * to the zones it belongs to
          */
         control_system_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** filter to mappings applied to this zone */
@@ -111,6 +124,13 @@ const QUERY = /* @__PURE__ */ operation({
         ref: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** deprecated, ignored — search covers the resource's indexed fields */
         fields: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(SignageTemplateSystemTemplate),
@@ -120,7 +140,7 @@ const QUERY = /* @__PURE__ */ operation({
 /**
  * Return the details of a template mapping, including the applied.
  *
- * return the details of a template mapping, including the applied template and its background media
+ * template and its background media
  *
  * `GET /api/engine/v2/signage/template_mappings/{id}`
  */
@@ -138,6 +158,13 @@ const SHOW = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -149,9 +176,8 @@ const SHOW = /* @__PURE__ */ operation({
 /**
  * Update the schedule of a template mapping. Only the schedule can be.
  *
- * update the schedule of a template mapping. Only the schedule can be changed — apply a template
- * elsewhere by removing the mapping and creating a new one. An explicit `"schedule": null` clears
- * the schedule, making this mapping the default for its pairing.
+ * changed — apply a template elsewhere by removing the mapping and creating a new one. An explicit
+ * `"schedule": null` clears the schedule, making this mapping the default for its pairing.
  *
  * `PATCH /api/engine/v2/signage/template_mappings/{id}`
  */
@@ -169,6 +195,13 @@ const UPDATE = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),

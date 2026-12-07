@@ -88,8 +88,7 @@ const QUERY = /* @__PURE__ */ operation({
         category_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /**
          * limits asset_count to assets whose zone_id is this zone id; does not filter the asset
-         * types
-         * returned
+         * types returned
          */
         zone_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),

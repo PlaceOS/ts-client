@@ -17,9 +17,8 @@ import { ControlSystem, GuestParticipant, KickReason, WebRtcRoomDetails } from '
 /**
  * This route provides guest access to an anonymous chat room.
  *
- * this route provides guest access to an anonymous chat room the guest participant details will be
- * forwarded to any listening systems additional fields provided as part of the guest post will also
- * be forwarded
+ * the guest participant details will be forwarded to any listening systems additional fields
+ * provided as part of the guest post will also be forwarded
  *
  * `POST /api/engine/v2/webrtc/guest_entry/{system_id}`
  */
@@ -38,6 +37,13 @@ const GUEST_ENTRY = /* @__PURE__ */ operation({
         {
             /** either a system id or a unique permalink */
             system_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['system_id'],
     ),
@@ -49,8 +55,7 @@ const GUEST_ENTRY = /* @__PURE__ */ operation({
 /**
  * Guest users should call this route when ending a call gracefully.
  *
- * Guest users should call this route when ending a call gracefully it will remove the
- * authentication token and close any open websockets
+ * it will remove the authentication token and close any open websockets
  *
  * `POST /api/engine/v2/webrtc/guest/exit`
  */
@@ -65,7 +70,15 @@ const GUEST_EXIT = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/webrtc/guest/exit',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: null,
     response: 'text',
     name: 'web_rtc.guestExit',
@@ -74,8 +87,8 @@ const GUEST_EXIT = /* @__PURE__ */ operation({
 /**
  * Call ended for the user.
  *
- * Call ended for the user similar to guest exit without the token expiration other members of the
- * call will stop communicating with them
+ * similar to guest exit without the token expiration other members of the call will stop
+ * communicating with them
  *
  * `POST /api/engine/v2/webrtc/kick/{user_id}/{session_id}`
  */
@@ -94,6 +107,13 @@ const KICK_USER = /* @__PURE__ */ operation({
         {
             user_id: /* @__PURE__ */ string(),
             session_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['user_id', 'session_id'],
     ),
@@ -121,6 +141,13 @@ const MEMBERS = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             session_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['session_id'],
     ),
@@ -132,8 +159,7 @@ const MEMBERS = /* @__PURE__ */ operation({
 /**
  * This route provides the details of a public chat room.
  *
- * this route provides the details of a public chat room it takes either the system `id` or `code`
- * for a more friendly lookup
+ * it takes either the system `id` or `code` for a more friendly lookup
  *
  * `GET /api/engine/v2/webrtc/room/{system_id}`
  */
@@ -152,6 +178,13 @@ const PUBLIC_ROOM = /* @__PURE__ */ operation({
         {
             /** either a system id or a unique permalink */
             system_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['system_id'],
     ),
@@ -190,6 +223,13 @@ const QUERY = /* @__PURE__ */ operation({
         ref: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** deprecated, ignored — search covers the resource's indexed fields */
         fields: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(ControlSystem),
@@ -199,8 +239,7 @@ const QUERY = /* @__PURE__ */ operation({
 /**
  * For authorised users to move people from one chat to another.
  *
- * for authorised users to move people from one chat to another the body can be used to pass any
- * custom connection details
+ * the body can be used to pass any custom connection details
  *
  * `POST /api/engine/v2/webrtc/transfer/{user_id}/{session_id}`
  */
@@ -219,6 +258,13 @@ const TRANSFER_GUEST = /* @__PURE__ */ operation({
         {
             user_id: /* @__PURE__ */ string(),
             session_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['user_id', 'session_id'],
     ),
@@ -230,8 +276,7 @@ const TRANSFER_GUEST = /* @__PURE__ */ operation({
 /**
  * For authorised users to move people from one chat to another.
  *
- * for authorised users to move people from one chat to another the body can be used to pass any
- * custom connection details
+ * the body can be used to pass any custom connection details
  *
  * `POST /api/engine/v2/webrtc/transfer/{user_id}`
  */
@@ -249,6 +294,13 @@ const TRANSFER_GUEST_WITHOUT_SESSION_ID = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             user_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['user_id'],
     ),

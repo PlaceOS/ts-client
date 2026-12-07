@@ -18,8 +18,7 @@ import { MqttMqttAcl } from '../schemas.ts';
  * Sends a form with the following params: topic, clientid, acc (1: read, 2: write, 3: readwrite, 4:
  * subscribe).
  *
- * Sends a form with the following params: topic, clientid, acc (1: read, 2: write, 3: readwrite, 4:
- * subscribe) example payload: acc=4&clientid=clientId-NwsUNfV30&topic=%2A
+ * example payload: acc=4&clientid=clientId-NwsUNfV30&topic=%2A
  *
  * `POST /api/engine/v2/mqtt/access`
  */
@@ -40,6 +39,13 @@ const MQTT_ACCESS = /* @__PURE__ */ operation({
             /** access level required */
             acc: MqttMqttAcl,
             clientid: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['topic', 'acc'],
     ),
@@ -51,8 +57,7 @@ const MQTT_ACCESS = /* @__PURE__ */ operation({
 /**
  * For MQTT JWT access: https://github.com/iegomez/mosquitto-go-auth#remote-mode.
  *
- * For MQTT JWT access: https://github.com/iegomez/mosquitto-go-auth#remote-mode jwt_response_mode:
- * status, jwt_params_mode: form
+ * jwt_response_mode: status, jwt_params_mode: form
  *
  * `POST /api/engine/v2/mqtt/user`
  */
@@ -67,7 +72,15 @@ const MQTT_USER = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/mqtt/user',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: null,
     response: 'text',
     name: 'mqtt.mqttUser',

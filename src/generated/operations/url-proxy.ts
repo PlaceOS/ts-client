@@ -11,13 +11,12 @@ import {
     type CallResult,
     type OperationInput,
 } from '../../core/client.ts';
-import { parameters, string } from '../../core/schema.ts';
+import { nullable, parameters, string } from '../../core/schema.ts';
 
 /**
  * Proxy the request to the provided URL, forwarding request headers.
  *
- * proxy the request to the provided URL, forwarding request headers and streaming the remote
- * content back to the client
+ * and streaming the remote content back to the client
  *
  * `GET /api/engine/v2/proxy`
  */
@@ -36,6 +35,13 @@ const PROXY = /* @__PURE__ */ operation({
         {
             /** the fully qualified URL to be proxied */
             url: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['url'],
     ),

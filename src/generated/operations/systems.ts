@@ -23,6 +23,7 @@ import {
 } from '../../core/schema.ts';
 import {
     ControlSystem,
+    ImagePayload,
     MetadataInterface,
     Settings,
     SystemsFunctionDetails,
@@ -49,6 +50,13 @@ const ADD_MODULE = /* @__PURE__ */ operation({
         {
             sys_id: /* @__PURE__ */ string(),
             module_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['sys_id', 'module_id'],
     ),
@@ -58,7 +66,48 @@ const ADD_MODULE = /* @__PURE__ */ operation({
 });
 
 /**
- * Adds a new system.
+ * Fetches a JPEG or PNG snapshot from the first camera feed with this exact name.
+ *
+ * `GET /api/engine/v2/systems/{sys_id}/camera/{name}`
+ */
+export function camera(
+    input: OperationInput<typeof CAMERA>,
+    options?: CallOptions,
+): Promise<CallResult<typeof CAMERA>> {
+    return call(CAMERA, input, options);
+}
+
+const CAMERA = /* @__PURE__ */ operation({
+    method: 'GET',
+    path: '/api/engine/v2/systems/{sys_id}/camera/{name}',
+    path_keys: ['sys_id', 'name'],
+    params: /* @__PURE__ */ parameters(
+        {
+            sys_id: /* @__PURE__ */ string(),
+            /**
+             * the exact camera feed name from the system's camera_feeds. Use %20 or + for a space
+             * and %2B for a literal plus.
+             */
+            name: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        },
+        ['sys_id', 'name'],
+    ),
+    body: null,
+    response: /* @__PURE__ */ nullable(ImagePayload),
+    name: 'systems.camera',
+});
+
+/**
+ * Adds a new system. The system belongs to its zones' organisation, or.
+ *
+ * the caller's when the zones are unowned.
  *
  * `POST /api/engine/v2/systems`
  */
@@ -73,7 +122,15 @@ const CREATE = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/systems',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: ControlSystem,
     response: ControlSystem,
     name: 'systems.create',
@@ -98,6 +155,13 @@ const DESTROY = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             sys_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['sys_id'],
     ),
@@ -129,6 +193,13 @@ const EXECUTE = /* @__PURE__ */ operation({
             module_slug: /* @__PURE__ */ string(),
             /** the method to execute on the module */
             method: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['sys_id', 'module_slug', 'method'],
     ),
@@ -157,6 +228,13 @@ const FIND_BY_EMAIL = /* @__PURE__ */ operation({
         {
             /** comma seperated list of emails */
             in: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['in'],
     ),
@@ -168,7 +246,7 @@ const FIND_BY_EMAIL = /* @__PURE__ */ operation({
 /**
  * Lists functions available on the driver.
  *
- * Lists functions available on the driver Filters higher privilege functions.
+ * Filters higher privilege functions.
  *
  * `GET /api/engine/v2/systems/{sys_id}/functions/{module_slug}`
  */
@@ -188,6 +266,13 @@ const FUNCTIONS = /* @__PURE__ */ operation({
             sys_id: /* @__PURE__ */ string(),
             /** the combined module class and index, index is optional and defaults to 1 */
             module_slug: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['sys_id', 'module_slug'],
     ),
@@ -216,6 +301,13 @@ const METADATA = /* @__PURE__ */ operation({
         {
             sys_id: /* @__PURE__ */ string(),
             name: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['sys_id'],
     ),
@@ -257,8 +349,7 @@ const QUERY = /* @__PURE__ */ operation({
         zone_id: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
         /**
          * return systems anchored by this group's GroupZone rows; non-support callers must have
-         * Read on
-         * the group
+         * Read on the group
          */
         group_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /**
@@ -270,6 +361,8 @@ const QUERY = /* @__PURE__ */ operation({
         public: /* @__PURE__ */ nullable(/* @__PURE__ */ boolean()),
         /** return systems which are signage */
         signage: /* @__PURE__ */ nullable(/* @__PURE__ */ boolean()),
+        /** only rows owned by this organisation (must be within reach) */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /**
          * filters results by the given text: a record matches when any word matches its searchable
          * fields as a whole word, and the last word also matches as a prefix (search as you type)
@@ -283,6 +376,8 @@ const QUERY = /* @__PURE__ */ operation({
         ref: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** deprecated, ignored — search covers the resource's indexed fields */
         fields: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(ControlSystem),
@@ -309,6 +404,13 @@ const REMOVE_MODULE = /* @__PURE__ */ operation({
         {
             sys_id: /* @__PURE__ */ string(),
             module_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['sys_id', 'module_id'],
     ),
@@ -336,6 +438,13 @@ const SETTINGS = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             sys_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['sys_id'],
     ),
@@ -365,6 +474,13 @@ const SHOW = /* @__PURE__ */ operation({
             sys_id: /* @__PURE__ */ string(),
             /** return the system with the zone, module and driver information collected */
             complete: /* @__PURE__ */ boolean(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['sys_id'],
     ),
@@ -394,6 +510,13 @@ const START = /* @__PURE__ */ operation({
             sys_id: /* @__PURE__ */ string(),
             /** start modules that only occur in the selected system */
             single_occurrence: /* @__PURE__ */ boolean(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['sys_id'],
     ),
@@ -423,6 +546,13 @@ const STATE = /* @__PURE__ */ operation({
             sys_id: /* @__PURE__ */ string(),
             /** the combined module class and index, index is optional and defaults to 1 */
             module_slug: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['sys_id', 'module_slug'],
     ),
@@ -434,8 +564,7 @@ const STATE = /* @__PURE__ */ operation({
 /**
  * Returns the state lookup for a given key on a module.
  *
- * Returns the state lookup for a given key on a module. Subscribe to the resource to be notified
- * when the value changes
+ * Subscribe to the resource to be notified when the value changes
  *
  * `GET /api/engine/v2/systems/{sys_id}/{module_slug}/{key}`
  */
@@ -457,6 +586,13 @@ const STATE_LOOKUP = /* @__PURE__ */ operation({
             module_slug: /* @__PURE__ */ string(),
             /** the status key we are interested in */
             key: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['sys_id', 'module_slug', 'key'],
     ),
@@ -486,6 +622,13 @@ const STOP = /* @__PURE__ */ operation({
             sys_id: /* @__PURE__ */ string(),
             /** stop modules that only occur in the selected system */
             single_occurrence: /* @__PURE__ */ boolean(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['sys_id'],
     ),
@@ -513,6 +656,13 @@ const SYS_ZONES = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             sys_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['sys_id'],
     ),
@@ -540,6 +690,13 @@ const TYPES = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             sys_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['sys_id'],
     ),
@@ -569,10 +726,16 @@ const UPDATE = /* @__PURE__ */ operation({
             sys_id: /* @__PURE__ */ string(),
             /**
              * must be provided to prevent overwriting newer config with old, in the case where
-             * multiple
-             * people might be editing a system
+             * multiple people might be editing a system
              */
             version: /* @__PURE__ */ integer('Int32'),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['sys_id', 'version'],
     ),

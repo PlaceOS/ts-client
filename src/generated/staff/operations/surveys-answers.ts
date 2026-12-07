@@ -57,14 +57,12 @@ const QUERY = /* @__PURE__ */ operation({
         survey_id: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
         /**
          * only return answers created at or after this time, as a unix timestamp in seconds
-         * (defaults
-         * to 0)
+         * (defaults to 0)
          */
         created_after: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
         /**
          * only return answers created at or before this time, as a unix timestamp in seconds
-         * (defaults
-         * to now)
+         * (defaults to now)
          */
         created_before: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
     }),

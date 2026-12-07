@@ -40,6 +40,13 @@ const CANCEL = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -64,7 +71,15 @@ const CAPABILITIES = /* @__PURE__ */ operation({
     method: 'GET',
     path: '/api/engine/v2/signage/ai/capabilities',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: null,
     response: SignageAiCapabilities,
     name: 'signage_ai.capabilities',
@@ -89,6 +104,13 @@ const CLAIM = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -113,7 +135,15 @@ const EDIT = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/signage/ai/edit',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: SignageAiEditParams,
     response: SignageAiJobResponse,
     name: 'signage_ai.edit',
@@ -135,7 +165,15 @@ const GENERATE = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/signage/ai/generate',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: SignageAiGenerateParams,
     response: SignageAiJobResponse,
     name: 'signage_ai.generate',
@@ -163,6 +201,13 @@ const INDEX_JOBS = /* @__PURE__ */ operation({
         limit: /* @__PURE__ */ integer('Int32'),
         /** generate, edit or map_edit; the image kinds when left out */
         kind: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(SignageAiJobResponse),
@@ -192,6 +237,13 @@ const SHOW_JOB = /* @__PURE__ */ operation({
             wait: /* @__PURE__ */ integer('Int32'),
             /** the version the caller already has */
             since: /* @__PURE__ */ nullable(/* @__PURE__ */ integer('Int32')),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -221,6 +273,13 @@ const USAGE = /* @__PURE__ */ operation({
         from: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
         /** unix seconds, defaults to now */
         to: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(SignageAiJobUsageRow),

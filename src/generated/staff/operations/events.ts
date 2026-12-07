@@ -62,8 +62,7 @@ const ADD_ATTENDEE = /* @__PURE__ */ operation({
             calendar: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /**
              * (office365 only) when true, existing attendees are also emailed about the change,
-             * otherwise
-             * only the new attendee is notified
+             * otherwise only the new attendee is notified
              */
             notify_existing_attendees: /* @__PURE__ */ boolean(),
         },
@@ -208,8 +207,7 @@ const CLASHING_ASSETS = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters({
         /**
          * return the system if it is available instead of clashes, requires `system_id` on the
-         * event,
-         * defaults to false
+         * event, defaults to false
          */
         return_available: /* @__PURE__ */ boolean(),
         /**
@@ -272,8 +270,7 @@ const DECLINE = /* @__PURE__ */ operation({
             system_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /**
              * calendar the event is on, defaults to the current user's calendar; the user needs
-             * write
-             * access to it
+             * write access to it
              */
             calendar: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /** set to `false` to prevent attendees being notified, defaults to true */
@@ -350,8 +347,7 @@ const DESTROY = /* @__PURE__ */ operation({
             system_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /**
              * calendar the event is on, defaults to the current user's calendar; the user needs
-             * write
-             * access to it
+             * write access to it
              */
             calendar: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /** set to `false` to prevent attendees being notified, defaults to true */
@@ -538,8 +534,7 @@ const GUEST_CHECKIN = /* @__PURE__ */ operation({
             system_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /**
              * calendar to look the event up on, defaults to the room's resource calendar; the user
-             * needs
-             * write access to it
+             * needs write access to it
              */
             calendar: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /** `true` to check in (default), `false` to check out */
@@ -719,8 +714,7 @@ const PATCH_METADATA = /* @__PURE__ */ operation({
             system_id: /* @__PURE__ */ string(),
             /**
              * calendar to look the event up on when metadata doesn't exist yet, defaults to the
-             * room's
-             * resource calendar
+             * room's resource calendar
              */
             calendar: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /** the event's ical uid, an alternative lookup for when the event id doesn't match */
@@ -775,8 +769,7 @@ const QUERY = /* @__PURE__ */ operation({
             zone_ids: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /**
              * comma separated list of room (system) ids, events are listed from each room's
-             * resource
-             * calendar
+             * resource calendar
              */
             system_ids: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /** include cancelled events, defaults to false */
@@ -785,16 +778,13 @@ const QUERY = /* @__PURE__ */ operation({
             ical_uid: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /**
              * optional advanced search filter in Microsoft Graph (Azure AD) OData filter syntax,
-             * passed to
-             * the calendar provider
+             * passed to the calendar provider
              */
             filter: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /**
              * how to respond to calendar errors: `notify` (default) returns 206 with
-             * X-Calendar-Errors
-             * headers, `limit` returns 429 if any calendar was rate limited, `all` returns 500 on
-             * any
-             * calendar error
+             * X-Calendar-Errors headers, `limit` returns 429 if any calendar was rate limited,
+             * `all` returns 500 on any calendar error
              */
             strict: EventsStrict,
         },
@@ -859,8 +849,7 @@ const REPLACE_METADATA = /* @__PURE__ */ operation({
             system_id: /* @__PURE__ */ string(),
             /**
              * calendar to look the event up on when metadata doesn't exist yet, defaults to the
-             * room's
-             * resource calendar
+             * room's resource calendar
              */
             calendar: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /** the event's ical uid, an alternative lookup for when the event id doesn't match */
@@ -935,22 +924,19 @@ const UPDATE = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             /**
              * the room (system) id the event is currently booked in, its resource calendar is
-             * searched when
-             * `calendar` isn't provided and its metadata is updated
+             * searched when `calendar` isn't provided and its metadata is updated
              */
             system_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /**
              * the calendar the event id belongs to, defaults to the current user's calendar; the
-             * user needs
-             * write access to it
+             * user needs write access to it
              */
             calendar: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /**
              * (office365 only) set to false when the only change is adding attendees, so that
-             * existing
-             * attendees aren't notified by email. Warning: while false, only the attendee changes
-             * are
-             * propagated to the provider - any other edits in the request body are ignored
+             * existing attendees aren't notified by email. Warning: while false, only the attendee
+             * changes are propagated to the provider - any other edits in the request body are
+             * ignored
              */
             notify_existing_attendees: /* @__PURE__ */ boolean(),
         },

@@ -11,7 +11,7 @@ import {
     type CallResult,
     type OperationInput,
 } from '../../core/client.ts';
-import { array, parameters, string, union } from '../../core/schema.ts';
+import { array, nullable, parameters, string, union } from '../../core/schema.ts';
 import { BuildMonitorCancelStatus, BuildMonitorTaskStatus, State } from '../schemas.ts';
 
 /** `DELETE /api/engine/v2/build/cancel/{job}` */
@@ -30,6 +30,13 @@ const CANCEL = /* @__PURE__ */ operation({
         {
             /** ID of previously submitted compilation job */
             job: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['job'],
     ),
@@ -56,6 +63,13 @@ const MONITOR = /* @__PURE__ */ operation({
          * 'pending'
          */
         state: State,
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ union([

@@ -48,6 +48,13 @@ const APPROVE_MEDIA = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -59,8 +66,7 @@ const APPROVE_MEDIA = /* @__PURE__ */ operation({
 /**
  * List the users who can approve playlists for a group (those with the.
  *
- * list the users who can approve playlists for a group (those with the Approve or Manage
- * permission), climbing to the nearest ancestor group that has approvers.
+ * Approve or Manage permission), climbing to the nearest ancestor group that has approvers.
  *
  * `GET /api/engine/v2/signage/playlists/approvers`
  */
@@ -79,6 +85,13 @@ const APPROVERS = /* @__PURE__ */ operation({
         {
             /** group to find approvers for */
             group_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['group_id'],
     ),
@@ -90,10 +103,9 @@ const APPROVERS = /* @__PURE__ */ operation({
 /**
  * Add a new media playlist. Non-admin callers must supply `group_id`.
  *
- * add a new media playlist. Non-admin callers must supply `group_id` and hold Create permission on
- * that group — the playlist is auto-linked to the group via a GroupPlaylist junction row so the
- * creator can see it immediately. Admin/support callers may omit `group_id`, in which case the
- * playlist is created unlinked (admin-only visibility).
+ * and hold Create permission on that group — the playlist is auto-linked to the group via a
+ * GroupPlaylist junction row so the creator can see it immediately. Admin/support callers may omit
+ * `group_id`, in which case the playlist is created unlinked (admin-only visibility).
  *
  * `POST /api/engine/v2/signage/playlists`
  */
@@ -111,6 +123,13 @@ const CREATE = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters({
         /** group id to auto-link the new playlist to (required for non-admin callers) */
         group_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: Playlist,
     response: Playlist,
@@ -120,9 +139,9 @@ const CREATE = /* @__PURE__ */ operation({
 /**
  * Remove a media playlist from the library. With `group_id` the playlist.
  *
- * remove a media playlist from the library. With `group_id` the playlist is unlinked from that
- * group (its `GroupPlaylist` row is removed) and remains available to any other groups it is shared
- * with; when that was its last group link the playlist itself is deleted so nothing is orphaned.
+ * is unlinked from that group (its `GroupPlaylist` row is removed) and remains available to any
+ * other groups it is shared with; when that was its last group link the playlist itself is deleted
+ * so nothing is orphaned.
  *
  * `DELETE /api/engine/v2/signage/playlists/{id}`
  */
@@ -142,10 +161,16 @@ const DESTROY = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             /**
              * remove the playlist from this group instead of deleting it outright (caller needs
-             * Delete or
-             * Manage on the group); the playlist is deleted if no group links remain
+             * Delete or Manage on the group); the playlist is deleted if no group links remain
              */
             group_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -157,11 +182,10 @@ const DESTROY = /* @__PURE__ */ operation({
 /**
  * List the change history of the playlist, newest first: changes to its.
  *
- * list the change history of the playlist, newest first: changes to its settings (`playlists`),
- * approved revisions of its media (`playlist_revisions`, with the full revision in `snapshot`) and,
- * for distribution playlists, changes to its item schedules (`playlist_item_schedules`). Only who
- * made each change is returned in `context`, request details such as IP addresses are left to the
- * admin history API
+ * settings (`playlists`), approved revisions of its media (`playlist_revisions`, with the full
+ * revision in `snapshot`) and, for distribution playlists, changes to its item schedules
+ * (`playlist_item_schedules`). Only who made each change is returned in `context`, request details
+ * such as IP addresses are left to the admin history API
  *
  * `GET /api/engine/v2/signage/playlists/{id}/history`
  */
@@ -201,6 +225,13 @@ const HISTORY = /* @__PURE__ */ operation({
             limit: /* @__PURE__ */ integer('Int32'),
             /** the starting offset of the result set, used to implement pagination */
             offset: /* @__PURE__ */ integer('Int32'),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -228,6 +259,13 @@ const MEDIA = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -256,6 +294,13 @@ const MEDIA_REVISIONS = /* @__PURE__ */ operation({
         {
             id: /* @__PURE__ */ string(),
             limit: /* @__PURE__ */ integer('Int32'),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -266,8 +311,6 @@ const MEDIA_REVISIONS = /* @__PURE__ */ operation({
 
 /**
  * List media playlists in the current authority.
- *
- * list media playlists in the current authority.
  *
  * Non-admin callers see only playlists linked to groups they're a member of (direct or transitive).
  * Pass `group_id=...` to scope to a specific group by default (caller must have Read on that
@@ -299,6 +342,13 @@ const QUERY = /* @__PURE__ */ operation({
         ref: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** deprecated, ignored — search covers the resource's indexed fields */
         fields: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(Playlist),
@@ -308,9 +358,8 @@ const QUERY = /* @__PURE__ */ operation({
 /**
  * Request approval for the current playlist's media. Notifies the group's.
  *
- * request approval for the current playlist's media. Notifies the group's approvers (or a specific
- * `approver_id`) by queuing a PendingMail for the signage mailer. Any member of the group (or a
- * parent group) may request.
+ * approvers (or a specific `approver_id`) by queuing a PendingMail for the signage mailer. Any
+ * member of the group (or a parent group) may request.
  *
  * `POST /api/engine/v2/signage/playlists/{id}/media/request_approval`
  */
@@ -332,6 +381,13 @@ const REQUEST_APPROVAL = /* @__PURE__ */ operation({
             group_id: /* @__PURE__ */ string(),
             /** notify only this approver (must have approve or manage permission in the group) */
             approver_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id', 'group_id'],
     ),
@@ -359,6 +415,13 @@ const SCHEDULE_MEDIA = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -370,9 +433,8 @@ const SCHEDULE_MEDIA = /* @__PURE__ */ operation({
 /**
  * Share one or more playlists into another signage group via.
  *
- * Share one or more playlists into another signage group via `GroupPlaylist` junctions. Existing
- * junctions are preserved (no duplicates); the response separates newly-created links from ones
- * that were already in place.
+ * `GroupPlaylist` junctions. Existing junctions are preserved (no duplicates); the response
+ * separates newly-created links from ones that were already in place.
  *
  * Permissions: - sys_admin / support: any signage group in the caller's authority. - regular user:
  * must hold Share or Manage on the target group, and must have Read on each playlist they're trying
@@ -399,6 +461,13 @@ const SHARE = /* @__PURE__ */ operation({
             items: /* @__PURE__ */ array(/* @__PURE__ */ string()),
             /** target group id (must participate in the 'signage' subsystem) */
             to: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['items', 'to'],
     ),
@@ -416,7 +485,7 @@ const SHARE = /* @__PURE__ */ operation({
 /**
  * Return the details of the requested media playlist, including the.
  *
- * return the details of the requested media playlist, including the groups it has been shared with
+ * groups it has been shared with
  *
  * `GET /api/engine/v2/signage/playlists/{id}`
  */
@@ -434,6 +503,13 @@ const SHOW = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -461,6 +537,13 @@ const UPDATE = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -488,6 +571,13 @@ const UPDATE_MEDIA = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -512,6 +602,13 @@ const UPDATE_SCHEDULE = /* @__PURE__ */ operation({
         {
             id: /* @__PURE__ */ string(),
             item_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id', 'item_id'],
     ),

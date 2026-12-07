@@ -25,8 +25,6 @@ import { MetadataChildren, MetadataInterface, MetadataRename } from '../schemas.
 /**
  * Fetch metadata with a specific name for multiple resources.
  *
- * Fetch metadata with a specific name for multiple resources
- *
  * Allows bulk retrieval of metadata across multiple parent entities
  *
  * `GET /api/engine/v2/metadata/{name}/bulk`
@@ -48,6 +46,13 @@ const BULK_FETCH = /* @__PURE__ */ operation({
             name: /* @__PURE__ */ string(),
             /** comma-separated list of parent IDs (zones, systems, users, etc.) */
             parent_ids: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['name', 'parent_ids'],
     ),
@@ -58,8 +63,6 @@ const BULK_FETCH = /* @__PURE__ */ operation({
 
 /**
  * Fetch metadata for Zone children.
- *
- * Fetch metadata for Zone children
  *
  * Filter for a specific metadata by name via `name` param. Includes the parent metadata by default
  * via `include_parent` param.
@@ -85,6 +88,13 @@ const CHILDREN_METADATA = /* @__PURE__ */ operation({
             include_parent: /* @__PURE__ */ boolean(),
             /** filter for a particular metadata key */
             name: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -115,6 +125,13 @@ const DESTROY = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             /** the name of the metadata key */
             name: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id', 'name'],
     ),
@@ -149,6 +166,13 @@ const HISTORY = /* @__PURE__ */ operation({
             limit: /* @__PURE__ */ integer('Int32'),
             /** the starting offset of the result set. Used to implement pagination */
             offset: /* @__PURE__ */ integer('Int32'),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -160,8 +184,7 @@ const HISTORY = /* @__PURE__ */ operation({
 /**
  * Update only the keys provided on the selected metadata.
  *
- * update only the keys provided on the selected metadata udpates are signalled on the
- * `placeos/metadata/changed` channel
+ * udpates are signalled on the `placeos/metadata/changed` channel
  *
  * `PATCH /api/engine/v2/metadata/{id}`
  */
@@ -180,6 +203,13 @@ const MERGE = /* @__PURE__ */ operation({
         {
             /** the parent id of the metadata to be updated */
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -191,7 +221,7 @@ const MERGE = /* @__PURE__ */ operation({
 /**
  * Rename a metadata field.
  *
- * rename a metadata field udpates are signalled on the `placeos/metadata/changed` channel
+ * udpates are signalled on the `placeos/metadata/changed` channel
  *
  * `PATCH /api/engine/v2/metadata/{id}/name`
  */
@@ -210,6 +240,13 @@ const RENAME = /* @__PURE__ */ operation({
         {
             /** the parent id of the metadata to be renamed */
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -220,8 +257,6 @@ const RENAME = /* @__PURE__ */ operation({
 
 /**
  * Fetch metadata for a model.
- *
- * Fetch metadata for a model
  *
  * Filter for a specific metadata by name via `name` param
  *
@@ -244,6 +279,13 @@ const SHOW = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             /** the name of the metadata key */
             name: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -255,8 +297,7 @@ const SHOW = /* @__PURE__ */ operation({
 /**
  * Replace the metadata with this new metadata.
  *
- * replace the metadata with this new metadata udpates are signalled on the
- * `placeos/metadata/changed` channel
+ * udpates are signalled on the `placeos/metadata/changed` channel
  *
  * `PUT /api/engine/v2/metadata/{id}`
  */
@@ -275,6 +316,13 @@ const UPDATE = /* @__PURE__ */ operation({
         {
             /** the parent id of the metadata to be replaced */
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),

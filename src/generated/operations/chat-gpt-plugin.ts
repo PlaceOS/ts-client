@@ -11,7 +11,16 @@ import {
     type CallResult,
     type OperationInput,
 } from '../../core/client.ts';
-import { array, json, object, parameters, record, string, union } from '../../core/schema.ts';
+import {
+    array,
+    json,
+    nullable,
+    object,
+    parameters,
+    record,
+    string,
+    union,
+} from '../../core/schema.ts';
 import { ChatGptPluginDetails } from '../schemas.ts';
 
 /**
@@ -39,6 +48,13 @@ const CALL_FUNCTION = /* @__PURE__ */ operation({
             capability_id: /* @__PURE__ */ string(),
             /** The name of the function to call */
             function_name: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['system_id', 'capability_id', 'function_name'],
     ),
@@ -81,6 +97,13 @@ const CAPABILITIES = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             system_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['system_id'],
     ),
@@ -111,6 +134,13 @@ const FUNCTION_SCHEMA = /* @__PURE__ */ operation({
             system_id: /* @__PURE__ */ string(),
             /** The ID of the capability, exactly as provided in the capability list */
             capability_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['system_id', 'capability_id'],
     ),

@@ -48,7 +48,15 @@ const CREATE = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/users',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: /* @__PURE__ */ json(),
     response: /* @__PURE__ */ union([
         UserAdminMetadataResponse,
@@ -75,7 +83,15 @@ const CURRENT = /* @__PURE__ */ operation({
     method: 'GET',
     path: '/api/engine/v2/users/current',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: null,
     response: UserAdminMetadataResponse,
     name: 'users.current',
@@ -84,7 +100,7 @@ const CURRENT = /* @__PURE__ */ operation({
 /**
  * Removes the saved resource token of a user.
  *
- * removes the saved resource token of a user a new one can be obtained via SSO authentication
+ * a new one can be obtained via SSO authentication
  *
  * `DELETE /api/engine/v2/users/{id}/resource_token`
  */
@@ -103,6 +119,13 @@ const DELETE_RESOURCE_TOKEN = /* @__PURE__ */ operation({
         {
             /** the id of the user */
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -132,6 +155,13 @@ const DESTROY = /* @__PURE__ */ operation({
             /** the id of the user */
             id: /* @__PURE__ */ string(),
             force_removal: /* @__PURE__ */ boolean(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -160,6 +190,13 @@ const GROUPS = /* @__PURE__ */ operation({
         {
             /** the user emails whos group membership we are interested */
             emails: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['emails'],
     ),
@@ -190,6 +227,13 @@ const METADATA = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             /** filter metadata by a particular entry */
             name: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -222,6 +266,11 @@ const QUERY = /* @__PURE__ */ operation({
         /** admin users can view other domains, ignored for other users */
         authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /**
+         * admin users can list the users of every domain owned by this organisation (must be within
+         * reach)
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /**
          * filters results by the given text: a record matches when any word matches its searchable
          * fields as a whole word, and the last word also matches as a prefix (search as you type)
          */
@@ -250,9 +299,8 @@ const QUERY = /* @__PURE__ */ operation({
 /**
  * Obtain a token to the current users SSO resources.
  *
- * Obtain a token to the current users SSO resources this token is used for delegated access to
- * things like MS Graph API or Google API in the context of the user we only make this token
- * available to the current user (admin users don't have access)
+ * this token is used for delegated access to things like MS Graph API or Google API in the context
+ * of the user we only make this token available to the current user (admin users don't have access)
  *
  * `POST /api/engine/v2/users/resource_token`
  */
@@ -267,7 +315,15 @@ const RESOURCE_TOKEN = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/users/resource_token',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: null,
     response: UserResourceToken,
     name: 'users.resourceToken',
@@ -293,6 +349,13 @@ const REVIVE = /* @__PURE__ */ operation({
         {
             /** the id of the user */
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -304,8 +367,8 @@ const REVIVE = /* @__PURE__ */ operation({
 /**
  * Search User metadata with provided JSON Path query.
  *
- * Search User metadata with provided JSON Path query. query need to follow JSONPath query
- * expression as described in https://www.ietf.org/archive/id/draft-ietf-jsonpath-base-14.html
+ * query need to follow JSONPath query expression as described in
+ * https://www.ietf.org/archive/id/draft-ietf-jsonpath-base-14.html
  *
  * `GET /api/engine/v2/users/metadata/search`
  */
@@ -328,6 +391,13 @@ const SEARCH = /* @__PURE__ */ operation({
             limit: /* @__PURE__ */ integer('Int32'),
             /** the starting offset of the result set. Used to implement pagination */
             offset: /* @__PURE__ */ integer('Int32'),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['filter'],
     ),
@@ -365,6 +435,13 @@ const SHOW = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             /** include user metadata in the response */
             include_metadata: /* @__PURE__ */ boolean(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -398,6 +475,13 @@ const UPDATE = /* @__PURE__ */ operation({
         {
             /** the id of the user */
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -414,8 +498,7 @@ const UPDATE = /* @__PURE__ */ operation({
 /**
  * Obtain a token to the specified users SSO resources.
  *
- * Obtain a token to the specified users SSO resources requires the PlaceOS 'users' scope to be
- * specified explicity for access
+ * requires the PlaceOS 'users' scope to be specified explicity for access
  *
  * `POST /api/engine/v2/users/{id}/resource_token`
  */
@@ -434,6 +517,13 @@ const USER_RESOURCE_TOKEN = /* @__PURE__ */ operation({
         {
             /** the id of the user */
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),

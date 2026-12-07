@@ -192,8 +192,7 @@ const SHOW = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             /**
              * period start as a unix epoch in seconds, defaults to the start of today in the
-             * space's
-             * timezone
+             * space's timezone
              */
             period_start: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
             /**
