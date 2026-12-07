@@ -418,9 +418,9 @@ function nextPage(
         next[key] = value;
     }
     // A link back to this page or an earlier one would make a loop over the pages endless. A
-    // cursor is opaque, so only a link to the same cursor is found.
+    // cursor is opaque, so only a link to the same cursor is found. A `null` cursor is no cursor.
     if (PAGE_KEYS.every((key) => next[key] === input[key])) return null;
-    if (position.cursor === undefined && input['cursor'] === undefined) {
+    if (position.cursor === undefined && (input['cursor'] ?? null) === null) {
         const offset = typeof input['offset'] === 'number' ? input['offset'] : 0;
         const recurrence = typeof input['recurrence'] === 'number' ? input['recurrence'] : 0;
         const next_offset = position.offset ?? 0;

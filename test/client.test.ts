@@ -351,6 +351,14 @@ describe('pages', () => {
         expect(page.ok && page.value.next()).toBeNull();
     });
 
+    test('with a null cursor, a link to this offset or an earlier one ends the pages', async () => {
+        for (const link_offset of [0, 4]) {
+            const client = clientWith(async () => pageResponse(['a'], link_offset));
+            const page = await call(PAGED, { offset: 4, cursor: null }, { client });
+            expect(page.ok && page.value.next()).toBeNull();
+        }
+    });
+
     test('next() sends the cursor of the link in place of the offset', async () => {
         const urls: string[] = [];
         const client = clientWith(async (url) => {
