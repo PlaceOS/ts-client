@@ -97,14 +97,18 @@ const SECONDS_FIELDS: ReadonlyMap<string, readonly string[]> = new Map([
 const STRING_TIME_FIELDS: ReadonlyMap<string, readonly string[]> = new Map([
     ['PlaceOS.Api.BuildMonitor.TaskStatus', ['timestamp']],
     ['PlaceOS.Api.ChatGPT.Plugin.Details', ['current_time']],
+    ['PlaceOS.Api.Grants.GrantBody', ['expires_at']],
     ['PlaceOS.Api.Groups.Invitations.InvitationCreatePayload', ['expires_at']],
     ['PlaceOS.Api.MicrosoftNotification.ChangeNotification', ['subscriptionExpirationDateTime']],
     ['PlaceOS.Api.Root.SourceResyncStatus', ['started_at', 'finished_at']],
     ['PlaceOS.Api.Uploads.UploadInfo', ['cache_modified']],
+    ['PlaceOS.Model.Grant', [...TIMESTAMPS, 'expires_at']],
     ['PlaceOS.Model.Group', TIMESTAMPS],
     ['PlaceOS.Model.GroupInvitation', [...TIMESTAMPS, 'expires_at']],
     ['PlaceOS.Model.GroupUser', TIMESTAMPS],
     ['PlaceOS.Model.GroupZone', TIMESTAMPS],
+    ['PlaceOS.Model.Organisation', TIMESTAMPS],
+    ['PlaceOS.Model.Partner', TIMESTAMPS],
     ['PlaceOS.Model.PendingMail', [...TIMESTAMPS, 'send_at', 'expiry', 'sent_at', 'rejected_at']],
     ['PlaceOS.Model.SignageTemplate', TIMESTAMPS],
     ['PlaceOS.Model.SignageTemplate.SystemTemplate', TIMESTAMPS],
@@ -255,6 +259,14 @@ const TYPE_ALIASES: ReadonlyMap<string, string> = new Map([
     ['MetadataInterface', 'Metadata'],
     ['Shortener', 'ShortUrl'],
     ['SignageTemplateSystemTemplate', 'SignageTemplateMapping'],
+]);
+
+/**
+ * Type names for schemas whose name from the server code is a core name. `Grant` of the core is
+ * how the application logs in, so the model `Grant`, a permission of a user, is `AccessGrant`.
+ */
+const SCHEMA_TYPE_NAMES: ReadonlyMap<string, string> = new Map([
+    ['PlaceOS.Model.Grant', 'AccessGrant'],
 ]);
 
 /**
@@ -1273,6 +1285,8 @@ function isNamedSchema(spec_name: string): boolean {
 
 /** `PlaceOS.Model.Playlist.Item` becomes `PlaylistItem`. Acronyms become words: `UserJwt`. */
 function schemaTypeName(spec_name: string): string {
+    const renamed = SCHEMA_TYPE_NAMES.get(spec_name);
+    if (renamed !== undefined) return renamed;
     let name = spec_name;
     for (const prefix of ['PlaceOS.Model.', 'PlaceOS.Api.', 'PlaceOS.Core.Client.', 'PlaceOS.']) {
         if (name.startsWith(prefix)) {
@@ -1347,27 +1361,55 @@ function markPure(code: string): string {
 }
 
 /**
- * Wraps the comment lines that are longer than the line width. The formatter can indent a comment
- * more than `docComment` knew, and it does not wrap comments.
+ * Wraps the comments that have a line longer than the line width. The formatter can indent a
+ * comment more than `docComment` knew, and it does not wrap comments. Each paragraph of such a
+ * comment wraps again at its real indent, so that no word stays alone on a line.
  */
 function wrapLongComments(code: string): string {
+    const input = code.split('\n');
     const output: string[] = [];
-    for (const line of code.split('\n')) {
-        if (line.length <= LINE_WIDTH_MAX) {
+    for (let index = 0; index < input.length; index += 1) {
+        const line = input[index] ?? '';
+        const single = /^(\s*)\/\*\* (.*) \*\/$/.exec(line);
+        if (single !== null) {
+            if (line.length <= LINE_WIDTH_MAX) output.push(line);
+            else output.push(...rewrapComment(single[1] ?? '', [single[2] ?? '']));
+            continue;
+        }
+        const open = /^(\s*)\/\*\*$/.exec(line);
+        if (open === null) {
+            assert(line.length <= LINE_WIDTH_MAX, `a long generated line is a comment: ${line}`);
             output.push(line);
             continue;
         }
-        const single = /^(\s*)\/\*\* (.*) \*\/$/.exec(line);
-        const inner = /^(\s*) \* (.*)$/.exec(line);
-        const match = single ?? inner;
-        assert(match !== null, `a long generated line is a comment: ${line}`);
-        const indent = match[1] ?? '';
-        const lines = wrapWords(match[2] ?? '', LINE_WIDTH_MAX - indent.length - 3);
-        if (single !== null) output.push(`${indent}/**`);
-        for (const text of lines) output.push(`${indent} * ${text}`);
-        if (single !== null) output.push(`${indent} */`);
+        // A comment block: its lines up to ` */`. The loop ends at the end of the code.
+        const indent = open[1] ?? '';
+        const block: string[] = [];
+        let end = index + 1;
+        for (; end < input.length && input[end] !== `${indent} */`; end += 1) {
+            const inner = new RegExp(`^${indent} \\*(?: (.*))?$`).exec(input[end] ?? '');
+            assert(inner !== null, `a line of a comment block is a comment: ${input[end]}`);
+            block.push(inner[1] ?? '');
+        }
+        assert(end < input.length, 'a comment block ends');
+        const long = input.slice(index, end + 1).some((text) => text.length > LINE_WIDTH_MAX);
+        if (long) output.push(...rewrapComment(indent, block));
+        else output.push(...input.slice(index, end + 1));
+        index = end;
     }
     return output.join('\n');
+}
+
+/** A comment block of the lines of text, wrapped to the line width at `indent`. */
+function rewrapComment(indent: string, lines: readonly string[]): string[] {
+    const width = LINE_WIDTH_MAX - indent.length - 3;
+    const paragraphs = lines.join('\n').split(/\n\s*\n/);
+    const wrapped = paragraphs.flatMap((paragraph, index) => [
+        ...(index > 0 ? [''] : []),
+        ...wrapWords(paragraph.trim(), width),
+    ]);
+    const body = wrapped.map((text) => (text.length > 0 ? `${indent} * ${text}` : `${indent} *`));
+    return [`${indent}/**`, ...body, `${indent} */`];
 }
 
 /** Splits text into lines of `width` characters or less. A longer word gets its own line. */
