@@ -32,6 +32,20 @@
             "default": "./dist/mock/index.js"
         }
     },
+    "types": "./dist/index.d.ts",
+    "typesVersions": {
+        "*": {
+            "compat": [
+                "./dist/compat/index.d.ts"
+            ],
+            "staff": [
+                "./dist/staff.d.ts"
+            ],
+            "mock": [
+                "./dist/mock/index.d.ts"
+            ]
+        }
+    },
     "bin": {
         "placeos-migrate": "./dist/migrate/cli.js"
     },
