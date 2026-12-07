@@ -146,6 +146,12 @@ export interface RealtimeConfig {
     readonly auth: Auth;
     /** Tells the server that this is a device in a fixed location. */
     readonly fixed_device?: boolean;
+    /**
+     * Selects the organisation of the socket, as `organisation_id` of `ClientConfig` does for a
+     * request. The client calls it for each new socket. To use a new selection on an open socket,
+     * call `stop` and then `start`. The bindings stay.
+     */
+    readonly organisation_id?: () => string | null;
     readonly environment?: RealtimeEnvironment;
     /** Gets the debug log entries of the socket. See `LogFunction`. */
     readonly log?: LogFunction;
@@ -723,6 +729,10 @@ export function createRealtime(config: RealtimeConfig): Realtime {
         const secure = url.protocol === 'https:';
         url.protocol = secure ? 'wss:' : 'ws:';
         if (config.fixed_device === true) url.searchParams.set('fixed_device', 'true');
+        const organisation_id = config.organisation_id?.() ?? null;
+        if (organisation_id !== null && organisation_id !== '') {
+            url.searchParams.set('organisation_id', organisation_id);
+        }
         let token: readonly [string, string] | null = null;
         switch (credential.kind) {
             case 'none':

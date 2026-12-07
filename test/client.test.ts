@@ -23,7 +23,7 @@ import {
     string,
 } from '../src/core/schema.ts';
 import { join } from 'node:path';
-import { zones } from '../src/index.ts';
+import { domains, zones } from '../src/index.ts';
 import { events } from '../src/staff.ts';
 
 interface Sent {
@@ -597,6 +597,41 @@ describe('generated operations', () => {
         expect(result.value.data.created_at).toBe(1_700_000_000);
         expect(result.value.data.name).toBe('Level 1');
         expect(result.value.data.tags).toBeNull();
+    });
+});
+
+describe('organisation', () => {
+    test('adds the selection to each operation that has organisation_id, at each request', async () => {
+        const { fetch, sent } = fakeFetch(() =>
+            jsonResponse({ id: 'zone-1', update_systems: false }),
+        );
+        let selected: string | null = 'org-1';
+        const client = clientWith(fetch, { organisation_id: () => selected });
+        await zones.show({ id: 'zone-1' }, { client });
+        // The input of the caller wins, and `null` in the input sends no selection.
+        await zones.show({ id: 'zone-1', organisation_id: 'org-2' }, { client });
+        await zones.show({ id: 'zone-1', organisation_id: null }, { client });
+        selected = null;
+        await zones.show({ id: 'zone-1' }, { client });
+        // An operation without the parameter does not get it.
+        selected = 'org-1';
+        await call(
+            UPDATE,
+            { id: 'item-1', complete: true, limit: 1, body: { id: 'item-1' } },
+            {
+                client,
+            },
+        );
+        expect(
+            sent.map((request) => new URL(request.url).searchParams.get('organisation_id')),
+        ).toEqual(['org-1', 'org-2', null, null, null]);
+    });
+
+    test('does not add the selection to domains.update, where it moves the domain', async () => {
+        const { fetch, sent } = fakeFetch(() => jsonResponse({ id: 'domain-1', name: 'd' }));
+        const client = clientWith(fetch, { organisation_id: () => 'org-1' });
+        await domains.update({ id: 'domain-1', body: { name: 'd' } }, { client });
+        expect(sent[0]?.url).toBe('https://placeos.test/api/engine/v2/domains/domain-1');
     });
 });
 

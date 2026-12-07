@@ -167,6 +167,33 @@ const other = createClient({ base_url: 'https://other.example.com', auth: { kind
 await zones.query({}, { client: other });
 ```
 
+### Organisations
+
+On a server with more than one organisation, a request operates in the organisation that owns the
+login domain. Partner and management staff can select a different organisation that they can
+reach. Give `organisation_id` to the client and to the realtime client:
+
+```ts
+let selected: string | null = null;
+configure({ base_url: '', auth, organisation_id: () => selected });
+const realtime = createRealtime({ base_url: '', auth, organisation_id: () => selected });
+
+const reach = await organisations.current();
+if (reach.ok) selected = reach.value.data.organisations?.[0]?.id ?? null;
+realtime.stop();
+realtime.start(); // The socket connects again in the new organisation. The bindings stay.
+```
+
+- The client reads the selection before each request. It adds the selection to each operation
+  that has an `organisation_id` parameter, when the input does not give one. `organisation_id: null`
+  in the input sends no selection.
+- The client never adds the selection to `domains.update`, because there `organisation_id` moves
+  the domain. To move a domain, give `organisation_id` in the input.
+- `organisations.current` gives what the user can reach, `selection_required` and
+  `selected_organisation_id`.
+- `reconciliation.query`, `reconciliation.preview`, `reconciliation.apply` and
+  `reconciliation.show` repair the ownership of resources. They need a cluster administrator.
+
 ## Log in
 
 `createAuthSession` does the OAuth login of PlaceOS and gives the client its credential:
@@ -315,6 +342,9 @@ short name too. The short name is the same value and type:
 | `SignageTemplateMapping` | `SignageTemplateSystemTemplate` |
 
 `TYPE_ALIASES` in `scripts/generate.ts` has the list.
+
+`AccessGrant` is the `Grant` of the API document, the permission of a user on a scope. The name
+`Grant` is how an application logs in. `SCHEMA_TYPE_NAMES` in `scripts/generate.ts` has the list.
 
 ## Debug logs
 
