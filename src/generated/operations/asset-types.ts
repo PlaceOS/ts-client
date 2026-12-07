@@ -30,7 +30,15 @@ const CREATE = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/asset_types',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: AssetType,
     response: AssetType,
     name: 'asset_types.create',
@@ -55,6 +63,13 @@ const DESTROY = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -88,8 +103,7 @@ const QUERY = /* @__PURE__ */ operation({
         category_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /**
          * limits asset_count to assets whose zone_id is this zone id; does not filter the asset
-         * types
-         * returned
+         * types returned
          */
         zone_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /**
@@ -105,6 +119,13 @@ const QUERY = /* @__PURE__ */ operation({
         ref: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** deprecated, ignored — search covers the resource's indexed fields */
         fields: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(AssetType),
@@ -130,6 +151,13 @@ const SHOW = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -157,6 +185,13 @@ const UPDATE = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),

@@ -46,14 +46,12 @@ const AVAILABILITY = /* @__PURE__ */ operation({
             period_end: /* @__PURE__ */ integer(),
             /**
              * a comma separated list of calendar ids (email addresses) to include; for room
-             * resource
-             * calendars prefer `system_ids`
+             * resource calendars prefer `system_ids`
              */
             calendars: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /**
              * a comma separated list of zone ids (buildings or levels); all rooms (systems with a
-             * calendar
-             * email) in any of these zones are checked
+             * calendar email) in any of these zones are checked
              */
             zone_ids: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /** a comma separated list of room system ids to check */
@@ -134,14 +132,12 @@ const FREE_BUSY = /* @__PURE__ */ operation({
             period_end: /* @__PURE__ */ integer(),
             /**
              * a comma separated list of calendar ids (email addresses) to include; for room
-             * resource
-             * calendars prefer `system_ids`
+             * resource calendars prefer `system_ids`
              */
             calendars: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /**
              * a comma separated list of zone ids (buildings or levels); all rooms (systems with a
-             * calendar
-             * email) in any of these zones are checked
+             * calendar email) in any of these zones are checked
              */
             zone_ids: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /** a comma separated list of room system ids to check */

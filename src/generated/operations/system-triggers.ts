@@ -34,6 +34,13 @@ const CREATE = /* @__PURE__ */ operation({
         {
             /** the id of the system */
             sys_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['sys_id'],
     ),
@@ -63,6 +70,13 @@ const DESTROY = /* @__PURE__ */ operation({
             sys_id: /* @__PURE__ */ string(),
             /** the id of the trigger */
             trig_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['sys_id', 'trig_id'],
     ),
@@ -103,9 +117,8 @@ const QUERY = /* @__PURE__ */ operation({
             as_of: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
             /**
              * filters results by the given text: a record matches when any word matches its
-             * searchable
-             * fields as a whole word, and the last word also matches as a prefix (search as you
-             * type)
+             * searchable fields as a whole word, and the last word also matches as a prefix (search
+             * as you type)
              */
             q: /* @__PURE__ */ string(),
             /** the maximum number of results to return */
@@ -116,6 +129,13 @@ const QUERY = /* @__PURE__ */ operation({
             ref: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /** deprecated, ignored — search covers the resource's indexed fields */
             fields: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['sys_id'],
     ),
@@ -146,6 +166,13 @@ const SHOW = /* @__PURE__ */ operation({
             /** the id of the trigger */
             trig_id: /* @__PURE__ */ string(),
             complete: /* @__PURE__ */ boolean(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['sys_id', 'trig_id'],
     ),
@@ -175,6 +202,13 @@ const UPDATE = /* @__PURE__ */ operation({
             sys_id: /* @__PURE__ */ string(),
             /** the id of the trigger */
             trig_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['sys_id', 'trig_id'],
     ),

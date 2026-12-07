@@ -11,7 +11,7 @@ import {
     type CallResult,
     type OperationInput,
 } from '../../core/client.ts';
-import { parameters } from '../../core/schema.ts';
+import { nullable, parameters, string } from '../../core/schema.ts';
 import { MicrosoftNotification } from '../schemas.ts';
 
 /** `POST /api/engine/v2/notifications/google` */
@@ -26,7 +26,15 @@ const GOOGLE = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/notifications/google',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: null,
     response: 'text',
     name: 'push_notifications.google',
@@ -44,7 +52,15 @@ const MICROSOFT = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/notifications/office365',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: MicrosoftNotification,
     response: 'text',
     name: 'push_notifications.microsoft',

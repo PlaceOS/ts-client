@@ -31,7 +31,15 @@ const CREATE = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/asset_purchase_orders',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: AssetPurchaseOrder,
     response: AssetPurchaseOrder,
     name: 'asset_purchase_orders.create',
@@ -56,6 +64,13 @@ const DESTROY = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -94,6 +109,13 @@ const QUERY = /* @__PURE__ */ operation({
         ref: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** deprecated, ignored — search covers the resource's indexed fields */
         fields: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(AssetPurchaseOrder),
@@ -119,6 +141,13 @@ const SHOW = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -147,6 +176,13 @@ const UPDATE = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),

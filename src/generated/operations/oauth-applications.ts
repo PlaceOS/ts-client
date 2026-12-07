@@ -11,8 +11,8 @@ import {
     type CallResult,
     type OperationInput,
 } from '../../core/client.ts';
-import { array, integer, json, nullable, parameters, string } from '../../core/schema.ts';
-import { DoorkeeperApplication } from '../schemas.ts';
+import { array, integer, json, nullable, parameters, string, union } from '../../core/schema.ts';
+import { DoorkeeperApplication, OauthApplicationsPublicApplication } from '../schemas.ts';
 
 /**
  * Add a new user interface application.
@@ -30,7 +30,15 @@ const CREATE = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/oauth_apps',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: DoorkeeperApplication,
     response: DoorkeeperApplication,
     name: 'oauth_applications.create',
@@ -55,6 +63,13 @@ const DESTROY = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ integer(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -82,8 +97,7 @@ const QUERY = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters({
         /**
          * the ID of the domain to be listed; ignored for non-admin/support callers (forced to their
-         * own
-         * authority)
+         * own authority)
          */
         authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /**
@@ -99,6 +113,11 @@ const QUERY = /* @__PURE__ */ operation({
         ref: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** deprecated, ignored — search covers the resource's indexed fields */
         fields: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(/* @__PURE__ */ json()),
@@ -124,11 +143,18 @@ const SHOW = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ integer(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
     body: null,
-    response: DoorkeeperApplication,
+    response: /* @__PURE__ */ union([OauthApplicationsPublicApplication, DoorkeeperApplication]),
     name: 'oauth_applications.show',
 });
 
@@ -151,6 +177,13 @@ const UPDATE = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ integer(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),

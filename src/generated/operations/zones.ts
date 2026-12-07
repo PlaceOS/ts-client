@@ -24,7 +24,9 @@ import {
 import { MetadataInterface, Trigger, Zone, ZonesZoneExecResponse } from '../schemas.ts';
 
 /**
- * Add a new zone.
+ * Add a new zone. A child zone belongs to its parent's organisation; a.
+ *
+ * root zone belongs to the caller's, or to the organisation a cluster admin names.
  *
  * `POST /api/engine/v2/zones`
  */
@@ -39,17 +41,18 @@ const CREATE = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/zones',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /** the organisation that owns a new root zone (cluster admins only) */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: Zone,
     response: Zone,
     name: 'zones.create',
 });
 
-/**
- * Remove a zone and any children zones.
- *
- * `DELETE /api/engine/v2/zones/{id}`
- */
+/** `DELETE /api/engine/v2/zones/{id}` */
 export function destroy(
     input: OperationInput<typeof DESTROY>,
     options?: CallOptions,
@@ -64,6 +67,13 @@ const DESTROY = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -93,6 +103,13 @@ const METADATA = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             /** only return the metadata key we are interested in */
             name: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -120,22 +137,22 @@ const QUERY = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters({
         /**
          * only return zones who have this zone as a parent (supports comma-separated list). Use
-         * 'root'
-         * to get zones with no parent
+         * 'root' to get zones with no parent
          */
         parent_id: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
         /** return zones with particular tags */
         tags: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
         /**
          * filter to zones a group has direct GroupZone anchors on; non-support callers must have
-         * Read
-         * on the group. Forces include_children_count=true so callers can drill down.
+         * Read on the group. Forces include_children_count=true so callers can drill down.
          */
         group_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** include children_count for each zone (useful for tree views) */
         include_children_count: /* @__PURE__ */ boolean(),
         /** with group_id, include anchor zones and their descendants, excluding denied subtrees */
         descendants: /* @__PURE__ */ boolean(),
+        /** only rows owned by this organisation (must be within reach) */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /**
          * filters results by the given text: a record matches when any word matches its searchable
          * fields as a whole word, and the last word also matches as a prefix (search as you type)
@@ -149,6 +166,8 @@ const QUERY = /* @__PURE__ */ operation({
         ref: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** deprecated, ignored — search covers the resource's indexed fields */
         fields: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(Zone),
@@ -176,6 +195,13 @@ const SHOW = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             /** also return any triggers associated with the zone */
             complete: /* @__PURE__ */ boolean(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -200,7 +226,15 @@ const TAGS = /* @__PURE__ */ operation({
     method: 'GET',
     path: '/api/engine/v2/zones/tags',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: null,
     response: /* @__PURE__ */ array(/* @__PURE__ */ string()),
     name: 'zones.tags',
@@ -225,6 +259,13 @@ const TRIGGER_INSTANCES = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -252,6 +293,13 @@ const UPDATE = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -283,6 +331,13 @@ const ZONE_EXECUTE = /* @__PURE__ */ operation({
             module_slug: /* @__PURE__ */ string(),
             /** the method to execute on the module */
             method: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id', 'module_slug', 'method'],
     ),

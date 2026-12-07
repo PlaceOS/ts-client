@@ -22,8 +22,7 @@ import {
 /**
  * Accept the invitation, materialising it into a GroupUser for the.
  *
- * Accept the invitation, materialising it into a GroupUser for the current user. The invitation row
- * is destroyed on success.
+ * current user. The invitation row is destroyed on success.
  *
  * `POST /api/engine/v2/group_invitations/{id}/accept`
  */
@@ -41,6 +40,13 @@ const ACCEPT = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -52,8 +58,8 @@ const ACCEPT = /* @__PURE__ */ operation({
 /**
  * Custom body-driven create so we can return the plaintext secret.
  *
- * Custom body-driven create so we can return the plaintext secret alongside the invitation.
- * Authorisation check is inline here (not a before_action) so the body is consumed exactly once.
+ * alongside the invitation. Authorisation check is inline here (not a before_action) so the body is
+ * consumed exactly once.
  *
  * `POST /api/engine/v2/group_invitations`
  */
@@ -68,7 +74,15 @@ const CREATE = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/group_invitations',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: GroupsInvitationsInvitationCreatePayload,
     response: GroupsInvitationsInvitationCreatedResponse,
     name: 'groups_invitations.create',
@@ -89,6 +103,13 @@ const DESTROY = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -100,8 +121,7 @@ const DESTROY = /* @__PURE__ */ operation({
 /**
  * List invitations. Optionally filter by `group_id`. Non-admin.
  *
- * List invitations. Optionally filter by `group_id`. Non-admin callers must have Manage on the
- * target group.
+ * callers must have Manage on the target group.
  *
  * `GET /api/engine/v2/group_invitations`
  */
@@ -129,6 +149,13 @@ const QUERY = /* @__PURE__ */ operation({
         ref: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** deprecated, ignored — search covers the resource's indexed fields */
         fields: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(GroupInvitation),
@@ -150,6 +177,13 @@ const SHOW = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),

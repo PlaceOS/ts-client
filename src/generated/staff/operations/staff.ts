@@ -187,10 +187,8 @@ const QUERY = /* @__PURE__ */ operation({
         q: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /**
          * An optional advanced search filter using Azure AD filter syntax. Provides more control
-         * over
-         * the search criteria and takes precedence over the 'q' parameter. Supports both Azure AD
-         * and
-         * Google providers.
+         * over the search criteria and takes precedence over the 'q' parameter. Supports both Azure
+         * AD and Google providers.
          */
         filter: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /**

@@ -17,6 +17,21 @@ import {
     union,
 } from '../core/schema.ts';
 
+const AccessGrantSchema = /* @__PURE__ */ object({
+    created_at: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    updated_at: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    user_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    scope_type: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    scope_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    permissions: /* @__PURE__ */ nullable(/* @__PURE__ */ integer('Int32')),
+    expires_at: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    granted_by: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+});
+export interface AccessGrant extends Output<typeof AccessGrantSchema> {}
+export interface AccessGrantInput extends Input<typeof AccessGrantSchema> {}
+export const AccessGrant: Schema<AccessGrant, AccessGrantInput> = AccessGrantSchema;
+
 const AdminConsentFlowStepSchema = /* @__PURE__ */ object(
     {
         key: /* @__PURE__ */ string(),
@@ -249,11 +264,45 @@ const AuthoritySchema = /* @__PURE__ */ object({
     internals: /* @__PURE__ */ nullable(/* @__PURE__ */ record(/* @__PURE__ */ json())),
     config: /* @__PURE__ */ nullable(/* @__PURE__ */ record(/* @__PURE__ */ json())),
     email_domains: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
+    organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
 });
 export interface Authority extends Output<typeof AuthoritySchema> {}
 export interface AuthorityInput extends Input<typeof AuthoritySchema> {}
 export const Authority: Schema<Authority, AuthorityInput> = AuthoritySchema;
+
+const DomainsReadOnlyDomainSchema = /* @__PURE__ */ object(
+    {
+        id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        name: /* @__PURE__ */ string(),
+        description: /* @__PURE__ */ string(),
+        domain: /* @__PURE__ */ string(),
+        login_url: /* @__PURE__ */ string(),
+        logout_url: /* @__PURE__ */ string(),
+        config: /* @__PURE__ */ record(/* @__PURE__ */ json()),
+        email_domains: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        created_at: /* @__PURE__ */ integer(),
+        updated_at: /* @__PURE__ */ integer(),
+    },
+    [
+        'name',
+        'description',
+        'domain',
+        'login_url',
+        'logout_url',
+        'config',
+        'email_domains',
+        'created_at',
+        'updated_at',
+    ],
+);
+/** Delegated reads do not expose authentication secrets in internals. */
+export interface DomainsReadOnlyDomain extends Output<typeof DomainsReadOnlyDomainSchema> {}
+export interface DomainsReadOnlyDomainInput extends Input<typeof DomainsReadOnlyDomainSchema> {}
+/** Delegated reads do not expose authentication secrets in internals. */
+export const DomainsReadOnlyDomain: Schema<DomainsReadOnlyDomain, DomainsReadOnlyDomainInput> =
+    DomainsReadOnlyDomainSchema;
 
 const UserWorktimeBlockSchema = /* @__PURE__ */ object(
     {
@@ -360,7 +409,9 @@ const ApiKeysResponseSchema = /* @__PURE__ */ object(
         expires_at: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
         x_api_key: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         user: /* @__PURE__ */ nullable(UserAdminResponse),
-        authority: /* @__PURE__ */ nullable(Authority),
+        authority: /* @__PURE__ */ nullable(
+            /* @__PURE__ */ union([DomainsReadOnlyDomain, Authority]),
+        ),
     },
     ['name', 'description', 'scopes', 'created_at', 'updated_at'],
 );
@@ -475,6 +526,7 @@ const BrokerSchema = /* @__PURE__ */ object({
     certificate: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     secret: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     filters: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
+    organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
 });
 export interface Broker extends Output<typeof BrokerSchema> {}
@@ -772,6 +824,20 @@ export interface ConnectionMetricsInput extends Input<typeof ConnectionMetricsSc
 export const ConnectionMetrics: Schema<ConnectionMetrics, ConnectionMetricsInput> =
     ConnectionMetricsSchema;
 
+const ControlSystemCameraFeedSchema = /* @__PURE__ */ object(
+    {
+        name: /* @__PURE__ */ string(),
+        url: /* @__PURE__ */ string(),
+    },
+    ['name', 'url'],
+);
+export interface ControlSystemCameraFeed extends Output<typeof ControlSystemCameraFeedSchema> {}
+export interface ControlSystemCameraFeedInput extends Input<typeof ControlSystemCameraFeedSchema> {}
+export const ControlSystemCameraFeed: Schema<
+    ControlSystemCameraFeed,
+    ControlSystemCameraFeedInput
+> = ControlSystemCameraFeedSchema;
+
 const TriggerActionsEmailSchema = /* @__PURE__ */ object({
     emails: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
     content: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
@@ -854,6 +920,7 @@ const TriggerSchema = /* @__PURE__ */ object({
     enable_webhook: /* @__PURE__ */ nullable(/* @__PURE__ */ boolean()),
     any_match: /* @__PURE__ */ nullable(/* @__PURE__ */ boolean()),
     supported_methods: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
+    organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     control_system_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     trigger_instances: /* @__PURE__ */ nullable(/* @__PURE__ */ array(TriggerInstance)),
     id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
@@ -882,6 +949,7 @@ const ZoneSchema = /* @__PURE__ */ object(
         triggers: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
         images: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
         playlists: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         place_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         parent_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         remove_triggers: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
@@ -952,6 +1020,7 @@ const ModuleSchema = /* @__PURE__ */ object({
     notes: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     ignore_connected: /* @__PURE__ */ nullable(/* @__PURE__ */ boolean()),
     ignore_startstop: /* @__PURE__ */ nullable(/* @__PURE__ */ boolean()),
+    organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     has_runtime_error: /* @__PURE__ */ nullable(/* @__PURE__ */ boolean()),
     /** Unix time in seconds. */
     error_timestamp: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
@@ -1199,9 +1268,11 @@ const ControlSystemSchema = /* @__PURE__ */ object(
         approval: /* @__PURE__ */ nullable(/* @__PURE__ */ boolean()),
         images: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
         security_groups: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         timezone: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         support_url: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         timetable_url: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        camera_feeds: /* @__PURE__ */ nullable(/* @__PURE__ */ array(ControlSystemCameraFeed)),
         camera_snapshot_urls: /* @__PURE__ */ nullable(
             /* @__PURE__ */ array(/* @__PURE__ */ string()),
         ),
@@ -1338,6 +1409,7 @@ const EdgeSchema = /* @__PURE__ */ object({
     /** Unix time in seconds. */
     last_seen: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
     online: /* @__PURE__ */ nullable(/* @__PURE__ */ boolean()),
+    organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
 });
 export interface Edge extends Output<typeof EdgeSchema> {}
@@ -1407,6 +1479,7 @@ const EdgeKeyResponseSchema = /* @__PURE__ */ object(
         /** Unix time in seconds. */
         last_seen: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
         online: /* @__PURE__ */ boolean(),
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         x_api_key: /* @__PURE__ */ string(),
     },
     ['created_at', 'updated_at', 'name', 'description', 'user_id', 'online', 'x_api_key'],
@@ -1470,6 +1543,20 @@ export interface GitRepositoryCommit extends Output<typeof GitRepositoryCommitSc
 export interface GitRepositoryCommitInput extends Input<typeof GitRepositoryCommitSchema> {}
 export const GitRepositoryCommit: Schema<GitRepositoryCommit, GitRepositoryCommitInput> =
     GitRepositoryCommitSchema;
+
+const GrantsGrantBodySchema = /* @__PURE__ */ object(
+    {
+        user_id: /* @__PURE__ */ string(),
+        scope_type: /* @__PURE__ */ string(),
+        scope_id: /* @__PURE__ */ string(),
+        permissions: /* @__PURE__ */ integer('Int32'),
+        expires_at: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    },
+    ['user_id', 'scope_type', 'scope_id', 'permissions'],
+);
+export interface GrantsGrantBody extends Output<typeof GrantsGrantBodySchema> {}
+export interface GrantsGrantBodyInput extends Input<typeof GrantsGrantBodySchema> {}
+export const GrantsGrantBody: Schema<GrantsGrantBody, GrantsGrantBodyInput> = GrantsGrantBodySchema;
 
 const GroupInvitationSchema = /* @__PURE__ */ object({
     created_at: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
@@ -1730,6 +1817,18 @@ export const ImageGenProviderCapabilities: Schema<
     ImageGenProviderCapabilities,
     ImageGenProviderCapabilitiesInput
 > = ImageGenProviderCapabilitiesSchema;
+
+const ImagePayloadSchema = /* @__PURE__ */ object(
+    {
+        type: /* @__PURE__ */ string(),
+        mimeType: /* @__PURE__ */ string(),
+        data: /* @__PURE__ */ string(),
+    },
+    ['type', 'mimeType', 'data'],
+);
+export interface ImagePayload extends Output<typeof ImagePayloadSchema> {}
+export interface ImagePayloadInput extends Input<typeof ImagePayloadSchema> {}
+export const ImagePayload: Schema<ImagePayload, ImagePayloadInput> = ImagePayloadSchema;
 
 const JsonSchemaSchema = /* @__PURE__ */ object({
     /** Unix time in seconds. */
@@ -2078,6 +2177,46 @@ export type MqttMqttAclInput = Input<typeof MqttMqttAclSchema>;
  */
 export const MqttMqttAcl: Schema<MqttMqttAcl, MqttMqttAclInput> = MqttMqttAclSchema;
 
+const OauthApplicationsPublicApplicationSchema = /* @__PURE__ */ object(
+    {
+        id: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
+        name: /* @__PURE__ */ string(),
+        uid: /* @__PURE__ */ string(),
+        scopes: /* @__PURE__ */ string(),
+        owner_id: /* @__PURE__ */ string(),
+        redirect_uri: /* @__PURE__ */ string(),
+        confidential: /* @__PURE__ */ boolean(),
+        skip_authorization: /* @__PURE__ */ boolean(),
+        subsystems: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+    },
+    [
+        'name',
+        'uid',
+        'scopes',
+        'owner_id',
+        'redirect_uri',
+        'confidential',
+        'skip_authorization',
+        'subsystems',
+    ],
+);
+/**
+ * What non-admins get from `index`: enough to start a sign in flow, without the client `secret`.
+ */
+export interface OauthApplicationsPublicApplication extends Output<
+    typeof OauthApplicationsPublicApplicationSchema
+> {}
+export interface OauthApplicationsPublicApplicationInput extends Input<
+    typeof OauthApplicationsPublicApplicationSchema
+> {}
+/**
+ * What non-admins get from `index`: enough to start a sign in flow, without the client `secret`.
+ */
+export const OauthApplicationsPublicApplication: Schema<
+    OauthApplicationsPublicApplication,
+    OauthApplicationsPublicApplicationInput
+> = OauthApplicationsPublicApplicationSchema;
+
 const OauthAuthenticationSchema = /* @__PURE__ */ object({
     /** Unix time in seconds. */
     created_at: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
@@ -2105,6 +2244,125 @@ export interface OauthAuthentication extends Output<typeof OauthAuthenticationSc
 export interface OauthAuthenticationInput extends Input<typeof OauthAuthenticationSchema> {}
 export const OauthAuthentication: Schema<OauthAuthentication, OauthAuthenticationInput> =
     OauthAuthenticationSchema;
+
+const OrganisationSchema = /* @__PURE__ */ object({
+    created_at: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    updated_at: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    name: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    description: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    payer: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    config: /* @__PURE__ */ nullable(/* @__PURE__ */ record(/* @__PURE__ */ json())),
+    partner_staff: /* @__PURE__ */ nullable(/* @__PURE__ */ boolean()),
+    partner_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+});
+export interface Organisation extends Output<typeof OrganisationSchema> {}
+export interface OrganisationInput extends Input<typeof OrganisationSchema> {}
+export const Organisation: Schema<Organisation, OrganisationInput> = OrganisationSchema;
+
+const OrganisationsClaimBodySchema = /* @__PURE__ */ object(
+    {
+        zone_ids: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+    },
+    ['zone_ids'],
+);
+export interface OrganisationsClaimBody extends Output<typeof OrganisationsClaimBodySchema> {}
+export interface OrganisationsClaimBodyInput extends Input<typeof OrganisationsClaimBodySchema> {}
+export const OrganisationsClaimBody: Schema<OrganisationsClaimBody, OrganisationsClaimBodyInput> =
+    OrganisationsClaimBodySchema;
+
+const OrganisationsClaimResultSchema = /* @__PURE__ */ object(
+    {
+        zones: /* @__PURE__ */ integer(),
+        systems: /* @__PURE__ */ integer(),
+        modules: /* @__PURE__ */ integer(),
+        triggers: /* @__PURE__ */ integer(),
+    },
+    ['zones', 'systems', 'modules', 'triggers'],
+);
+export interface OrganisationsClaimResult extends Output<typeof OrganisationsClaimResultSchema> {}
+export interface OrganisationsClaimResultInput extends Input<
+    typeof OrganisationsClaimResultSchema
+> {}
+export const OrganisationsClaimResult: Schema<
+    OrganisationsClaimResult,
+    OrganisationsClaimResultInput
+> = OrganisationsClaimResultSchema;
+
+const OrganisationsPartnerSummarySchema = /* @__PURE__ */ object(
+    {
+        id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        name: /* @__PURE__ */ string(),
+    },
+    ['name'],
+);
+export interface OrganisationsPartnerSummary extends Output<
+    typeof OrganisationsPartnerSummarySchema
+> {}
+export interface OrganisationsPartnerSummaryInput extends Input<
+    typeof OrganisationsPartnerSummarySchema
+> {}
+export const OrganisationsPartnerSummary: Schema<
+    OrganisationsPartnerSummary,
+    OrganisationsPartnerSummaryInput
+> = OrganisationsPartnerSummarySchema;
+
+const OrganisationsSummarySchema = /* @__PURE__ */ object(
+    {
+        id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        name: /* @__PURE__ */ string(),
+        partner_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        partner_staff: /* @__PURE__ */ boolean(),
+    },
+    ['name', 'partner_staff'],
+);
+/**
+ * Minimal selector records; billing and private configuration stay in the administrative write
+ * responses, not discovery.
+ */
+export interface OrganisationsSummary extends Output<typeof OrganisationsSummarySchema> {}
+export interface OrganisationsSummaryInput extends Input<typeof OrganisationsSummarySchema> {}
+/**
+ * Minimal selector records; billing and private configuration stay in the administrative write
+ * responses, not discovery.
+ */
+export const OrganisationsSummary: Schema<OrganisationsSummary, OrganisationsSummaryInput> =
+    OrganisationsSummarySchema;
+
+const OrganisationsCurrentReachSchema = /* @__PURE__ */ object(
+    {
+        reach: /* @__PURE__ */ string(),
+        enforcing: /* @__PURE__ */ boolean(),
+        organisation: /* @__PURE__ */ nullable(OrganisationsSummary),
+        partner: /* @__PURE__ */ nullable(OrganisationsPartnerSummary),
+        organisations: /* @__PURE__ */ nullable(/* @__PURE__ */ array(OrganisationsSummary)),
+        selection_required: /* @__PURE__ */ boolean(),
+        selected_organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    },
+    ['reach', 'enforcing', 'selection_required'],
+);
+export interface OrganisationsCurrentReach extends Output<typeof OrganisationsCurrentReachSchema> {}
+export interface OrganisationsCurrentReachInput extends Input<
+    typeof OrganisationsCurrentReachSchema
+> {}
+export const OrganisationsCurrentReach: Schema<
+    OrganisationsCurrentReach,
+    OrganisationsCurrentReachInput
+> = OrganisationsCurrentReachSchema;
+
+const PartnerSchema = /* @__PURE__ */ object({
+    created_at: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    updated_at: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    name: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    description: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    management: /* @__PURE__ */ nullable(/* @__PURE__ */ boolean()),
+    config: /* @__PURE__ */ nullable(/* @__PURE__ */ record(/* @__PURE__ */ json())),
+    parent_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+});
+export interface Partner extends Output<typeof PartnerSchema> {}
+export interface PartnerInput extends Input<typeof PartnerSchema> {}
+export const Partner: Schema<Partner, PartnerInput> = PartnerSchema;
 
 const PendingMailSchema = /* @__PURE__ */ object({
     created_at: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
@@ -2254,6 +2512,74 @@ export const PublicEventsTokenRequest: Schema<
     PublicEventsTokenRequest,
     PublicEventsTokenRequestInput
 > = PublicEventsTokenRequestSchema;
+
+const UtilsReconciliationOperationSchema = /* @__PURE__ */ object(
+    {
+        kind: /* @__PURE__ */ string(),
+        resource_type: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        resource_ids: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        source_organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        target_organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    },
+    ['kind', 'resource_ids'],
+);
+export interface UtilsReconciliationOperation extends Output<
+    typeof UtilsReconciliationOperationSchema
+> {}
+export interface UtilsReconciliationOperationInput extends Input<
+    typeof UtilsReconciliationOperationSchema
+> {}
+export const UtilsReconciliationOperation: Schema<
+    UtilsReconciliationOperation,
+    UtilsReconciliationOperationInput
+> = UtilsReconciliationOperationSchema;
+
+const ReconciliationApplyBodySchema = /* @__PURE__ */ object(
+    {
+        operations: /* @__PURE__ */ array(UtilsReconciliationOperation),
+        digest: /* @__PURE__ */ string(),
+        idempotency_key: /* @__PURE__ */ string(),
+    },
+    ['operations', 'digest', 'idempotency_key'],
+);
+export interface ReconciliationApplyBody extends Output<typeof ReconciliationApplyBodySchema> {}
+export interface ReconciliationApplyBodyInput extends Input<typeof ReconciliationApplyBodySchema> {}
+export const ReconciliationApplyBody: Schema<
+    ReconciliationApplyBody,
+    ReconciliationApplyBodyInput
+> = ReconciliationApplyBodySchema;
+
+const ReconciliationFindingSchema = /* @__PURE__ */ object(
+    {
+        resource_type: /* @__PURE__ */ string(),
+        resource_id: /* @__PURE__ */ string(),
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        reason: /* @__PURE__ */ string(),
+        related_type: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        related_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        related_organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    },
+    ['resource_type', 'resource_id', 'reason'],
+);
+export interface ReconciliationFinding extends Output<typeof ReconciliationFindingSchema> {}
+export interface ReconciliationFindingInput extends Input<typeof ReconciliationFindingSchema> {}
+export const ReconciliationFinding: Schema<ReconciliationFinding, ReconciliationFindingInput> =
+    ReconciliationFindingSchema;
+
+const ReconciliationPreviewBodySchema = /* @__PURE__ */ object(
+    {
+        operations: /* @__PURE__ */ array(UtilsReconciliationOperation),
+    },
+    ['operations'],
+);
+export interface ReconciliationPreviewBody extends Output<typeof ReconciliationPreviewBodySchema> {}
+export interface ReconciliationPreviewBodyInput extends Input<
+    typeof ReconciliationPreviewBodySchema
+> {}
+export const ReconciliationPreviewBody: Schema<
+    ReconciliationPreviewBody,
+    ReconciliationPreviewBodyInput
+> = ReconciliationPreviewBodySchema;
 
 const RepositorySchema = /* @__PURE__ */ object({
     /** Unix time in seconds. */
@@ -3065,6 +3391,158 @@ export interface UserResourceToken extends Output<typeof UserResourceTokenSchema
 export interface UserResourceTokenInput extends Input<typeof UserResourceTokenSchema> {}
 export const UserResourceToken: Schema<UserResourceToken, UserResourceTokenInput> =
     UserResourceTokenSchema;
+
+const UtilsReconciliationAccessChangeSchema = /* @__PURE__ */ object(
+    {
+        authority_id: /* @__PURE__ */ string(),
+        source_organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        target_organisation_id: /* @__PURE__ */ string(),
+        users_affected: /* @__PURE__ */ integer('Int32'),
+        api_keys_affected: /* @__PURE__ */ integer('Int32'),
+        user_sample: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        api_key_sample: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        active_administrators: /* @__PURE__ */ integer('Int32'),
+        active_support: /* @__PURE__ */ integer('Int32'),
+        sample_complete: /* @__PURE__ */ boolean(),
+    },
+    [
+        'authority_id',
+        'target_organisation_id',
+        'users_affected',
+        'api_keys_affected',
+        'user_sample',
+        'api_key_sample',
+        'active_administrators',
+        'active_support',
+        'sample_complete',
+    ],
+);
+export interface UtilsReconciliationAccessChange extends Output<
+    typeof UtilsReconciliationAccessChangeSchema
+> {}
+export interface UtilsReconciliationAccessChangeInput extends Input<
+    typeof UtilsReconciliationAccessChangeSchema
+> {}
+export const UtilsReconciliationAccessChange: Schema<
+    UtilsReconciliationAccessChange,
+    UtilsReconciliationAccessChangeInput
+> = UtilsReconciliationAccessChangeSchema;
+
+const UtilsReconciliationBlockerSchema = /* @__PURE__ */ object(
+    {
+        code: /* @__PURE__ */ string(),
+        resource_type: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        resource_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        message: /* @__PURE__ */ string(),
+    },
+    ['code', 'message'],
+);
+export interface UtilsReconciliationBlocker extends Output<
+    typeof UtilsReconciliationBlockerSchema
+> {}
+export interface UtilsReconciliationBlockerInput extends Input<
+    typeof UtilsReconciliationBlockerSchema
+> {}
+export const UtilsReconciliationBlocker: Schema<
+    UtilsReconciliationBlocker,
+    UtilsReconciliationBlockerInput
+> = UtilsReconciliationBlockerSchema;
+
+const UtilsReconciliationChangeSchema = /* @__PURE__ */ object(
+    {
+        resource_type: /* @__PURE__ */ string(),
+        resource_id: /* @__PURE__ */ string(),
+        source_organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        target_organisation_id: /* @__PURE__ */ string(),
+    },
+    ['resource_type', 'resource_id', 'target_organisation_id'],
+);
+export interface UtilsReconciliationChange extends Output<typeof UtilsReconciliationChangeSchema> {}
+export interface UtilsReconciliationChangeInput extends Input<
+    typeof UtilsReconciliationChangeSchema
+> {}
+export const UtilsReconciliationChange: Schema<
+    UtilsReconciliationChange,
+    UtilsReconciliationChangeInput
+> = UtilsReconciliationChangeSchema;
+
+const UtilsReconciliationGrantChangeSchema = /* @__PURE__ */ object(
+    {
+        grant_id: /* @__PURE__ */ string(),
+        user_id: /* @__PURE__ */ string(),
+        source_scope_id: /* @__PURE__ */ string(),
+        target_scope_id: /* @__PURE__ */ string(),
+        permissions: /* @__PURE__ */ integer('Int32'),
+        expires_at: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    },
+    ['grant_id', 'user_id', 'source_scope_id', 'target_scope_id', 'permissions'],
+);
+export interface UtilsReconciliationGrantChange extends Output<
+    typeof UtilsReconciliationGrantChangeSchema
+> {}
+export interface UtilsReconciliationGrantChangeInput extends Input<
+    typeof UtilsReconciliationGrantChangeSchema
+> {}
+export const UtilsReconciliationGrantChange: Schema<
+    UtilsReconciliationGrantChange,
+    UtilsReconciliationGrantChangeInput
+> = UtilsReconciliationGrantChangeSchema;
+
+const UtilsReconciliationTargetGrantEffectSchema = /* @__PURE__ */ object(
+    {
+        scope_type: /* @__PURE__ */ string(),
+        scope_id: /* @__PURE__ */ string(),
+        grants_affected: /* @__PURE__ */ integer('Int32'),
+        user_sample: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        sample_complete: /* @__PURE__ */ boolean(),
+    },
+    ['scope_type', 'scope_id', 'grants_affected', 'user_sample', 'sample_complete'],
+);
+export interface UtilsReconciliationTargetGrantEffect extends Output<
+    typeof UtilsReconciliationTargetGrantEffectSchema
+> {}
+export interface UtilsReconciliationTargetGrantEffectInput extends Input<
+    typeof UtilsReconciliationTargetGrantEffectSchema
+> {}
+export const UtilsReconciliationTargetGrantEffect: Schema<
+    UtilsReconciliationTargetGrantEffect,
+    UtilsReconciliationTargetGrantEffectInput
+> = UtilsReconciliationTargetGrantEffectSchema;
+
+const UtilsReconciliationPreviewSchema = /* @__PURE__ */ object(
+    {
+        digest: /* @__PURE__ */ string(),
+        operations: /* @__PURE__ */ array(UtilsReconciliationOperation),
+        changes: /* @__PURE__ */ array(UtilsReconciliationChange),
+        blockers: /* @__PURE__ */ array(UtilsReconciliationBlocker),
+        retained_organisations: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        access_changes: /* @__PURE__ */ array(UtilsReconciliationAccessChange),
+        grant_changes: /* @__PURE__ */ array(UtilsReconciliationGrantChange),
+        warnings: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        target_grant_effects: /* @__PURE__ */ array(UtilsReconciliationTargetGrantEffect),
+    },
+    [
+        'digest',
+        'operations',
+        'changes',
+        'blockers',
+        'retained_organisations',
+        'access_changes',
+        'grant_changes',
+        'warnings',
+        'target_grant_effects',
+    ],
+);
+export interface UtilsReconciliationPreview extends Output<
+    typeof UtilsReconciliationPreviewSchema
+> {}
+export interface UtilsReconciliationPreviewInput extends Input<
+    typeof UtilsReconciliationPreviewSchema
+> {}
+export const UtilsReconciliationPreview: Schema<
+    UtilsReconciliationPreview,
+    UtilsReconciliationPreviewInput
+> = UtilsReconciliationPreviewSchema;
 
 const VersionSchema = /* @__PURE__ */ object(
     {

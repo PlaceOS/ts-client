@@ -11,7 +11,7 @@ import {
     type CallResult,
     type OperationInput,
 } from '../../core/client.ts';
-import { array, boolean, parameters, string } from '../../core/schema.ts';
+import { array, boolean, nullable, parameters, string } from '../../core/schema.ts';
 import { ClusterDriverStatus, ClusterNodeStatus, ClusterVersions } from '../schemas.ts';
 
 /**
@@ -36,6 +36,13 @@ const DESTROY = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             /** the name of the driver to terminate */
             driver: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id', 'driver'],
     ),
@@ -63,6 +70,13 @@ const NODES = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters({
         /** return the detailed status of the node including memory and CPU usage? */
         include_status: /* @__PURE__ */ boolean(),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(ClusterNodeStatus),
@@ -72,8 +86,7 @@ const NODES = /* @__PURE__ */ operation({
 /**
  * Forces the core nodes to perform a cluster rebalance.
  *
- * forces the core nodes to perform a cluster rebalance can be useful for debugging when monitoring
- * the logs
+ * can be useful for debugging when monitoring the logs
  *
  * `POST /api/engine/v2/cluster/rebalance`
  */
@@ -88,7 +101,15 @@ const REBALANCE = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/cluster/rebalance',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: null,
     response: ClusterVersions,
     name: 'cluster.rebalance',
@@ -116,6 +137,13 @@ const SHOW = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             /** return the detailed status of the drivers running on the node? */
             include_status: /* @__PURE__ */ boolean(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),

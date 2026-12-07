@@ -29,8 +29,8 @@ import {
 /**
  * Approve the pending changes for a template. Promotes the pending.
  *
- * approve the pending changes for a template. Promotes the pending draft onto the live template (or
- * approves a template that has never been approved). 406 when there is nothing to approve.
+ * draft onto the live template (or approves a template that has never been approved). 406 when
+ * there is nothing to approve.
  *
  * `POST /api/engine/v2/signage/templates/{id}/approve`
  */
@@ -48,6 +48,13 @@ const APPROVE = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -59,8 +66,7 @@ const APPROVE = /* @__PURE__ */ operation({
 /**
  * List the users who can approve templates for a group (those with the.
  *
- * list the users who can approve templates for a group (those with the Approve or Manage
- * permission), climbing to the nearest ancestor group that has approvers.
+ * Approve or Manage permission), climbing to the nearest ancestor group that has approvers.
  *
  * `GET /api/engine/v2/signage/templates/approvers`
  */
@@ -79,6 +85,13 @@ const APPROVERS = /* @__PURE__ */ operation({
         {
             /** group to find approvers for */
             group_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['group_id'],
     ),
@@ -90,10 +103,10 @@ const APPROVERS = /* @__PURE__ */ operation({
 /**
  * Add a new signage template. Non-admin callers must supply `group_id`.
  *
- * add a new signage template. Non-admin callers must supply `group_id` and hold Create permission
- * on that group — the template is auto-linked to the group via a GroupSignageTemplate junction row
- * so the creator can see it immediately. Admin/support callers may omit `group_id`, in which case
- * the template is created unlinked (admin-only visibility). New templates start unapproved.
+ * and hold Create permission on that group — the template is auto-linked to the group via a
+ * GroupSignageTemplate junction row so the creator can see it immediately. Admin/support callers
+ * may omit `group_id`, in which case the template is created unlinked (admin-only visibility). New
+ * templates start unapproved.
  *
  * `POST /api/engine/v2/signage/templates`
  */
@@ -111,6 +124,13 @@ const CREATE = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters({
         /** group id to auto-link the new template to (required for non-admin callers) */
         group_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: SignageTemplate,
     response: SignageTemplate,
@@ -120,10 +140,9 @@ const CREATE = /* @__PURE__ */ operation({
 /**
  * Remove a signage template (pending drafts and group links cascade).
  *
- * remove a signage template (pending drafts and group links cascade). With `group_id` the template
- * is unlinked from that group (its `GroupSignageTemplate` row is removed) and remains available to
- * any other groups it is shared with; when that was its last group link the template itself is
- * deleted so nothing is orphaned.
+ * With `group_id` the template is unlinked from that group (its `GroupSignageTemplate` row is
+ * removed) and remains available to any other groups it is shared with; when that was its last
+ * group link the template itself is deleted so nothing is orphaned.
  *
  * `DELETE /api/engine/v2/signage/templates/{id}`
  */
@@ -143,10 +162,16 @@ const DESTROY = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             /**
              * remove the template from this group instead of deleting it outright (caller needs
-             * Delete or
-             * Manage on the group); the template is deleted if no group links remain
+             * Delete or Manage on the group); the template is deleted if no group links remain
              */
             group_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -174,6 +199,13 @@ const DESTROY_DRAFT = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -185,9 +217,9 @@ const DESTROY_DRAFT = /* @__PURE__ */ operation({
 /**
  * List signage templates in the current authority. Like the default.
  *
- * list signage templates in the current authority. Like the default `show`, a template with staged
- * changes is returned as its pending draft (falling back to the approved row) so listings always
- * reflect the latest edits — pass `approved=true` for the live versions only.
+ * `show`, a template with staged changes is returned as its pending draft (falling back to the
+ * approved row) so listings always reflect the latest edits — pass `approved=true` for the live
+ * versions only.
  *
  * Non-admin callers see only templates linked to groups they're a member of (direct or transitive).
  * Pass `group_id=...` to scope to a specific group (caller must have Read on that group). Pass
@@ -219,6 +251,13 @@ const QUERY = /* @__PURE__ */ operation({
         ref: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** deprecated, ignored — search covers the resource's indexed fields */
         fields: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(SignageTemplate),
@@ -228,9 +267,8 @@ const QUERY = /* @__PURE__ */ operation({
 /**
  * Request approval for a template's pending changes. Notifies the group's.
  *
- * request approval for a template's pending changes. Notifies the group's approvers (or a specific
- * `approver_id`) by queuing a PendingMail for the signage mailer. Any member of the group (or a
- * parent group) may request.
+ * approvers (or a specific `approver_id`) by queuing a PendingMail for the signage mailer. Any
+ * member of the group (or a parent group) may request.
  *
  * `POST /api/engine/v2/signage/templates/{id}/request_approval`
  */
@@ -252,6 +290,13 @@ const REQUEST_APPROVAL = /* @__PURE__ */ operation({
             group_id: /* @__PURE__ */ string(),
             /** notify only this approver (must have approve or manage permission in the group) */
             approver_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id', 'group_id'],
     ),
@@ -263,9 +308,8 @@ const REQUEST_APPROVAL = /* @__PURE__ */ operation({
 /**
  * Share one or more templates into another signage group via.
  *
- * Share one or more templates into another signage group via `GroupSignageTemplate` junctions.
- * Existing junctions are preserved (no duplicates); the response separates newly-created links from
- * ones that were already in place.
+ * `GroupSignageTemplate` junctions. Existing junctions are preserved (no duplicates); the response
+ * separates newly-created links from ones that were already in place.
  *
  * Permissions: - sys_admin / support: any signage group in the caller's authority. - regular user:
  * must hold Share or Manage on the target group, and must have Read on each template they're trying
@@ -292,6 +336,13 @@ const SHARE = /* @__PURE__ */ operation({
             items: /* @__PURE__ */ array(/* @__PURE__ */ string()),
             /** target group id (must participate in the 'signage' subsystem) */
             to: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['items', 'to'],
     ),
@@ -309,9 +360,8 @@ const SHARE = /* @__PURE__ */ operation({
 /**
  * Return the details of the requested template, including the groups it.
  *
- * return the details of the requested template, including the groups it has been shared with. By
- * default the pending draft is returned when one exists (falling back to the approved version);
- * pass `approved=true` for the approved version always.
+ * has been shared with. By default the pending draft is returned when one exists (falling back to
+ * the approved version); pass `approved=true` for the approved version always.
  *
  * `GET /api/engine/v2/signage/templates/{id}`
  */
@@ -331,6 +381,13 @@ const SHOW = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             /** return the approved (live) version even when a pending draft exists */
             approved: /* @__PURE__ */ boolean(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -342,10 +399,10 @@ const SHOW = /* @__PURE__ */ operation({
 /**
  * Update a template. Approved templates are never modified in place:.
  *
- * update a template. Approved templates are never modified in place: changes to layout fields
- * (background_item_id, layouts, full_screen_takeover) are staged on a draft which must be approved
- * before going live. Metadata (name, description, tags) is applied directly without approval.
- * Responds with the pending version — the same record the default `show` returns.
+ * changes to layout fields (background_item_id, layouts, full_screen_takeover) are staged on a
+ * draft which must be approved before going live. Metadata (name, description, tags) is applied
+ * directly without approval. Responds with the pending version — the same record the default `show`
+ * returns.
  *
  * `PATCH /api/engine/v2/signage/templates/{id}`
  */
@@ -363,6 +420,13 @@ const UPDATE = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),

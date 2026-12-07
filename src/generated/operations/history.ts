@@ -62,6 +62,13 @@ const QUERY = /* @__PURE__ */ operation({
         ref: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** deprecated, ignored — search covers the resource's indexed fields */
         fields: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(History),
@@ -83,6 +90,13 @@ const SHOW = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -94,8 +108,8 @@ const SHOW = /* @__PURE__ */ operation({
 /**
  * Restores a deleted record from its change history, keeping its id.
  *
- * Restores a deleted record from its change history, keeping its id. Records deleted alongside it
- * are not restored and redacted fields, such as passwords and secrets, are left empty.
+ * Records deleted alongside it are not restored and redacted fields, such as passwords and secrets,
+ * are left empty.
  *
  * `POST /api/engine/v2/history/undelete`
  */
@@ -116,6 +130,13 @@ const UNDELETE = /* @__PURE__ */ operation({
             resource_type: /* @__PURE__ */ string(),
             /** the id of the deleted resource */
             resource_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['resource_type', 'resource_id'],
     ),

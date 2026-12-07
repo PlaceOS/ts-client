@@ -42,6 +42,13 @@ const BRANCHES = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -75,6 +82,13 @@ const COMMITS = /* @__PURE__ */ operation({
             driver: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /** the branch to grab commits from */
             branch: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -99,7 +113,15 @@ const CREATE = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/repositories',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: Repository,
     response: Repository,
     name: 'repositories.create',
@@ -124,6 +146,13 @@ const DEFAULT_BRANCH = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -151,6 +180,13 @@ const DESTROY = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -162,7 +198,7 @@ const DESTROY = /* @__PURE__ */ operation({
 /**
  * Returns the metadata of the driver.
  *
- * Returns the metadata of the driver For payload information, look at
+ * For payload information, look at
  * https://github.com/placeos/driver/blob/master/docs/command_line_options.md#discovery-and-defaults
  * The driver is compiled if it hasn't been already, which can take a while
  *
@@ -186,6 +222,13 @@ const DETAILS = /* @__PURE__ */ operation({
             driver: /* @__PURE__ */ string(),
             /** the commit level of the file */
             commit: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id', 'driver', 'commit'],
     ),
@@ -213,6 +256,13 @@ const DRIVERS = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -224,8 +274,7 @@ const DRIVERS = /* @__PURE__ */ operation({
 /**
  * Lists the files in an interface repository that match a glob pattern.
  *
- * lists the files in an interface repository that match a glob pattern. Paths are returned relative
- * to where they are served, i.e. `/<folder_name>/path/to/file.html`
+ * Paths are returned relative to where they are served, i.e. `/<folder_name>/path/to/file.html`
  *
  * `GET /api/engine/v2/repositories/{id}/files`
  */
@@ -245,10 +294,16 @@ const FILES = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             /**
              * glob pattern. Without a `/` it matches file names at any depth, otherwise the full
-             * path (use
-             * `**` to recurse)
+             * path (use `**` to recurse)
              */
             pattern: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -278,6 +333,13 @@ const FOLDERS = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             /** include dots folders, default to false */
             include_dots: /* @__PURE__ */ boolean(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -288,8 +350,6 @@ const FOLDERS = /* @__PURE__ */ operation({
 
 /**
  * Determine loaded interfaces and their current commit.
- *
- * Determine loaded interfaces and their current commit
  *
  * Returns a hash of folder_name to commit
  *
@@ -306,7 +366,15 @@ const LOADED_INTERFACES = /* @__PURE__ */ operation({
     method: 'GET',
     path: '/api/engine/v2/repositories/interfaces',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: null,
     response: /* @__PURE__ */ record(/* @__PURE__ */ string()),
     name: 'repositories.loadedInterfaces',
@@ -331,6 +399,13 @@ const PULL = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -374,6 +449,13 @@ const QUERY = /* @__PURE__ */ operation({
         ref: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** deprecated, ignored — search covers the resource's indexed fields */
         fields: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(Repository),
@@ -399,6 +481,13 @@ const RELEASES = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -425,6 +514,13 @@ const REMOTE_BRANCHES = /* @__PURE__ */ operation({
     path_keys: [],
     params: /* @__PURE__ */ parameters(
         {
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /** the git url that represents the repository */
             repository_url: /* @__PURE__ */ string(),
             /** a username for access if required */
@@ -461,6 +557,13 @@ const REMOTE_COMMITS = /* @__PURE__ */ operation({
             branch: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /** the number of commits to return */
             depth: /* @__PURE__ */ integer('Int32'),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /** the git url that represents the repository */
             repository_url: /* @__PURE__ */ string(),
             /** a username for access if required */
@@ -493,6 +596,13 @@ const REMOTE_DEFAULT_BRANCH = /* @__PURE__ */ operation({
     path_keys: [],
     params: /* @__PURE__ */ parameters(
         {
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /** the git url that represents the repository */
             repository_url: /* @__PURE__ */ string(),
             /** a username for access if required */
@@ -525,6 +635,13 @@ const REMOTE_TAGS = /* @__PURE__ */ operation({
     path_keys: [],
     params: /* @__PURE__ */ parameters(
         {
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /** the git url that represents the repository */
             repository_url: /* @__PURE__ */ string(),
             /** a username for access if required */
@@ -558,6 +675,13 @@ const SHOW = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -585,6 +709,13 @@ const TAGS = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -612,6 +743,13 @@ const UPDATE = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),

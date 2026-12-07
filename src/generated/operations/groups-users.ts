@@ -26,7 +26,15 @@ const CREATE = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/group_users',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: GroupUser,
     response: GroupUser,
     name: 'groups_users.create',
@@ -48,6 +56,13 @@ const DESTROY = /* @__PURE__ */ operation({
         {
             user_id: /* @__PURE__ */ string(),
             group_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['user_id', 'group_id'],
     ),
@@ -59,8 +74,8 @@ const DESTROY = /* @__PURE__ */ operation({
 /**
  * GroupUser rows. Optional `group_id` scopes to one group;.
  *
- * GroupUser rows. Optional `group_id` scopes to one group; `user_id=me` returns the current user's
- * own rows. Non-admin callers without Manage on the specified group see only their own.
+ * `user_id=me` returns the current user's own rows. Non-admin callers without Manage on the
+ * specified group see only their own.
  *
  * `GET /api/engine/v2/group_users`
  */
@@ -89,6 +104,13 @@ const QUERY = /* @__PURE__ */ operation({
         ref: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** deprecated, ignored — search covers the resource's indexed fields */
         fields: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(GroupUser),
@@ -111,6 +133,13 @@ const SHOW = /* @__PURE__ */ operation({
         {
             user_id: /* @__PURE__ */ string(),
             group_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['user_id', 'group_id'],
     ),
@@ -135,6 +164,13 @@ const UPDATE = /* @__PURE__ */ operation({
         {
             user_id: /* @__PURE__ */ string(),
             group_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['user_id', 'group_id'],
     ),

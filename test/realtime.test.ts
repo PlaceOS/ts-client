@@ -128,6 +128,22 @@ describe('connection', () => {
         );
     });
 
+    test('selects the organisation of each new socket', async () => {
+        const platform = fakePlatform();
+        let selected = 'org-1';
+        const client = realtime(platform, { organisation_id: () => selected });
+        client.bind(POWER, () => {});
+        await settled();
+        const url = () => new URL(platform.latest().url).searchParams.get('organisation_id');
+        expect(url()).toBe('org-1');
+        // A new selection applies to the next socket.
+        selected = 'org-2';
+        client.stop();
+        client.start();
+        await settled();
+        expect(url()).toBe('org-2');
+    });
+
     test('logs the connection, a change and a reconnect, and not the token', async () => {
         const platform = fakePlatform('cookie');
         const entries: LogEntry[] = [];

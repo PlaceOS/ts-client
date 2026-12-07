@@ -11,11 +11,13 @@ import {
     type CallResult,
     type OperationInput,
 } from '../../core/client.ts';
-import { array, integer, nullable, parameters, string } from '../../core/schema.ts';
-import { Authority } from '../schemas.ts';
+import { array, integer, nullable, parameters, string, union } from '../../core/schema.ts';
+import { Authority, DomainsReadOnlyDomain } from '../schemas.ts';
 
 /**
- * Add a new domain.
+ * Add a new domain. Organisation admins create domains in their own.
+ *
+ * organisation; cluster admins name the organisation.
  *
  * `POST /api/engine/v2/domains`
  */
@@ -30,7 +32,12 @@ const CREATE = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/domains',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /** the organisation that owns the new domain */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: Authority,
     response: Authority,
     name: 'domains.create',
@@ -55,6 +62,13 @@ const DESTROY = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -83,6 +97,13 @@ const LOOKUP = /* @__PURE__ */ operation({
         {
             /** User email to lookup domain for */
             email: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['email'],
     ),
@@ -108,6 +129,8 @@ const QUERY = /* @__PURE__ */ operation({
     path: '/api/engine/v2/domains',
     path_keys: [],
     params: /* @__PURE__ */ parameters({
+        /** only rows owned by this organisation (must be within reach) */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /**
          * filters results by the given text: a record matches when any word matches its searchable
          * fields as a whole word, and the last word also matches as a prefix (search as you type)
@@ -121,9 +144,11 @@ const QUERY = /* @__PURE__ */ operation({
         ref: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** deprecated, ignored — search covers the resource's indexed fields */
         fields: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
-    response: /* @__PURE__ */ array(Authority),
+    response: /* @__PURE__ */ array(/* @__PURE__ */ union([DomainsReadOnlyDomain, Authority])),
     name: 'domains.query',
 });
 
@@ -146,11 +171,18 @@ const SHOW = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
     body: null,
-    response: Authority,
+    response: /* @__PURE__ */ union([DomainsReadOnlyDomain, Authority]),
     name: 'domains.show',
 });
 
@@ -173,10 +205,14 @@ const UPDATE = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /** the selected organisation; ownership cannot be changed while tenancy is enforced */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
     body: Authority,
-    response: Authority,
+    response: /* @__PURE__ */ union([DomainsReadOnlyDomain, Authority]),
     name: 'domains.update',
 });

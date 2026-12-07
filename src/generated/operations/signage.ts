@@ -37,6 +37,13 @@ const DISPLAY = /* @__PURE__ */ operation({
             item_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /** is this the preview player */
             preview: /* @__PURE__ */ boolean(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['system_id'],
     ),
@@ -48,8 +55,7 @@ const DISPLAY = /* @__PURE__ */ operation({
 /**
  * Obtains the temporary link to the media item or a screenshot of the live.
  *
- * Obtains the temporary link to the media item or a screenshot of the live item if a web page, then
- * redirects to that URL
+ * item if a web page, then redirects to that URL
  *
  * `GET /api/engine/v2/signage/{system_id}/static/{item_id}`
  */
@@ -72,6 +78,13 @@ const FETCH_STATIC_MEDIA = /* @__PURE__ */ operation({
             item_id: /* @__PURE__ */ string(),
             /** how many minutes the media can be cached before taking a new screenshot */
             expires_after: /* @__PURE__ */ integer('UInt32'),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['system_id', 'item_id'],
     ),
@@ -83,8 +96,7 @@ const FETCH_STATIC_MEDIA = /* @__PURE__ */ operation({
 /**
  * Returns the samsung EMDX e-ink display manifest for the provided media item.
  *
- * Returns the samsung EMDX e-ink display manifest for the provided media item keeping URL short as
- * samsung only supports ~250 chars for the manifest URL
+ * keeping URL short as samsung only supports ~250 chars for the manifest URL
  *
  * `GET /api/engine/v2/signage/{system_id}/samsung/eink/{item_id}/{expires_after}`
  */
@@ -107,6 +119,13 @@ const SAMSUNG_EINK_MANIFEST = /* @__PURE__ */ operation({
             item_id: /* @__PURE__ */ string(),
             /** how many minutes the media can be cached before taking a new screenshot */
             expires_after: /* @__PURE__ */ integer('UInt32'),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['system_id', 'item_id', 'expires_after'],
     ),
@@ -118,8 +137,7 @@ const SAMSUNG_EINK_MANIFEST = /* @__PURE__ */ operation({
 /**
  * Returns the samsung EMDX e-ink display manifest for the provided media item.
  *
- * Returns the samsung EMDX e-ink display manifest for the provided media item keeping URL short as
- * samsung only supports ~250 chars for the manifest URL
+ * keeping URL short as samsung only supports ~250 chars for the manifest URL
  *
  * `GET /api/engine/v2/signage/{system_id}/samsung/eink/{item_id}`
  */
@@ -140,6 +158,13 @@ const SAMSUNG_EINK_MANIFEST_WITHOUT_EXPIRES_AFTER = /* @__PURE__ */ operation({
             system_id: /* @__PURE__ */ string(),
             /** the link to the media item for display on an e-ink or other static device */
             item_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['system_id', 'item_id'],
     ),
@@ -167,6 +192,13 @@ const UPDATE_METRICS = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             system_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['system_id'],
     ),

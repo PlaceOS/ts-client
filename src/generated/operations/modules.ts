@@ -42,6 +42,10 @@ const CREATE = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters({
         /** add the new module to this control system */
         system_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** the organisation that owns a module not bound to a system (cluster admins only) */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: Module,
     response: Module,
@@ -67,6 +71,13 @@ const DESTROY = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -78,8 +89,8 @@ const DESTROY = /* @__PURE__ */ operation({
 /**
  * Executes a command on a module.
  *
- * Executes a command on a module The `/systems/` route can be used to introspect modules for the
- * list of methods and argument requirements
+ * The `/systems/` route can be used to introspect modules for the list of methods and argument
+ * requirements
  *
  * `POST /api/engine/v2/modules/{id}/exec/{method}`
  */
@@ -99,6 +110,13 @@ const EXECUTE = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             /** the name of the methodm we want to execute */
             method: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id', 'method'],
     ),
@@ -110,8 +128,7 @@ const EXECUTE = /* @__PURE__ */ operation({
 /**
  * Loads the module if not already loaded.
  *
- * Loads the module if not already loaded If the module is already running, it will be updated to
- * latest settings.
+ * If the module is already running, it will be updated to latest settings.
  *
  * `POST /api/engine/v2/modules/{id}/load`
  */
@@ -129,6 +146,13 @@ const LOAD = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -140,10 +164,9 @@ const LOAD = /* @__PURE__ */ operation({
 /**
  * Captures the module's debug output for a period of time, as lines of.
  *
- * Captures the module's debug output for a period of time, as lines of `<time> <LEVEL> <message>`.
- * Over HTTP the lines are streamed as they arrive. MCP clients receive them once the capture ends,
- * so capturing for more than a minute may not work with all clients. The output is limited to 3
- * MiB.
+ * `<time> <LEVEL> <message>`. Over HTTP the lines are streamed as they arrive. MCP clients receive
+ * them once the capture ends, so capturing for more than a minute may not work with all clients.
+ * The output is limited to 3 MiB.
  *
  * `GET /api/engine/v2/modules/{id}/logs`
  */
@@ -168,6 +191,13 @@ const LOGS = /* @__PURE__ */ operation({
              * fatal
              */
             level: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -195,6 +225,13 @@ const PING = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -232,6 +269,8 @@ const QUERY = /* @__PURE__ */ operation({
         no_logic: /* @__PURE__ */ boolean(),
         /** return only running modules */
         running: /* @__PURE__ */ nullable(/* @__PURE__ */ boolean()),
+        /** only rows owned by this organisation (must be within reach) */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /**
          * filters results by the given text: a record matches when any word matches its searchable
          * fields as a whole word, and the last word also matches as a prefix (search as you type)
@@ -245,6 +284,8 @@ const QUERY = /* @__PURE__ */ operation({
         ref: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** deprecated, ignored — search covers the resource's indexed fields */
         fields: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(Module),
@@ -270,6 +311,13 @@ const SETTINGS = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -299,6 +347,13 @@ const SHOW = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             /** return the driver details along with the module? */
             complete: /* @__PURE__ */ boolean(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -326,6 +381,13 @@ const SHOW_ERROR = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -353,6 +415,13 @@ const START = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -380,6 +449,13 @@ const STATE = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -409,6 +485,13 @@ const STATE_LOOKUP = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             /** that name of the status we are after */
             key: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id', 'key'],
     ),
@@ -420,8 +503,7 @@ const STATE_LOOKUP = /* @__PURE__ */ operation({
 /**
  * Returns the value of the requested status variable as JSON, `null` when it isn't set.
  *
- * Returns the value of the requested status variable as JSON, `null` when it isn't set. Subscribe
- * to the resource to be notified when the value changes
+ * Subscribe to the resource to be notified when the value changes
  *
  * `GET /api/engine/v2/modules/{id}/state/{key}/value`
  */
@@ -441,6 +523,13 @@ const STATE_VALUE = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             /** the name of the status variable */
             key: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id', 'key'],
     ),
@@ -468,6 +557,13 @@ const STOP = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -495,6 +591,13 @@ const UPDATE = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),

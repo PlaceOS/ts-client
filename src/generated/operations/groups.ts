@@ -26,8 +26,7 @@ import { Group, GroupUser, GroupsAdGroupSync, GroupsCurrentGroup } from '../sche
 /**
  * Create a new group. A root group (parent_id nil) requires.
  *
- * Create a new group. A root group (parent_id nil) requires sys_admin; a child group requires
- * Manage on the parent.
+ * sys_admin; a child group requires Manage on the parent.
  *
  * `POST /api/engine/v2/groups`
  */
@@ -42,7 +41,15 @@ const CREATE = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/groups',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: Group,
     response: Group,
     name: 'groups.create',
@@ -63,6 +70,13 @@ const CURRENT = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters({
         /** filter to groups participating in this subsystem (e.g. 'signage') */
         subsystem: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(GroupsCurrentGroup),
@@ -88,6 +102,13 @@ const DESTROY = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -99,8 +120,8 @@ const DESTROY = /* @__PURE__ */ operation({
 /**
  * Effective feature flags for this group.
  *
- * Effective feature flags for this group. The group's own `features` merged over every ancestor's,
- * per subsystem, with the deepest group winning each key. Shape: `{subsystem => {key => value}}`.
+ * The group's own `features` merged over every ancestor's, per subsystem, with the deepest group
+ * winning each key. Shape: `{subsystem => {key => value}}`.
  *
  * `GET /api/engine/v2/groups/{id}/features`
  */
@@ -120,6 +141,13 @@ const FEATURES = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             /** only return this subsystem's features */
             subsystem: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -131,10 +159,9 @@ const FEATURES = /* @__PURE__ */ operation({
 /**
  * List groups. sys_admin sees all within the current authority; other.
  *
- * List groups. sys_admin sees all within the current authority; other users see only groups they're
- * a member of (direct or transitive). Optionally filter by `parent_id` for tree queries (pass the
- * literal string `root` for root-level groups). Pass `q` for a case-insensitive substring search on
- * `name`.
+ * users see only groups they're a member of (direct or transitive). Optionally filter by
+ * `parent_id` for tree queries (pass the literal string `root` for root-level groups). Pass `q` for
+ * a case-insensitive substring search on `name`.
  *
  * `GET /api/engine/v2/groups`
  */
@@ -162,6 +189,13 @@ const QUERY = /* @__PURE__ */ operation({
         ref: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** deprecated, ignored — search covers the resource's indexed fields */
         fields: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(Group),
@@ -187,6 +221,13 @@ const SHOW = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -198,10 +239,10 @@ const SHOW = /* @__PURE__ */ operation({
 /**
  * Sync a user's group memberships with their AD groups.
  *
- * Sync a user's group memberships with their AD groups. Uses each group's `ad_group_mappings` to
- * add the user to mapped groups and remove memberships that were auto-assigned from AD groups the
- * user has left; manually added memberships are untouched. Returns the user's group memberships in
- * the current authority. Requires support or sys_admin.
+ * Uses each group's `ad_group_mappings` to add the user to mapped groups and remove memberships
+ * that were auto-assigned from AD groups the user has left; manually added memberships are
+ * untouched. Returns the user's group memberships in the current authority. Requires support or
+ * sys_admin.
  *
  * `POST /api/engine/v2/groups/ad_groups/sync`
  */
@@ -216,7 +257,15 @@ const SYNC_AD_GROUPS = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/groups/ad_groups/sync',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: GroupsAdGroupSync,
     response: /* @__PURE__ */ array(GroupUser),
     name: 'groups.syncAdGroups',
@@ -225,8 +274,7 @@ const SYNC_AD_GROUPS = /* @__PURE__ */ operation({
 /**
  * Update the group (name / description / parent / features).
  *
- * Update the group (name / description / parent / features). Changing `features` requires Manage on
- * the parent group.
+ * Changing `features` requires Manage on the parent group.
  *
  * `PATCH /api/engine/v2/groups/{id}`
  */
@@ -244,6 +292,13 @@ const UPDATE = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),

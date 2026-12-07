@@ -23,7 +23,13 @@ import {
     string,
     union,
 } from '../../core/schema.ts';
-import { Upload, UploadsScreenshotInfo, UploadsUpdateInfo, UploadsUploadInfo } from '../schemas.ts';
+import {
+    ImagePayload,
+    Upload,
+    UploadsScreenshotInfo,
+    UploadsUpdateInfo,
+    UploadsUploadInfo,
+} from '../schemas.ts';
 
 /**
  * Initiate a new upload.
@@ -41,7 +47,15 @@ const CREATE = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/uploads',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: UploadsUploadInfo,
     response: /* @__PURE__ */ union([
         /* @__PURE__ */ object(
@@ -102,6 +116,13 @@ const DESTROY = /* @__PURE__ */ operation({
         {
             /** upload id of the upload */
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -112,8 +133,6 @@ const DESTROY = /* @__PURE__ */ operation({
 
 /**
  * Proxy the data from the remote server.
- *
- * proxy the data from the remote server
  *
  * this should not be used typically, it's only useful for dumb devices and firewall rules
  *
@@ -134,6 +153,13 @@ const DOWNLOAD_PROXY_FILE_CONTENTS = /* @__PURE__ */ operation({
         {
             /** upload id of the upload */
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -144,8 +170,6 @@ const DOWNLOAD_PROXY_FILE_CONTENTS = /* @__PURE__ */ operation({
 
 /**
  * A traditional looking route for downloading files.
- *
- * a traditional looking route for downloading files
  *
  * the API key route param can be Base64 encoded.
  *
@@ -169,6 +193,13 @@ const DOWNLOAD_SIMPLE_ROUTE = /* @__PURE__ */ operation({
             api_key: /* @__PURE__ */ string(),
             inline: /* @__PURE__ */ boolean(),
             file_name: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id', 'api_key', 'inline', 'file_name'],
     ),
@@ -179,8 +210,6 @@ const DOWNLOAD_SIMPLE_ROUTE = /* @__PURE__ */ operation({
 
 /**
  * A traditional looking route for downloading files.
- *
- * a traditional looking route for downloading files
  *
  * the API key route param can be Base64 encoded.
  *
@@ -203,6 +232,13 @@ const DOWNLOAD_SIMPLE_ROUTE_WITHOUT_FILE_NAME = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             api_key: /* @__PURE__ */ string(),
             inline: /* @__PURE__ */ boolean(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id', 'api_key', 'inline'],
     ),
@@ -213,8 +249,6 @@ const DOWNLOAD_SIMPLE_ROUTE_WITHOUT_FILE_NAME = /* @__PURE__ */ operation({
 
 /**
  * Obtain a signed request for each chunk of the file being uploaded.
- *
- * obtain a signed request for each chunk of the file being uploaded.
  *
  * once all parts are uploaded, you can obtain the final commit request by passing `?part=finish`
  * file_id is required except for the final finish request
@@ -240,6 +274,13 @@ const EDIT = /* @__PURE__ */ operation({
             part: /* @__PURE__ */ string(),
             /** MD5 of the part which will be uploaded to cloud storage */
             file_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id', 'part'],
     ),
@@ -264,6 +305,43 @@ const EDIT = /* @__PURE__ */ operation({
 });
 
 /**
+ * Fetches a JPEG, PNG, GIF or WebP by upload ID, up to 5 MiB, for image inspection.
+ *
+ * Uses the caller's upload access and returns the image directly to MCP clients.
+ *
+ * `GET /api/engine/v2/uploads/{id}/image`
+ */
+export function fetchImage(
+    input: OperationInput<typeof FETCH_IMAGE>,
+    options?: CallOptions,
+): Promise<CallResult<typeof FETCH_IMAGE>> {
+    return call(FETCH_IMAGE, input, options);
+}
+
+const FETCH_IMAGE = /* @__PURE__ */ operation({
+    method: 'GET',
+    path: '/api/engine/v2/uploads/{id}/image',
+    path_keys: ['id'],
+    params: /* @__PURE__ */ parameters(
+        {
+            /** upload id of the upload */
+            id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        },
+        ['id'],
+    ),
+    body: null,
+    response: /* @__PURE__ */ nullable(ImagePayload),
+    name: 'uploads.fetchImage',
+});
+
+/**
  * Mark an upload as complete.
  *
  * `PUT /api/engine/v2/uploads/{id}`
@@ -283,6 +361,13 @@ const FINISHED = /* @__PURE__ */ operation({
         {
             /** upload id of the upload */
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -318,6 +403,13 @@ const GET_LINK = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             /** Link expiry period in minutes. */
             expiry: /* @__PURE__ */ integer('Int32'),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -362,6 +454,13 @@ const QUERY = /* @__PURE__ */ operation({
         ref: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** deprecated, ignored — search covers the resource's indexed fields */
         fields: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(Upload),
@@ -370,8 +469,6 @@ const QUERY = /* @__PURE__ */ operation({
 
 /**
  * Render a web page in a headless browser and store the image as an upload.
- *
- * render a web page in a headless browser and store the image as an upload.
  *
  * waits for the network to go (almost) idle, web fonts to load and a frame to paint, then a further
  * `settle` milliseconds for animations. Only `https` pages are rendered and any plain `http` load
@@ -390,7 +487,15 @@ const SCREENSHOT = /* @__PURE__ */ operation({
     method: 'POST',
     path: '/api/engine/v2/uploads/screenshot',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: UploadsScreenshotInfo,
     response: Upload,
     name: 'uploads.screenshot',
@@ -420,6 +525,13 @@ const STORAGE_NAME = /* @__PURE__ */ operation({
             file_size: /* @__PURE__ */ integer(),
             /** Mime-Type of file which will be uploaded to cloud storage */
             file_mime: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['file_name', 'file_size'],
     ),
@@ -457,6 +569,13 @@ const UPDATE = /* @__PURE__ */ operation({
             part: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /** MD5 of the next part */
             file_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),

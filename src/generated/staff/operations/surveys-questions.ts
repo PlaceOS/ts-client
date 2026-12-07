@@ -143,8 +143,7 @@ const UPDATE = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ integer(),
             /**
              * when a new version is created, move the answers of the previous version to it.
-             * Defaults to
-             * false: answers stay with the version they answered
+             * Defaults to false: answers stay with the version they answered
              */
             migrate_answers: /* @__PURE__ */ boolean(),
         },

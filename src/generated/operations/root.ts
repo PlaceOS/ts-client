@@ -11,7 +11,7 @@ import {
     type CallResult,
     type OperationInput,
 } from '../../core/client.ts';
-import { array, boolean, parameters, string } from '../../core/schema.ts';
+import { array, boolean, nullable, parameters, string } from '../../core/schema.ts';
 import { RootPlatformInfo, RootSourceResyncStatus, Version } from '../schemas.ts';
 
 /**
@@ -30,7 +30,15 @@ const CLUSTER_VERSION = /* @__PURE__ */ operation({
     method: 'GET',
     path: '/api/engine/v2/cluster/versions',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: null,
     response: /* @__PURE__ */ array(Version),
     name: 'root.clusterVersion',
@@ -52,7 +60,15 @@ const PLATFORM_INFO = /* @__PURE__ */ operation({
     method: 'GET',
     path: '/api/engine/v2/platform',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: null,
     response: RootPlatformInfo,
     name: 'root.platformInfo',
@@ -74,7 +90,15 @@ const ROOT = /* @__PURE__ */ operation({
     method: 'GET',
     path: '/api/engine/v2',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: null,
     response: 'text',
     name: 'root.root',
@@ -96,7 +120,15 @@ const SCOPES = /* @__PURE__ */ operation({
     method: 'GET',
     path: '/api/engine/v2/scopes',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: null,
     response: /* @__PURE__ */ array(/* @__PURE__ */ string()),
     name: 'root.scopes',
@@ -105,8 +137,7 @@ const SCOPES = /* @__PURE__ */ operation({
 /**
  * Can be used in a similar manner to a webhook for drivers.
  *
- * Can be used in a similar manner to a webhook for drivers pushes arbitrary data to channels in
- * redis
+ * pushes arbitrary data to channels in redis
  *
  * `POST /api/engine/v2/signal`
  */
@@ -125,6 +156,13 @@ const SIGNAL = /* @__PURE__ */ operation({
         {
             /** the path we would like to send data to */
             channel: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['channel'],
     ),
@@ -136,10 +174,9 @@ const SIGNAL = /* @__PURE__ */ operation({
 /**
  * Publishes every module's state and every model's metadata to the MQTT brokers again.
  *
- * publishes every module's state and every model's metadata to the MQTT brokers again. With
- * `clear`, everything source publishes is removed from the brokers first, for when what they hold
- * has drifted. Runs in the background: 202 once started, 409 while one is running. Progress is at
- * `GET /source/resync`
+ * With `clear`, everything source publishes is removed from the brokers first, for when what they
+ * hold has drifted. Runs in the background: 202 once started, 409 while one is running. Progress is
+ * at `GET /source/resync`
  *
  * `POST /api/engine/v2/source/resync`
  */
@@ -157,6 +194,13 @@ const SOURCE_RESYNC = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters({
         /** remove everything source publishes from the brokers first */
         clear: /* @__PURE__ */ boolean(),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: RootSourceResyncStatus,
@@ -179,7 +223,15 @@ const SOURCE_RESYNC_STATUS = /* @__PURE__ */ operation({
     method: 'GET',
     path: '/api/engine/v2/source/resync',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: null,
     response: RootSourceResyncStatus,
     name: 'root.sourceResyncStatus',
@@ -201,7 +253,15 @@ const VERSION = /* @__PURE__ */ operation({
     method: 'GET',
     path: '/api/engine/v2/version',
     path_keys: [],
-    params: /* @__PURE__ */ parameters({}),
+    params: /* @__PURE__ */ parameters({
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    }),
     body: null,
     response: Version,
     name: 'root.version',

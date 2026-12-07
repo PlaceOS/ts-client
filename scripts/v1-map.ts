@@ -688,11 +688,19 @@ function hasPutAndPatch(operations: readonly V2Operation[], operation: V2Operati
     return methods.has('PUT') && methods.has('PATCH');
 }
 
-/** `true` when the operation has a query parameter that no other argument gives. */
+/**
+ * Query parameters that nearly each operation has. They select the organisation and the domain of
+ * the request, so they are not a place for the data of a 6.x body.
+ */
+const SCOPE_PARAMS: ReadonlySet<string> = new Set(['organisation_id', 'authority_id']);
+
+/** `true` when the operation has a data query parameter that no other argument gives. */
 function hasOpenQuery(operation: V2Operation, entries: readonly ObjectEntry[]): boolean {
     const given = new Set(entries.map((entry) => (entry.kind === 'property' ? entry.key : '')));
     const path_keys = operation.segments.map((segment) => /^\{(\w+)\}$/.exec(segment)?.[1]);
-    return [...operation.params].some((key) => !path_keys.includes(key) && !given.has(key));
+    return [...operation.params].some(
+        (key) => !path_keys.includes(key) && !given.has(key) && !SCOPE_PARAMS.has(key),
+    );
 }
 
 /** The operation with this path. A fixed segment is a better match than a `{key}`. */

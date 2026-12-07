@@ -26,9 +26,8 @@ import { PlaylistItem } from '../schemas.ts';
 /**
  * Add a new media item. Non-admin callers must supply `group_id`.
  *
- * add a new media item. Non-admin callers must supply `group_id` (and hold Create permission on
- * that group); the item is auto-linked via a GroupPlaylistItem junction row so the creator can see
- * it immediately.
+ * (and hold Create permission on that group); the item is auto-linked via a GroupPlaylistItem
+ * junction row so the creator can see it immediately.
  *
  * `POST /api/engine/v2/signage/media`
  */
@@ -46,6 +45,13 @@ const CREATE = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters({
         /** group id to auto-link the new item to (required for non-admin callers) */
         group_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: PlaylistItem,
     response: PlaylistItem,
@@ -55,9 +61,9 @@ const CREATE = /* @__PURE__ */ operation({
 /**
  * Remove a media item from the library. With `group_id` the item is.
  *
- * remove a media item from the library. With `group_id` the item is unlinked from that group (its
- * `GroupPlaylistItem` row is removed) and remains available to any other groups it is shared with;
- * when that was its last group link the item itself is deleted so nothing is orphaned.
+ * unlinked from that group (its `GroupPlaylistItem` row is removed) and remains available to any
+ * other groups it is shared with; when that was its last group link the item itself is deleted so
+ * nothing is orphaned.
  *
  * `DELETE /api/engine/v2/signage/media/{id}`
  */
@@ -77,10 +83,16 @@ const DESTROY = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             /**
              * remove the item from this group instead of deleting it outright (caller needs Delete
-             * or
-             * Manage on the group); the item is deleted if no group links remain
+             * or Manage on the group); the item is deleted if no group links remain
              */
             group_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -91,8 +103,6 @@ const DESTROY = /* @__PURE__ */ operation({
 
 /**
  * List media items for the current authority.
- *
- * list media items for the current authority.
  *
  * Non-admin callers see only items linked to groups they're a member of (direct or transitive).
  * `group_id=...` scopes to a single group by default. `q=...` is a case-insensitive substring
@@ -127,6 +137,13 @@ const QUERY = /* @__PURE__ */ operation({
         ref: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** deprecated, ignored — search covers the resource's indexed fields */
         fields: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(PlaylistItem),
@@ -136,11 +153,11 @@ const QUERY = /* @__PURE__ */ operation({
 /**
  * Remove a tag from every media item carrying it, or with.
  *
- * remove a tag from every media item carrying it, or with `remove_media=true` remove the tagged
- * media itself. Authority-wide is admin/support only. A single-group operation requires Read and
- * Update (or Manage) on that group, or Read and Delete when removing media. An expanded operation
- * requires Update on each matched item, or Delete on every matched group link when removing media.
- * Group-scoped media removal keeps items that are still linked outside the scope.
+ * `remove_media=true` remove the tagged media itself. Authority-wide is admin/support only. A
+ * single-group operation requires Read and Update (or Manage) on that group, or Read and Delete
+ * when removing media. An expanded operation requires Update on each matched item, or Delete on
+ * every matched group link when removing media. Group-scoped media removal keeps items that are
+ * still linked outside the scope.
  *
  * `DELETE /api/engine/v2/signage/media/tags`
  */
@@ -163,16 +180,22 @@ const REMOVE_TAG = /* @__PURE__ */ operation({
             remove_media: /* @__PURE__ */ boolean(),
             /**
              * select the media group. A single-group operation requires Read and Update, or Read
-             * and Delete
-             * when removing media.
+             * and Delete when removing media.
              */
             group_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /**
              * with group_id, also include media linked to readable descendant groups. Requires
-             * Update on
-             * every matched item, or Delete on every matched group link when removing media.
+             * Update on every matched item, or Delete on every matched group link when removing
+             * media.
              */
             include_child_data: /* @__PURE__ */ boolean(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['tag'],
     ),
@@ -184,9 +207,9 @@ const REMOVE_TAG = /* @__PURE__ */ operation({
 /**
  * Rename a tag on every media item carrying it. Items that already carry.
  *
- * rename a tag on every media item carrying it. Items that already carry `new_tag` end up with it
- * once. Authority-wide is admin/support only. A single-group operation requires Read and Update (or
- * Manage) on that group. An expanded operation requires Update access to every matched item.
+ * `new_tag` end up with it once. Authority-wide is admin/support only. A single-group operation
+ * requires Read and Update (or Manage) on that group. An expanded operation requires Update access
+ * to every matched item.
  *
  * `PATCH /api/engine/v2/signage/media/tags`
  */
@@ -213,10 +236,16 @@ const RENAME_TAG = /* @__PURE__ */ operation({
             group_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /**
              * with group_id, also include media linked to readable descendant groups. Every matched
-             * item
-             * must allow Update.
+             * item must allow Update.
              */
             include_child_data: /* @__PURE__ */ boolean(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['current_tag', 'new_tag'],
     ),
@@ -228,9 +257,8 @@ const RENAME_TAG = /* @__PURE__ */ operation({
 /**
  * Share one or more media items into another signage group via.
  *
- * Share one or more media items into another signage group via `GroupPlaylistItem` junctions.
- * Existing junctions are preserved (no duplicates); the response separates newly-created links from
- * ones that were already in place.
+ * `GroupPlaylistItem` junctions. Existing junctions are preserved (no duplicates); the response
+ * separates newly-created links from ones that were already in place.
  *
  * Permissions: - sys_admin / support: any signage group in the caller's authority. - regular user:
  * must hold Share or Manage on the target group, and must have Read on each item they're trying to
@@ -257,6 +285,13 @@ const SHARE = /* @__PURE__ */ operation({
             items: /* @__PURE__ */ array(/* @__PURE__ */ string()),
             /** target group id (must participate in the 'signage' subsystem) */
             to: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['items', 'to'],
     ),
@@ -274,8 +309,7 @@ const SHARE = /* @__PURE__ */ operation({
 /**
  * Return the details of the requested media item, including the groups.
  *
- * return the details of the requested media item, including the groups it has been shared with and
- * the playlists it appears in
+ * it has been shared with and the playlists it appears in
  *
  * `GET /api/engine/v2/signage/media/{id}`
  */
@@ -293,6 +327,13 @@ const SHOW = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -304,10 +345,10 @@ const SHOW = /* @__PURE__ */ operation({
 /**
  * Return the number of media items carrying each tag. Scopes the same.
  *
- * return the number of media items carrying each tag. Scopes the same way as `index`/`tags`:
- * `group_id=...` limits to media linked to that group by default (caller must have Read on it).
- * Without `group_id`, admin/support callers see counts across the authority while regular users see
- * counts from media in groups they can read. An item carrying a tag twice still counts once.
+ * way as `index`/`tags`: `group_id=...` limits to media linked to that group by default (caller
+ * must have Read on it). Without `group_id`, admin/support callers see counts across the authority
+ * while regular users see counts from media in groups they can read. An item carrying a tag twice
+ * still counts once.
  *
  * `GET /api/engine/v2/signage/media/tag_counts`
  */
@@ -327,6 +368,13 @@ const TAG_COUNTS = /* @__PURE__ */ operation({
         group_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** with group_id, also count media linked to readable descendant groups */
         include_child_data: /* @__PURE__ */ boolean(),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ record(/* @__PURE__ */ integer('Int32')),
@@ -336,10 +384,9 @@ const TAG_COUNTS = /* @__PURE__ */ operation({
 /**
  * Return the distinct tags in use by media. Scopes the same way as.
  *
- * return the distinct tags in use by media. Scopes the same way as `index`: `group_id=...` limits
- * to media linked to that group by default (caller must have Read on it). Without `group_id`,
- * admin/support callers see every tag in the authority while regular users see tags from media in
- * groups they can read.
+ * `index`: `group_id=...` limits to media linked to that group by default (caller must have Read on
+ * it). Without `group_id`, admin/support callers see every tag in the authority while regular users
+ * see tags from media in groups they can read.
  *
  * `GET /api/engine/v2/signage/media/tags`
  */
@@ -359,6 +406,13 @@ const TAGS = /* @__PURE__ */ operation({
         group_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** with group_id, also include tags on media linked to readable descendant groups */
         include_child_data: /* @__PURE__ */ boolean(),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: /* @__PURE__ */ array(/* @__PURE__ */ string()),
@@ -384,6 +438,13 @@ const THUMBNAIL = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),
@@ -411,6 +472,13 @@ const UPDATE = /* @__PURE__ */ operation({
     params: /* @__PURE__ */ parameters(
         {
             id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),

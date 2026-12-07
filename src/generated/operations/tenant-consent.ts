@@ -45,6 +45,13 @@ const AZURE_ADMIN_CONSENT_CALLBACK = /* @__PURE__ */ operation({
         error: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /** Description of the error */
         error_description: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /**
+         * organisation selected for this REST request; all roles default to the authenticated
+         * domain owner when omitted
+         */
+        organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        /** target domain when an organisation has multiple domains */
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
     response: 'text',
@@ -54,8 +61,7 @@ const AZURE_ADMIN_CONSENT_CALLBACK = /* @__PURE__ */ operation({
 /**
  * Progress of an in-flight admin-consent flow, polled by the progress page.
  *
- * progress of an in-flight admin-consent flow, polled by the progress page. The flow id is an
- * unguessable capability token; the payload contains no secrets.
+ * The flow id is an unguessable capability token; the payload contains no secrets.
  *
  * `GET /api/engine/v2/admin_consent/flow/{flow_id}`
  */
@@ -74,6 +80,13 @@ const FLOW_STATUS = /* @__PURE__ */ operation({
         {
             /** Flow identifier issued by the consent callback */
             flow_id: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['flow_id'],
     ),
@@ -99,9 +112,8 @@ const QUERY = /* @__PURE__ */ operation({
             id: /* @__PURE__ */ string(),
             /**
              * filters results by the given text: a record matches when any word matches its
-             * searchable
-             * fields as a whole word, and the last word also matches as a prefix (search as you
-             * type)
+             * searchable fields as a whole word, and the last word also matches as a prefix (search
+             * as you type)
              */
             q: /* @__PURE__ */ string(),
             /** the maximum number of results to return */
@@ -112,6 +124,13 @@ const QUERY = /* @__PURE__ */ operation({
             ref: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
             /** deprecated, ignored — search covers the resource's indexed fields */
             fields: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         },
         ['id'],
     ),

@@ -78,6 +78,13 @@ export interface ClientConfig {
     readonly mock?: CallMock;
     /** Gets a debug log entry for each call. See `LogFunction`. */
     readonly log?: LogFunction;
+    /**
+     * Selects the organisation of each request. The client calls it before each request. It adds
+     * the ID as `organisation_id` to each operation that has that parameter, when the input does
+     * not give one. `null` or `''` sends no selection, so the server uses the organisation of the
+     * login domain. The client never adds it to `domains.update`, where it moves the domain.
+     */
+    readonly organisation_id?: () => string | null;
 }
 
 /**
@@ -108,6 +115,7 @@ export interface Client {
     readonly missing_fields: 'error' | 'zero';
     readonly mock: CallMock | null;
     readonly log: LogFunction | null;
+    readonly organisation_id: (() => string | null) | null;
 }
 
 export interface CallOptions {
@@ -274,6 +282,7 @@ export function createClient(config: ClientConfig): Client {
         missing_fields: config.missing_fields ?? 'error',
         mock: config.mock ?? null,
         log: config.log ?? null,
+        organisation_id: config.organisation_id ?? null,
     });
 }
 
@@ -437,7 +446,8 @@ async function send(
     options: CallOptions,
 ): Promise<Result<Reply<unknown>, CallError>> {
     assert(isRecord(input), 'the input is an object');
-    const { body, ...params } = input;
+    const selected = selectOrganisation(client, operation, input);
+    const { body, ...params } = selected;
 
     // Check the data immediately before it leaves the program, as a pair to the response parse.
     const params_checked = checkRequest(operation.params, params);
@@ -466,7 +476,7 @@ async function send(
     const mock = client.mock;
     if (mock !== null) {
         const answered = await waitWithin(
-            () => Promise.resolve(mock({ name: operation.name, input })),
+            () => Promise.resolve(mock({ name: operation.name, input: selected })),
             deadline_ms,
             signal,
         );
@@ -547,6 +557,30 @@ async function send(
         };
     }
     return { ok: true, value: { ...reply, data: data.value } };
+}
+
+/**
+ * Operations where `organisation_id` is not a selection. On `domains.update` it moves the domain to
+ * that organisation.
+ */
+const ORGANISATION_MOVES: ReadonlySet<string> = new Set(['domains.update']);
+
+/**
+ * The input with the organisation of the client, when the operation has an `organisation_id`
+ * parameter and the input does not give one. An input with `organisation_id: null` sends none.
+ */
+function selectOrganisation(
+    client: Client,
+    operation: AnyOperation,
+    input: Readonly<Record<string, unknown>>,
+): Readonly<Record<string, unknown>> {
+    if (client.organisation_id === null || input['organisation_id'] !== undefined) return input;
+    const node = operation.params.node;
+    assert(node.kind === 'object', 'the params schema is an object');
+    if (!node.keys.has('organisation_id') || ORGANISATION_MOVES.has(operation.name)) return input;
+    const id = client.organisation_id();
+    if (id === null || id === '') return input;
+    return { ...input, organisation_id: id };
 }
 
 /**
