@@ -188,8 +188,8 @@ if (!result.ok && result.error.kind === 'redirecting') {
 }
 ```
 
-Copy `oauth-resp.html` from the package to your application, and use its URL as `redirect_uri`. The
-client ID is the MD5 of `redirect_uri`, as in 6.x.
+Copy `node_modules/@placeos/ts-client/oauth-resp.html` to your application, and use its URL as
+`redirect_uri`. The client ID is the MD5 of `redirect_uri`, as in 6.x.
 
 `session.start()` loads `/auth/authority`, and gets a credential in this order:
 
@@ -585,7 +585,10 @@ marker arguments, and it finds the 7.x operation with the same method and path.
 - The token requests send their parameters in the body, not in the URL. A password is not in the
   URL.
 - A trusted application with the `implicit` grant uses the `code` grant with PKCE.
-- The frame login checks the `state`. It needs the `oauth-resp.html` of 7.x.
+- The frame login checks the `state`. It needs the `oauth-resp.html` of 7.x, which is at the root
+  of the package: `node_modules/@placeos/ts-client/oauth-resp.html`. 6.x had it in `dist/`. Change
+  the path in the asset list of your build. A build does not always fail when an asset path finds
+  no file.
 - The session removes `x-api-key` from the URL after it reads it.
 - With an API key, a call does not follow a redirect. It gets a `network` error. On a redirect to
   another origin, `fetch` removes `Authorization`, but it keeps `X-API-Key`.
