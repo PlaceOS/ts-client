@@ -949,6 +949,7 @@ const ZoneSchema = /* @__PURE__ */ object(
         triggers: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
         images: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
         playlists: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
+        sign_layout: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         place_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         parent_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
@@ -1172,6 +1173,44 @@ export interface SignagePlugin extends Output<typeof SignagePluginSchema> {}
 export interface SignagePluginInput extends Input<typeof SignagePluginSchema> {}
 export const SignagePlugin: Schema<SignagePlugin, SignagePluginInput> = SignagePluginSchema;
 
+const SignageSyncSchema = /* @__PURE__ */ object(
+    {
+        /** the zone describing the wall */
+        zone_id: /* @__PURE__ */ string(),
+        /** the wall grid, one string per row: 1 is a display, 0 is empty space */
+        layout: /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        /** this display's index among the 1s in the layout, row by row, left to right */
+        index: /* @__PURE__ */ integer('Int32'),
+        /** this display's zero-based column in the layout */
+        column: /* @__PURE__ */ integer('Int32'),
+        /** this display's zero-based row in the layout */
+        row: /* @__PURE__ */ integer('Int32'),
+        /** the number of columns in the layout */
+        columns: /* @__PURE__ */ integer('Int32'),
+        /** the number of rows in the layout */
+        rows: /* @__PURE__ */ integer('Int32'),
+        /**
+         * unix epoch (ms) the timeline described by this payload starts, identical for every
+         * display in the wall
+         */
+        effective_at: /* @__PURE__ */ integer(),
+    },
+    ['zone_id', 'layout', 'index', 'column', 'row', 'columns', 'rows', 'effective_at'],
+);
+/**
+ * Video wall playback sync for a display that is part of a wall. Every display in the wall receives
+ * the same `layout` and `effective_at`, so each can independently work out what should be on screen
+ * and crop its own region (`column`, `row`) of the wall.
+ */
+export interface SignageSync extends Output<typeof SignageSyncSchema> {}
+export interface SignageSyncInput extends Input<typeof SignageSyncSchema> {}
+/**
+ * Video wall playback sync for a display that is part of a wall. Every display in the wall receives
+ * the same `layout` and `effective_at`, so each can independently work out what should be on screen
+ * and crop its own region (`column`, `row`) of the wall.
+ */
+export const SignageSync: Schema<SignageSync, SignageSyncInput> = SignageSyncSchema;
+
 const SignageTemplateLayoutPositionSchema = /* @__PURE__ */ literal([
     'top',
     'bottom',
@@ -1289,6 +1328,8 @@ const ControlSystemSchema = /* @__PURE__ */ object(
         sign_width: /* @__PURE__ */ nullable(/* @__PURE__ */ integer('Int32')),
         playlists: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
         signage: /* @__PURE__ */ nullable(/* @__PURE__ */ boolean()),
+        sign_sync_zone_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        sign_sync_index: /* @__PURE__ */ nullable(/* @__PURE__ */ integer('Int32')),
         /** Unix time in seconds. */
         signage_last_seen: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
         playlist_item_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
@@ -1310,6 +1351,7 @@ const ControlSystemSchema = /* @__PURE__ */ object(
         template_schedules: /* @__PURE__ */ nullable(
             /* @__PURE__ */ array(SignageTemplateSystemTemplate),
         ),
+        sync: /* @__PURE__ */ nullable(SignageSync),
         id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         update_triggers: /* @__PURE__ */ boolean(),
     },
