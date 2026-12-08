@@ -154,6 +154,11 @@ const QUERY = /* @__PURE__ */ operation({
         /** only rows owned by this organisation (must be within reach) */
         organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         /**
+         * true: only zones configured as a video wall (sign_layout set), false: only zones that are
+         * not
+         */
+        video_wall: /* @__PURE__ */ nullable(/* @__PURE__ */ boolean()),
+        /**
          * filters results by the given text: a record matches when any word matches its searchable
          * fields as a whole word, and the last word also matches as a prefix (search as you type)
          */
