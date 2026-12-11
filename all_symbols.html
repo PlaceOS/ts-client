@@ -371,12 +371,12 @@ where the cookie does not reach the socket. There it goes in the query, as in 6.
     </div><div id="namespace_build_monitor_cancel" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
 <div class="namespaceItemContent">
 		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;build_monitor.cancel.html" title="build_monitor.cancel">
-			    <span>build_monitor.cancel</span><span>(<div class="ml-4"><div><span>input<span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">CANCEL</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">CANCEL</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p><code>DELETE /api/engine/v2/build/cancel/{job}</code></p>
+			    <span>build_monitor.cancel</span><span>(<div class="ml-4"><div><span>input<span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">CANCEL</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">CANCEL</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Cancels a pending or running driver compilation job.</p>
 </div></div></div>
     </div><div id="namespace_build_monitor_monitor" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
 <div class="namespaceItemContent">
 		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;build_monitor.monitor.html" title="build_monitor.monitor">
-			    <span>build_monitor.monitor</span><span>(<div class="ml-4"><div><span>input<span class="td-op">?</span><span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">MONITOR</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">MONITOR</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p><code>GET /api/engine/v2/build/monitor</code></p>
+			    <span>build_monitor.monitor</span><span>(<div class="ml-4"><div><span>input<span class="td-op">?</span><span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">MONITOR</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">MONITOR</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Lists the driver compilation jobs in the given state, including the.</p>
 </div></div></div>
     </div><div id="namespace_call" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
 <div class="namespaceItemContent">
@@ -464,6 +464,31 @@ application starts. A second call replaces the client.</p>
 <div class="namespaceItemContent">
 		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;createRealtime.html" title="createRealtime">
 			    <span>createRealtime</span><span>(<span><span>config<span>: <span class="td-ref">RealtimeConfig</span></span></span></span>)<span>: <span class="td-ref">Realtime</span></span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Makes a realtime client. It connects when it first needs to.</p>
+</div></div></div>
+    </div><div id="namespace_device_proxies_create" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
+<div class="namespaceItemContent">
+		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;device_proxies.create.html" title="device_proxies.create">
+			    <span>device_proxies.create</span><span>(<div class="ml-4"><div><span>input<span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">CREATE</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">CREATE</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Add a device proxy to this domain.</p>
+</div></div></div>
+    </div><div id="namespace_device_proxies_destroy" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
+<div class="namespaceItemContent">
+		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;device_proxies.destroy.html" title="device_proxies.destroy">
+			    <span>device_proxies.destroy</span><span>(<div class="ml-4"><div><span>input<span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">DESTROY</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">DESTROY</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Remove a device proxy.</p>
+</div></div></div>
+    </div><div id="namespace_device_proxies_query" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
+<div class="namespaceItemContent">
+		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;device_proxies.query.html" title="device_proxies.query">
+			    <span>device_proxies.query</span><span>(<div class="ml-4"><div><span>input<span class="td-op">?</span><span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">QUERY</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">QUERY</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>List the device proxies of this domain.</p>
+</div></div></div>
+    </div><div id="namespace_device_proxies_show" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
+<div class="namespaceItemContent">
+		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;device_proxies.show.html" title="device_proxies.show">
+			    <span>device_proxies.show</span><span>(<div class="ml-4"><div><span>input<span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">SHOW</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">SHOW</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Show a device proxy.</p>
+</div></div></div>
+    </div><div id="namespace_device_proxies_update" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
+<div class="namespaceItemContent">
+		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;device_proxies.update.html" title="device_proxies.update">
+			    <span>device_proxies.update</span><span>(<div class="ml-4"><div><span>input<span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">UPDATE</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">UPDATE</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Update a device proxy, fields left out are kept.</p>
 </div></div></div>
     </div><div id="namespace_domains_create" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
 <div class="namespaceItemContent">
@@ -1836,7 +1861,7 @@ to request the next page.</p>
     </div><div id="namespace_systems_camera" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
 <div class="namespaceItemContent">
 		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;systems.camera.html" title="systems.camera">
-			    <span>systems.camera</span><span>(<div class="ml-4"><div><span>input<span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">CAMERA</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">CAMERA</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Fetches a JPEG or PNG snapshot from the first camera feed with this exact name.</p>
+			    <span>systems.camera</span><span>(<div class="ml-4"><div><span>input<span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">CAMERA</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">CAMERA</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Fetches a snapshot from the first camera feed with this exact name.</p>
 </div></div></div>
     </div><div id="namespace_systems_create" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
 <div class="namespaceItemContent">
@@ -2037,6 +2062,66 @@ to request the next page.</p>
 <div class="namespaceItemContent">
 		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;uploads.update.html" title="uploads.update">
 			    <span>uploads.update</span><span>(<div class="ml-4"><div><span>input<span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">UPDATE</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">UPDATE</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Save your resumable upload progress and grab the next signed request.</p>
+</div></div></div>
+    </div><div id="namespace_url_proxy_device" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
+<div class="namespaceItemContent">
+		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;url_proxy.device.html" title="url_proxy.device">
+			    <span>url_proxy.device</span><span>(<div class="ml-4"><div><span>input<span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">DEVICE</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">DEVICE</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Proxies the request to a device, authenticating with the device proxy's.</p>
+</div></div></div>
+    </div><div id="namespace_url_proxy_devicedelete" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
+<div class="namespaceItemContent">
+		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;url_proxy.deviceDelete.html" title="url_proxy.deviceDelete">
+			    <span>url_proxy.deviceDelete</span><span>(<div class="ml-4"><div><span>input<span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">DEVICE_DELETE</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">DEVICE_DELETE</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Proxies the request to a device, authenticating with the device proxy's.</p>
+</div></div></div>
+    </div><div id="namespace_url_proxy_devicepatch" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
+<div class="namespaceItemContent">
+		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;url_proxy.devicePatch.html" title="url_proxy.devicePatch">
+			    <span>url_proxy.devicePatch</span><span>(<div class="ml-4"><div><span>input<span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">DEVICE_PATCH</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">DEVICE_PATCH</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Proxies the request to a device, authenticating with the device proxy's.</p>
+</div></div></div>
+    </div><div id="namespace_url_proxy_devicepost" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
+<div class="namespaceItemContent">
+		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;url_proxy.devicePost.html" title="url_proxy.devicePost">
+			    <span>url_proxy.devicePost</span><span>(<div class="ml-4"><div><span>input<span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">DEVICE_POST</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">DEVICE_POST</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Proxies the request to a device, authenticating with the device proxy's.</p>
+</div></div></div>
+    </div><div id="namespace_url_proxy_deviceput" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
+<div class="namespaceItemContent">
+		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;url_proxy.devicePut.html" title="url_proxy.devicePut">
+			    <span>url_proxy.devicePut</span><span>(<div class="ml-4"><div><span>input<span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">DEVICE_PUT</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">DEVICE_PUT</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Proxies the request to a device, authenticating with the device proxy's.</p>
+</div></div></div>
+    </div><div id="namespace_url_proxy_devicewithoutpath" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
+<div class="namespaceItemContent">
+		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;url_proxy.deviceWithoutPath.html" title="url_proxy.deviceWithoutPath">
+			    <span>url_proxy.deviceWithoutPath</span><span>(<div class="ml-4"><div><span>input<span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">DEVICE_WITHOUT_PATH</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">DEVICE_WITHOUT_PATH</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Proxies the request to a device, authenticating with the device proxy's.</p>
+</div></div></div>
+    </div><div id="namespace_url_proxy_devicewithoutpathdelete" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
+<div class="namespaceItemContent">
+		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;url_proxy.deviceWithoutPathDelete.html" title="url_proxy.deviceWithoutPathDelete">
+			    <span>url_proxy.deviceWithoutPathDelete</span><span>(<div class="ml-4"><div><span>input<span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">DEVICE_WITHOUT_PATH_DELETE</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">DEVICE_WITHOUT_PATH_DELETE</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Proxies the request to a device, authenticating with the device proxy's.</p>
+</div></div></div>
+    </div><div id="namespace_url_proxy_devicewithoutpathpatch" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
+<div class="namespaceItemContent">
+		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;url_proxy.deviceWithoutPathPatch.html" title="url_proxy.deviceWithoutPathPatch">
+			    <span>url_proxy.deviceWithoutPathPatch</span><span>(<div class="ml-4"><div><span>input<span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">DEVICE_WITHOUT_PATH_PATCH</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">DEVICE_WITHOUT_PATH_PATCH</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Proxies the request to a device, authenticating with the device proxy's.</p>
+</div></div></div>
+    </div><div id="namespace_url_proxy_devicewithoutpathpost" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
+<div class="namespaceItemContent">
+		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;url_proxy.deviceWithoutPathPost.html" title="url_proxy.deviceWithoutPathPost">
+			    <span>url_proxy.deviceWithoutPathPost</span><span>(<div class="ml-4"><div><span>input<span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">DEVICE_WITHOUT_PATH_POST</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">DEVICE_WITHOUT_PATH_POST</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Proxies the request to a device, authenticating with the device proxy's.</p>
+</div></div></div>
+    </div><div id="namespace_url_proxy_devicewithoutpathput" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
+<div class="namespaceItemContent">
+		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;url_proxy.deviceWithoutPathPut.html" title="url_proxy.deviceWithoutPathPut">
+			    <span>url_proxy.deviceWithoutPathPut</span><span>(<div class="ml-4"><div><span>input<span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">DEVICE_WITHOUT_PATH_PUT</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">DEVICE_WITHOUT_PATH_PUT</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Proxies the request to a device, authenticating with the device proxy's.</p>
+</div></div></div>
+    </div><div id="namespace_url_proxy_fetchimage" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
+<div class="namespaceItemContent">
+		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;url_proxy.fetchImage.html" title="url_proxy.fetchImage">
+			    <span>url_proxy.fetchImage</span><span>(<div class="ml-4"><div><span>input<span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">FETCH_IMAGE</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">FETCH_IMAGE</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Fetches a JPEG, PNG, GIF or WebP from a device, up to 5 MiB, using a.</p>
+</div></div></div>
+    </div><div id="namespace_url_proxy_fetchimagewithoutpath" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
+<div class="namespaceItemContent">
+		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;url_proxy.fetchImageWithoutPath.html" title="url_proxy.fetchImageWithoutPath">
+			    <span>url_proxy.fetchImageWithoutPath</span><span>(<div class="ml-4"><div><span>input<span>: <span class="td-ref">OperationInput</span>&lt;<span class="td-ref">FETCH_IMAGE_WITHOUT_PATH</span>&gt;</span></span>,</div><div><span>options<span class="td-op">?</span><span>: <span class="td-ref">CallOptions</span></span></span></div></div>)<span>: <span class="td-ref">Promise</span>&lt;<span class="td-ref">CallResult</span>&lt;<span class="td-ref">FETCH_IMAGE_WITHOUT_PATH</span>&gt;&gt;</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>Fetches a JPEG, PNG, GIF or WebP from a device, up to 5 MiB, using a.</p>
 </div></div></div>
     </div><div id="namespace_url_proxy_proxy" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Function bg-Function/15 dark:text-FunctionDark dark:bg-FunctionDark/15" title="Function">f</div></div>
 <div class="namespaceItemContent">
@@ -2700,6 +2785,16 @@ login domain. The client never adds it to <code>domains.update</code>, where it 
                   <span>module_id</span><span>: <span class="td-kw">string</span></span></a></li><li>
                 <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;DebugTarget.html#property_sys">
                   <span>sys</span><span>: <span class="td-kw">string</span></span></a></li></ul></div>
+    </div><div id="namespace_deviceproxiesdeviceproxyparams" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Interface bg-Interface/15 dark:text-InterfaceDark dark:bg-InterfaceDark/15" title="Interface">I</div><div class="text-Variable bg-Variable/15 dark:text-VariableDark dark:bg-VariableDark/15" title="Variable">v</div></div>
+<div class="namespaceItemContent">
+		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;DeviceProxiesDeviceProxyParams.html" title="DeviceProxiesDeviceProxyParams">
+			    <span>DeviceProxiesDeviceProxyParams</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>What a client may send. <code>secrets</code> is a JSON object whose keys depend on the auth type: replaced
+when present, kept when left out. Send an empty <code>script</code> to remove it.</p>
+</div></div></div>
+    </div><div id="namespace_deviceproxiesdeviceproxyparamsinput" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Interface bg-Interface/15 dark:text-InterfaceDark dark:bg-InterfaceDark/15" title="Interface">I</div></div>
+<div class="namespaceItemContent">
+		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;DeviceProxiesDeviceProxyParamsInput.html" title="DeviceProxiesDeviceProxyParamsInput">
+			    <span>DeviceProxiesDeviceProxyParamsInput</span></a></div>
     </div><div id="namespace_domain" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Interface bg-Interface/15 dark:text-InterfaceDark dark:bg-InterfaceDark/15" title="Interface">I</div><div class="text-Variable bg-Variable/15 dark:text-VariableDark dark:bg-VariableDark/15" title="Variable">v</div></div>
 <div class="namespaceItemContent">
 		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;Domain.html" title="Domain">
@@ -3160,6 +3255,11 @@ help to find a problem, such as a status. Never a secret. Empty for <code>group_
 </div></div><ul class="namespaceItemContentSubItems"><li>
                 <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;Operation.html#property_body">
                   <span>body</span><span>: <span class="td-ref">B</span></span></a></li><li>
+                <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;Operation.html#property_glob_keys">
+                  <span>glob_keys</span><span>: <span class="td-kw">readonly</span> <span class="td-kw">string</span>[]</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>The path keys that take the rest of the path, such as the path on a device for the device
+proxy. Their value can have slashes, which separate segments, and each segment is encoded.
+A <code>?</code> starts the query string for the other server, which the client sends as it is.</p>
+</div></div></li><li>
                 <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;Operation.html#property_method">
                   <span>method</span><span>: <span class="td-ref">HttpMethod</span></span></a></li><li>
                 <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;Operation.html#property_name">
@@ -3167,6 +3267,11 @@ help to find a problem, such as a status. Never a secret. Empty for <code>group_
 </div></div></li><li>
                 <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;Operation.html#property_params">
                   <span>params</span><span>: <span class="td-ref">P</span></span></a></li><li>
+                <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;Operation.html#property_pass_through">
+                  <span>pass_through</span><span>: <span class="td-kw">boolean</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>The server sends the request on to another server, such as a device, and returns its
+response. A 401 or a 511 can come from that server, so the client does not renew the
+credential and does not send the request again.</p>
+</div></div></li><li>
                 <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;Operation.html#property_path">
                   <span>path</span><span>: <span class="td-kw">string</span></span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>The path template, for example <code>/api/engine/v2/zones/{id}</code>.</p>
 </div></div></li><li>
@@ -4168,6 +4273,11 @@ namespace.</p>
 <div class="namespaceItemContent">
 		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;cluster.html" title="cluster">
 			    <span>cluster</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>The <code>Cluster</code> controller of the API. Import it as the <code>cluster</code> namespace.</p>
+</div></div></div>
+    </div><div id="namespace_device_proxies" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Namespace bg-Namespace/15 dark:text-NamespaceDark dark:bg-NamespaceDark/15" title="Namespace">N</div></div>
+<div class="namespaceItemContent">
+		    <a href=".&#x2F;.&#x2F;index.ts&#x2F;~&#x2F;device_proxies.html" title="device_proxies">
+			    <span>device_proxies</span></a><div class="namespaceItemContentDoc"><div class="markdown_summary"><p>The <code>DeviceProxies</code> controller of the API. Import it as the <code>device_proxies</code> namespace.</p>
 </div></div></div>
     </div><div id="namespace_domains" class="namespaceItem" ><div class="docNodeKindIcon"><div class="text-Namespace bg-Namespace/15 dark:text-NamespaceDark dark:bg-NamespaceDark/15" title="Namespace">N</div></div>
 <div class="namespaceItemContent">
