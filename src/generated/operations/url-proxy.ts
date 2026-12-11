@@ -11,7 +11,7 @@ import {
     type CallResult,
     type OperationInput,
 } from '../../core/client.ts';
-import { nullable, parameters, string } from '../../core/schema.ts';
+import { json, nullable, parameters, string } from '../../core/schema.ts';
 import { ImagePayload } from '../schemas.ts';
 
 /**
@@ -57,6 +57,7 @@ const DEVICE = /* @__PURE__ */ operation({
     response: 'bytes',
     name: 'url_proxy.device',
     glob_keys: ['path'],
+    pass_through: true,
 });
 
 /**
@@ -102,6 +103,7 @@ const DEVICE_DELETE = /* @__PURE__ */ operation({
     response: 'bytes',
     name: 'url_proxy.deviceDelete',
     glob_keys: ['path'],
+    pass_through: true,
 });
 
 /**
@@ -143,10 +145,11 @@ const DEVICE_PATCH = /* @__PURE__ */ operation({
         },
         ['slug', 'scheme', 'host', 'path'],
     ),
-    body: null,
+    body: /* @__PURE__ */ json(),
     response: 'bytes',
     name: 'url_proxy.devicePatch',
     glob_keys: ['path'],
+    pass_through: true,
 });
 
 /**
@@ -188,10 +191,11 @@ const DEVICE_POST = /* @__PURE__ */ operation({
         },
         ['slug', 'scheme', 'host', 'path'],
     ),
-    body: null,
+    body: /* @__PURE__ */ json(),
     response: 'bytes',
     name: 'url_proxy.devicePost',
     glob_keys: ['path'],
+    pass_through: true,
 });
 
 /**
@@ -233,10 +237,11 @@ const DEVICE_PUT = /* @__PURE__ */ operation({
         },
         ['slug', 'scheme', 'host', 'path'],
     ),
-    body: null,
+    body: /* @__PURE__ */ json(),
     response: 'bytes',
     name: 'url_proxy.devicePut',
     glob_keys: ['path'],
+    pass_through: true,
 });
 
 /**
@@ -279,6 +284,7 @@ const DEVICE_WITHOUT_PATH = /* @__PURE__ */ operation({
     body: null,
     response: 'bytes',
     name: 'url_proxy.deviceWithoutPath',
+    pass_through: true,
 });
 
 /**
@@ -321,6 +327,7 @@ const DEVICE_WITHOUT_PATH_DELETE = /* @__PURE__ */ operation({
     body: null,
     response: 'bytes',
     name: 'url_proxy.deviceWithoutPathDelete',
+    pass_through: true,
 });
 
 /**
@@ -360,9 +367,10 @@ const DEVICE_WITHOUT_PATH_PATCH = /* @__PURE__ */ operation({
         },
         ['slug', 'scheme', 'host'],
     ),
-    body: null,
+    body: /* @__PURE__ */ json(),
     response: 'bytes',
     name: 'url_proxy.deviceWithoutPathPatch',
+    pass_through: true,
 });
 
 /**
@@ -402,9 +410,10 @@ const DEVICE_WITHOUT_PATH_POST = /* @__PURE__ */ operation({
         },
         ['slug', 'scheme', 'host'],
     ),
-    body: null,
+    body: /* @__PURE__ */ json(),
     response: 'bytes',
     name: 'url_proxy.deviceWithoutPathPost',
+    pass_through: true,
 });
 
 /**
@@ -444,9 +453,10 @@ const DEVICE_WITHOUT_PATH_PUT = /* @__PURE__ */ operation({
         },
         ['slug', 'scheme', 'host'],
     ),
-    body: null,
+    body: /* @__PURE__ */ json(),
     response: 'bytes',
     name: 'url_proxy.deviceWithoutPathPut',
+    pass_through: true,
 });
 
 /**

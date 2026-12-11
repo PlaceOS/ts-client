@@ -212,7 +212,8 @@ const JSON_TEXT_FIELDS: ReadonlyMap<string, readonly string[]> = new Map([
  * Operations that forward each HTTP method to another server, such as the device proxy. The
  * document numbers the methods of one path: `device`, `device_2` and so on. Each method gets its
  * own function, named after the method: `device`, `devicePost`, `devicePut`. GET keeps the name of
- * the action. The data is the body that the other server sent, as a `Uint8Array`. Each entry is
+ * the action. A POST, PUT or PATCH takes a JSON body. The data is the body that the other server
+ * sent, as a `Uint8Array`. Each entry is
  * the operation ID without its number, and comes from the source of PlaceOS/rest-api.
  */
 const PASS_THROUGH_OPERATIONS: ReadonlySet<string> = new Set([
@@ -432,6 +433,8 @@ interface OperationPlan {
     readonly path_keys: readonly string[];
     /** The path keys that take the rest of the path, see `GLOB_PATH_PARAMETERS`. */
     readonly glob_keys: readonly string[];
+    /** The operation forwards the request to another server, see `PASS_THROUGH_OPERATIONS`. */
+    readonly pass_through: boolean;
     readonly summary: string;
     readonly description: string;
     /** Code of the expressions. */
@@ -702,8 +705,8 @@ function planOperation(
     const imports: Imports = { combinators: new Set(), schemas: new Set() };
     const success = asNode(field(responses, status), `${operation_id} ${status}`);
     const content = field(success, 'content');
-    const bytes =
-        BYTES_RESPONSE_OPERATIONS.has(operation_id) || passThroughOperation(operation_id) !== null;
+    const pass_through = passThroughOperation(operation_id) !== null;
+    const bytes = BYTES_RESPONSE_OPERATIONS.has(operation_id) || pass_through;
     assert(!bytes || content === undefined, `${operation_id} has no response schema`);
     let response = bytes ? "'bytes'" : "'text'";
     if (JSON_RESPONSE_OPERATIONS.has(operation_id)) {
@@ -775,6 +778,13 @@ function planOperation(
         );
         body = emitSchema(schemas, schema, imports, 0);
     }
+    // The document gives no body for a pass-through operation, but the server forwards the body of
+    // a POST, PUT or PATCH. The client sends it as JSON.
+    if (pass_through && (method === 'post' || method === 'put' || method === 'patch')) {
+        assert(body === null, `${operation_id} has no body in the document`);
+        imports.combinators.add('json');
+        body = 'json()';
+    }
 
     return {
         operation_id,
@@ -784,6 +794,7 @@ function planOperation(
         path,
         path_keys,
         glob_keys,
+        pass_through,
         summary: optionalString(field(operation, 'summary'), `${operation_id} summary`) ?? '',
         description: optionalString(field(operation, 'description'), operation_id) ?? '',
         params,
@@ -1306,6 +1317,7 @@ function writeOperationsFile(
                 (plan.glob_keys.length > 0
                     ? `glob_keys: ${JSON.stringify(plan.glob_keys)},\n`
                     : '') +
+                (plan.pass_through ? `pass_through: true,\n` : '') +
                 `});\n`,
         );
     }

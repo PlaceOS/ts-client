@@ -194,8 +194,15 @@ export interface Operation<
     /**
      * The path keys that take the rest of the path, such as the path on a device for the device
      * proxy. Their value can have slashes, which separate segments, and each segment is encoded.
+     * A `?` starts the query string for the other server, which the client sends as it is.
      */
     readonly glob_keys?: readonly string[];
+    /**
+     * The server sends the request on to another server, such as a device, and returns its
+     * response. A 401 or a 511 can come from that server, so the client does not renew the
+     * credential and does not send the request again.
+     */
+    readonly pass_through?: boolean;
 }
 
 export type AnyOperation = Operation<AnySchema, AnySchema | null, AnySchema | RawResponse>;
@@ -525,7 +532,7 @@ async function send(
         response = fetched.value;
 
         const status = response.status;
-        if (client.auth.kind !== 'credential') break;
+        if (client.auth.kind !== 'credential' || operation.pass_through === true) break;
         if (status !== 401 && status !== 511) break;
         if (attempt + 1 >= AUTH_ATTEMPTS_MAX) break;
         const credential_auth = client.auth;
@@ -662,12 +669,21 @@ function buildUrl(
     params: Readonly<Record<string, unknown>>,
 ): string {
     let path = operation.path;
+    // The query string of a glob parameter, for the other server. See `glob_keys`.
+    let glob_query = '';
     for (const key of operation.path_keys) {
-        const text = queryScalar(params[key]);
+        let text = queryScalar(params[key]);
+        const glob = operation.glob_keys?.includes(key) === true;
+        const mark = glob ? text.indexOf('?') : -1;
+        if (mark >= 0) {
+            glob_query = text.slice(mark + 1);
+            text = text.slice(0, mark);
+            assert(!glob_query.includes('#'), `the query of "${key}" has no #`);
+        }
         // An empty segment sends the request to a different endpoint, such as the collection.
         // `encodeURIComponent` keeps dots, and URL parsing removes `.` and `..` segments.
         assert(text.length > 0, `the path parameter "${key}" is not empty`);
-        const segments = operation.glob_keys?.includes(key) ? text.split('/') : [text];
+        const segments = glob ? text.split('/') : [text];
         for (const segment of segments) {
             assert(
                 segment !== '.' && segment !== '..',
@@ -692,7 +708,9 @@ function buildUrl(
             query.append(name, queryScalar(value));
         }
     }
-    const query_text = query.toString();
+    // The parameters of the operation come first: the server reads the first value of a name, so
+    // a device query cannot replace a parameter such as `organisation_id`.
+    const query_text = [query.toString(), glob_query].filter((part) => part.length > 0).join('&');
     if (query_text.length === 0) return `${base_url}${path}`;
     return `${base_url}${path}?${query_text}`;
 }
