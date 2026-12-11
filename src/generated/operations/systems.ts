@@ -66,7 +66,9 @@ const ADD_MODULE = /* @__PURE__ */ operation({
 });
 
 /**
- * Fetches a JPEG or PNG snapshot from the first camera feed with this exact name.
+ * Fetches a snapshot from the first camera feed with this exact name.
+ *
+ * Feeds on the device proxy routes return a JPEG, PNG, GIF or WebP, others a JPEG or PNG.
  *
  * `GET /api/engine/v2/systems/{sys_id}/camera/{name}`
  */

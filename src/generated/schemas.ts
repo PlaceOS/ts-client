@@ -1361,6 +1361,34 @@ export interface ControlSystem extends Output<typeof ControlSystemSchema> {}
 export interface ControlSystemInput extends Input<typeof ControlSystemSchema> {}
 export const ControlSystem: Schema<ControlSystem, ControlSystemInput> = ControlSystemSchema;
 
+const DeviceProxiesDeviceProxyParamsSchema = /* @__PURE__ */ object({
+    slug: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    name: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    description: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    auth_type: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    secrets: /* @__PURE__ */ nullable(/* @__PURE__ */ json()),
+    script: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    verify_tls: /* @__PURE__ */ nullable(/* @__PURE__ */ boolean()),
+});
+/**
+ * What a client may send. `secrets` is a JSON object whose keys depend on the auth type: replaced
+ * when present, kept when left out. Send an empty `script` to remove it.
+ */
+export interface DeviceProxiesDeviceProxyParams extends Output<
+    typeof DeviceProxiesDeviceProxyParamsSchema
+> {}
+export interface DeviceProxiesDeviceProxyParamsInput extends Input<
+    typeof DeviceProxiesDeviceProxyParamsSchema
+> {}
+/**
+ * What a client may send. `secrets` is a JSON object whose keys depend on the auth type: replaced
+ * when present, kept when left out. Send an empty `script` to remove it.
+ */
+export const DeviceProxiesDeviceProxyParams: Schema<
+    DeviceProxiesDeviceProxyParams,
+    DeviceProxiesDeviceProxyParamsInput
+> = DeviceProxiesDeviceProxyParamsSchema;
+
 const DoorkeeperApplicationSchema = /* @__PURE__ */ object({
     name: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     secret: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),

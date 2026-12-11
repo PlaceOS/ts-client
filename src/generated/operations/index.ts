@@ -13,6 +13,7 @@ export * as build_monitor from './build-monitor.ts';
 export * as chat_gpt from './chat-gpt.ts';
 export * as chat_gpt_plugin from './chat-gpt-plugin.ts';
 export * as cluster from './cluster.ts';
+export * as device_proxies from './device-proxies.ts';
 export * as domains from './domains.ts';
 export * as drivers from './drivers.ts';
 export * as edges from './edges.ts';

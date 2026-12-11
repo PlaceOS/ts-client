@@ -90,6 +90,20 @@ const DOWNLOAD = operation({
 
 const LOGS = operation({ ...DOWNLOAD, response: 'text', name: 'items.logs' });
 
+const DEVICE = operation({
+    method: 'GET',
+    path: '/api/proxy/{slug}/{path}',
+    path_keys: ['slug', 'path'],
+    params: parameters({ slug: string(), path: string(), resolution: nullable(string()) }, [
+        'slug',
+        'path',
+    ]),
+    body: null,
+    response: 'bytes',
+    name: 'items.device',
+    glob_keys: ['path'],
+});
+
 describe('call', () => {
     test('puts parameters in the path and query, and sends the body as JSON', async () => {
         const { fetch, sent } = fakeFetch(() => jsonResponse({ id: 'item 1' }));
@@ -259,9 +273,74 @@ describe('call', () => {
             'the path parameter "id" is not empty',
         );
         await expect(call(UPDATE, { id: '..', body: {} }, { client })).rejects.toThrow(
-            'the path parameter "id" is not . or ..',
+            'the path parameter "id" has no . or .. segment',
         );
         expect(sent).toHaveLength(0);
+    });
+
+    test('encodes each segment of a glob path parameter, and keeps its slashes', async () => {
+        const { fetch, sent } = fakeFetch(() => new Response('frame'));
+        const client = clientWith(fetch);
+        const result = await call(
+            DEVICE,
+            { slug: 'cam', path: 'axis-cgi/jpg/image file.cgi', resolution: '640x480' },
+            { client },
+        );
+        expect(result.ok).toBe(true);
+        expect(sent[0]?.url).toBe(
+            'https://placeos.test/api/proxy/cam/axis-cgi/jpg/image%20file.cgi?resolution=640x480',
+        );
+        // A slash in a path parameter that is not a glob is part of the value.
+        await call(DEVICE, { slug: 'a/b', path: 'x' }, { client });
+        expect(sent[1]?.url).toBe('https://placeos.test/api/proxy/a%2Fb/x');
+        // A `?` starts the query string for the device, after the other query parameters.
+        await call(
+            DEVICE,
+            { slug: 'cam', path: 'image.cgi?size=640&q=a%20b', resolution: 'hd' },
+            {
+                client,
+            },
+        );
+        expect(sent[2]?.url).toBe(
+            'https://placeos.test/api/proxy/cam/image.cgi?resolution=hd&size=640&q=a%20b',
+        );
+        // URL parsing removes `.` and `..` segments, so the request would go to another path.
+        await expect(call(DEVICE, { slug: 'cam', path: 'a/../b' }, { client })).rejects.toThrow(
+            'the path parameter "path" has no . or .. segment',
+        );
+        expect(sent).toHaveLength(3);
+    });
+
+    test('a 401 of a pass-through operation does not renew the credential', async () => {
+        const { fetch, sent } = fakeFetch(() => new Response('denied', { status: 401 }));
+        let renewals = 0;
+        const auth: Auth = {
+            kind: 'credential',
+            credential: async () => ({ kind: 'bearer', token: 'abc' }),
+            rejected: async () => {
+                renewals += 1;
+                return true;
+            },
+        };
+        const pass_through = operation({ ...DEVICE, pass_through: true });
+        const result = await call(
+            pass_through,
+            { slug: 'cam', path: 'ptz' },
+            {
+                client: clientWith(fetch, { auth }),
+            },
+        );
+        expect(result.ok === false && result.error.kind === 'http' && result.error.text).toBe(
+            'denied',
+        );
+        expect(renewals).toBe(0);
+        expect(sent).toHaveLength(1);
+    });
+
+    test('checks that a glob key is a path key', () => {
+        expect(() => operation({ ...DEVICE, glob_keys: ['resolution'] })).toThrow(
+            'the glob key "resolution" is a path key',
+        );
     });
 });
 

@@ -11,7 +11,540 @@ import {
     type CallResult,
     type OperationInput,
 } from '../../core/client.ts';
-import { nullable, parameters, string } from '../../core/schema.ts';
+import { json, nullable, parameters, string } from '../../core/schema.ts';
+import { ImagePayload } from '../schemas.ts';
+
+/**
+ * Proxies the request to a device, authenticating with the device proxy's.
+ *
+ * stored credentials. The status, headers and body are streamed back. Request headers are
+ * forwarded, less the caller's PlaceOS credentials.
+ *
+ * `GET /api/engine/v2/proxy/device/{slug}/{scheme}/{host}/{path}`
+ */
+export function device(
+    input: OperationInput<typeof DEVICE>,
+    options?: CallOptions,
+): Promise<CallResult<typeof DEVICE>> {
+    return call(DEVICE, input, options);
+}
+
+const DEVICE = /* @__PURE__ */ operation({
+    method: 'GET',
+    path: '/api/engine/v2/proxy/device/{slug}/{scheme}/{host}/{path}',
+    path_keys: ['slug', 'scheme', 'host', 'path'],
+    params: /* @__PURE__ */ parameters(
+        {
+            /** the device proxy slug, unique within this domain */
+            slug: /* @__PURE__ */ string(),
+            /** the device protocol, http or https */
+            scheme: /* @__PURE__ */ string(),
+            /** the device address, with an optional port */
+            host: /* @__PURE__ */ string(),
+            /** the path on the device */
+            path: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        },
+        ['slug', 'scheme', 'host', 'path'],
+    ),
+    body: null,
+    response: 'bytes',
+    name: 'url_proxy.device',
+    glob_keys: ['path'],
+    pass_through: true,
+});
+
+/**
+ * Proxies the request to a device, authenticating with the device proxy's.
+ *
+ * stored credentials. The status, headers and body are streamed back. Request headers are
+ * forwarded, less the caller's PlaceOS credentials.
+ *
+ * `DELETE /api/engine/v2/proxy/device/{slug}/{scheme}/{host}/{path}`
+ */
+export function deviceDelete(
+    input: OperationInput<typeof DEVICE_DELETE>,
+    options?: CallOptions,
+): Promise<CallResult<typeof DEVICE_DELETE>> {
+    return call(DEVICE_DELETE, input, options);
+}
+
+const DEVICE_DELETE = /* @__PURE__ */ operation({
+    method: 'DELETE',
+    path: '/api/engine/v2/proxy/device/{slug}/{scheme}/{host}/{path}',
+    path_keys: ['slug', 'scheme', 'host', 'path'],
+    params: /* @__PURE__ */ parameters(
+        {
+            /** the device proxy slug, unique within this domain */
+            slug: /* @__PURE__ */ string(),
+            /** the device protocol, http or https */
+            scheme: /* @__PURE__ */ string(),
+            /** the device address, with an optional port */
+            host: /* @__PURE__ */ string(),
+            /** the path on the device */
+            path: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        },
+        ['slug', 'scheme', 'host', 'path'],
+    ),
+    body: null,
+    response: 'bytes',
+    name: 'url_proxy.deviceDelete',
+    glob_keys: ['path'],
+    pass_through: true,
+});
+
+/**
+ * Proxies the request to a device, authenticating with the device proxy's.
+ *
+ * stored credentials. The status, headers and body are streamed back. Request headers are
+ * forwarded, less the caller's PlaceOS credentials.
+ *
+ * `PATCH /api/engine/v2/proxy/device/{slug}/{scheme}/{host}/{path}`
+ */
+export function devicePatch(
+    input: OperationInput<typeof DEVICE_PATCH>,
+    options?: CallOptions,
+): Promise<CallResult<typeof DEVICE_PATCH>> {
+    return call(DEVICE_PATCH, input, options);
+}
+
+const DEVICE_PATCH = /* @__PURE__ */ operation({
+    method: 'PATCH',
+    path: '/api/engine/v2/proxy/device/{slug}/{scheme}/{host}/{path}',
+    path_keys: ['slug', 'scheme', 'host', 'path'],
+    params: /* @__PURE__ */ parameters(
+        {
+            /** the device proxy slug, unique within this domain */
+            slug: /* @__PURE__ */ string(),
+            /** the device protocol, http or https */
+            scheme: /* @__PURE__ */ string(),
+            /** the device address, with an optional port */
+            host: /* @__PURE__ */ string(),
+            /** the path on the device */
+            path: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        },
+        ['slug', 'scheme', 'host', 'path'],
+    ),
+    body: /* @__PURE__ */ json(),
+    response: 'bytes',
+    name: 'url_proxy.devicePatch',
+    glob_keys: ['path'],
+    pass_through: true,
+});
+
+/**
+ * Proxies the request to a device, authenticating with the device proxy's.
+ *
+ * stored credentials. The status, headers and body are streamed back. Request headers are
+ * forwarded, less the caller's PlaceOS credentials.
+ *
+ * `POST /api/engine/v2/proxy/device/{slug}/{scheme}/{host}/{path}`
+ */
+export function devicePost(
+    input: OperationInput<typeof DEVICE_POST>,
+    options?: CallOptions,
+): Promise<CallResult<typeof DEVICE_POST>> {
+    return call(DEVICE_POST, input, options);
+}
+
+const DEVICE_POST = /* @__PURE__ */ operation({
+    method: 'POST',
+    path: '/api/engine/v2/proxy/device/{slug}/{scheme}/{host}/{path}',
+    path_keys: ['slug', 'scheme', 'host', 'path'],
+    params: /* @__PURE__ */ parameters(
+        {
+            /** the device proxy slug, unique within this domain */
+            slug: /* @__PURE__ */ string(),
+            /** the device protocol, http or https */
+            scheme: /* @__PURE__ */ string(),
+            /** the device address, with an optional port */
+            host: /* @__PURE__ */ string(),
+            /** the path on the device */
+            path: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        },
+        ['slug', 'scheme', 'host', 'path'],
+    ),
+    body: /* @__PURE__ */ json(),
+    response: 'bytes',
+    name: 'url_proxy.devicePost',
+    glob_keys: ['path'],
+    pass_through: true,
+});
+
+/**
+ * Proxies the request to a device, authenticating with the device proxy's.
+ *
+ * stored credentials. The status, headers and body are streamed back. Request headers are
+ * forwarded, less the caller's PlaceOS credentials.
+ *
+ * `PUT /api/engine/v2/proxy/device/{slug}/{scheme}/{host}/{path}`
+ */
+export function devicePut(
+    input: OperationInput<typeof DEVICE_PUT>,
+    options?: CallOptions,
+): Promise<CallResult<typeof DEVICE_PUT>> {
+    return call(DEVICE_PUT, input, options);
+}
+
+const DEVICE_PUT = /* @__PURE__ */ operation({
+    method: 'PUT',
+    path: '/api/engine/v2/proxy/device/{slug}/{scheme}/{host}/{path}',
+    path_keys: ['slug', 'scheme', 'host', 'path'],
+    params: /* @__PURE__ */ parameters(
+        {
+            /** the device proxy slug, unique within this domain */
+            slug: /* @__PURE__ */ string(),
+            /** the device protocol, http or https */
+            scheme: /* @__PURE__ */ string(),
+            /** the device address, with an optional port */
+            host: /* @__PURE__ */ string(),
+            /** the path on the device */
+            path: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        },
+        ['slug', 'scheme', 'host', 'path'],
+    ),
+    body: /* @__PURE__ */ json(),
+    response: 'bytes',
+    name: 'url_proxy.devicePut',
+    glob_keys: ['path'],
+    pass_through: true,
+});
+
+/**
+ * Proxies the request to a device, authenticating with the device proxy's.
+ *
+ * stored credentials. The status, headers and body are streamed back. Request headers are
+ * forwarded, less the caller's PlaceOS credentials.
+ *
+ * `GET /api/engine/v2/proxy/device/{slug}/{scheme}/{host}`
+ */
+export function deviceWithoutPath(
+    input: OperationInput<typeof DEVICE_WITHOUT_PATH>,
+    options?: CallOptions,
+): Promise<CallResult<typeof DEVICE_WITHOUT_PATH>> {
+    return call(DEVICE_WITHOUT_PATH, input, options);
+}
+
+const DEVICE_WITHOUT_PATH = /* @__PURE__ */ operation({
+    method: 'GET',
+    path: '/api/engine/v2/proxy/device/{slug}/{scheme}/{host}',
+    path_keys: ['slug', 'scheme', 'host'],
+    params: /* @__PURE__ */ parameters(
+        {
+            /** the device proxy slug, unique within this domain */
+            slug: /* @__PURE__ */ string(),
+            /** the device protocol, http or https */
+            scheme: /* @__PURE__ */ string(),
+            /** the device address, with an optional port */
+            host: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        },
+        ['slug', 'scheme', 'host'],
+    ),
+    body: null,
+    response: 'bytes',
+    name: 'url_proxy.deviceWithoutPath',
+    pass_through: true,
+});
+
+/**
+ * Proxies the request to a device, authenticating with the device proxy's.
+ *
+ * stored credentials. The status, headers and body are streamed back. Request headers are
+ * forwarded, less the caller's PlaceOS credentials.
+ *
+ * `DELETE /api/engine/v2/proxy/device/{slug}/{scheme}/{host}`
+ */
+export function deviceWithoutPathDelete(
+    input: OperationInput<typeof DEVICE_WITHOUT_PATH_DELETE>,
+    options?: CallOptions,
+): Promise<CallResult<typeof DEVICE_WITHOUT_PATH_DELETE>> {
+    return call(DEVICE_WITHOUT_PATH_DELETE, input, options);
+}
+
+const DEVICE_WITHOUT_PATH_DELETE = /* @__PURE__ */ operation({
+    method: 'DELETE',
+    path: '/api/engine/v2/proxy/device/{slug}/{scheme}/{host}',
+    path_keys: ['slug', 'scheme', 'host'],
+    params: /* @__PURE__ */ parameters(
+        {
+            /** the device proxy slug, unique within this domain */
+            slug: /* @__PURE__ */ string(),
+            /** the device protocol, http or https */
+            scheme: /* @__PURE__ */ string(),
+            /** the device address, with an optional port */
+            host: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        },
+        ['slug', 'scheme', 'host'],
+    ),
+    body: null,
+    response: 'bytes',
+    name: 'url_proxy.deviceWithoutPathDelete',
+    pass_through: true,
+});
+
+/**
+ * Proxies the request to a device, authenticating with the device proxy's.
+ *
+ * stored credentials. The status, headers and body are streamed back. Request headers are
+ * forwarded, less the caller's PlaceOS credentials.
+ *
+ * `PATCH /api/engine/v2/proxy/device/{slug}/{scheme}/{host}`
+ */
+export function deviceWithoutPathPatch(
+    input: OperationInput<typeof DEVICE_WITHOUT_PATH_PATCH>,
+    options?: CallOptions,
+): Promise<CallResult<typeof DEVICE_WITHOUT_PATH_PATCH>> {
+    return call(DEVICE_WITHOUT_PATH_PATCH, input, options);
+}
+
+const DEVICE_WITHOUT_PATH_PATCH = /* @__PURE__ */ operation({
+    method: 'PATCH',
+    path: '/api/engine/v2/proxy/device/{slug}/{scheme}/{host}',
+    path_keys: ['slug', 'scheme', 'host'],
+    params: /* @__PURE__ */ parameters(
+        {
+            /** the device proxy slug, unique within this domain */
+            slug: /* @__PURE__ */ string(),
+            /** the device protocol, http or https */
+            scheme: /* @__PURE__ */ string(),
+            /** the device address, with an optional port */
+            host: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        },
+        ['slug', 'scheme', 'host'],
+    ),
+    body: /* @__PURE__ */ json(),
+    response: 'bytes',
+    name: 'url_proxy.deviceWithoutPathPatch',
+    pass_through: true,
+});
+
+/**
+ * Proxies the request to a device, authenticating with the device proxy's.
+ *
+ * stored credentials. The status, headers and body are streamed back. Request headers are
+ * forwarded, less the caller's PlaceOS credentials.
+ *
+ * `POST /api/engine/v2/proxy/device/{slug}/{scheme}/{host}`
+ */
+export function deviceWithoutPathPost(
+    input: OperationInput<typeof DEVICE_WITHOUT_PATH_POST>,
+    options?: CallOptions,
+): Promise<CallResult<typeof DEVICE_WITHOUT_PATH_POST>> {
+    return call(DEVICE_WITHOUT_PATH_POST, input, options);
+}
+
+const DEVICE_WITHOUT_PATH_POST = /* @__PURE__ */ operation({
+    method: 'POST',
+    path: '/api/engine/v2/proxy/device/{slug}/{scheme}/{host}',
+    path_keys: ['slug', 'scheme', 'host'],
+    params: /* @__PURE__ */ parameters(
+        {
+            /** the device proxy slug, unique within this domain */
+            slug: /* @__PURE__ */ string(),
+            /** the device protocol, http or https */
+            scheme: /* @__PURE__ */ string(),
+            /** the device address, with an optional port */
+            host: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        },
+        ['slug', 'scheme', 'host'],
+    ),
+    body: /* @__PURE__ */ json(),
+    response: 'bytes',
+    name: 'url_proxy.deviceWithoutPathPost',
+    pass_through: true,
+});
+
+/**
+ * Proxies the request to a device, authenticating with the device proxy's.
+ *
+ * stored credentials. The status, headers and body are streamed back. Request headers are
+ * forwarded, less the caller's PlaceOS credentials.
+ *
+ * `PUT /api/engine/v2/proxy/device/{slug}/{scheme}/{host}`
+ */
+export function deviceWithoutPathPut(
+    input: OperationInput<typeof DEVICE_WITHOUT_PATH_PUT>,
+    options?: CallOptions,
+): Promise<CallResult<typeof DEVICE_WITHOUT_PATH_PUT>> {
+    return call(DEVICE_WITHOUT_PATH_PUT, input, options);
+}
+
+const DEVICE_WITHOUT_PATH_PUT = /* @__PURE__ */ operation({
+    method: 'PUT',
+    path: '/api/engine/v2/proxy/device/{slug}/{scheme}/{host}',
+    path_keys: ['slug', 'scheme', 'host'],
+    params: /* @__PURE__ */ parameters(
+        {
+            /** the device proxy slug, unique within this domain */
+            slug: /* @__PURE__ */ string(),
+            /** the device protocol, http or https */
+            scheme: /* @__PURE__ */ string(),
+            /** the device address, with an optional port */
+            host: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        },
+        ['slug', 'scheme', 'host'],
+    ),
+    body: /* @__PURE__ */ json(),
+    response: 'bytes',
+    name: 'url_proxy.deviceWithoutPathPut',
+    pass_through: true,
+});
+
+/**
+ * Fetches a JPEG, PNG, GIF or WebP from a device, up to 5 MiB, using a.
+ *
+ * device proxy's stored credentials. Takes the same parameters as the device route and returns the
+ * image directly to MCP clients.
+ *
+ * `GET /api/engine/v2/proxy/image/{slug}/{scheme}/{host}/{path}`
+ */
+export function fetchImage(
+    input: OperationInput<typeof FETCH_IMAGE>,
+    options?: CallOptions,
+): Promise<CallResult<typeof FETCH_IMAGE>> {
+    return call(FETCH_IMAGE, input, options);
+}
+
+const FETCH_IMAGE = /* @__PURE__ */ operation({
+    method: 'GET',
+    path: '/api/engine/v2/proxy/image/{slug}/{scheme}/{host}/{path}',
+    path_keys: ['slug', 'scheme', 'host', 'path'],
+    params: /* @__PURE__ */ parameters(
+        {
+            /** the device proxy slug, unique within this domain */
+            slug: /* @__PURE__ */ string(),
+            /** the device protocol, http or https */
+            scheme: /* @__PURE__ */ string(),
+            /** the device address, with an optional port */
+            host: /* @__PURE__ */ string(),
+            /** the path of the image on the device */
+            path: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        },
+        ['slug', 'scheme', 'host', 'path'],
+    ),
+    body: null,
+    response: /* @__PURE__ */ nullable(ImagePayload),
+    name: 'url_proxy.fetchImage',
+    glob_keys: ['path'],
+});
+
+/**
+ * Fetches a JPEG, PNG, GIF or WebP from a device, up to 5 MiB, using a.
+ *
+ * device proxy's stored credentials. Takes the same parameters as the device route and returns the
+ * image directly to MCP clients.
+ *
+ * `GET /api/engine/v2/proxy/image/{slug}/{scheme}/{host}`
+ */
+export function fetchImageWithoutPath(
+    input: OperationInput<typeof FETCH_IMAGE_WITHOUT_PATH>,
+    options?: CallOptions,
+): Promise<CallResult<typeof FETCH_IMAGE_WITHOUT_PATH>> {
+    return call(FETCH_IMAGE_WITHOUT_PATH, input, options);
+}
+
+const FETCH_IMAGE_WITHOUT_PATH = /* @__PURE__ */ operation({
+    method: 'GET',
+    path: '/api/engine/v2/proxy/image/{slug}/{scheme}/{host}',
+    path_keys: ['slug', 'scheme', 'host'],
+    params: /* @__PURE__ */ parameters(
+        {
+            /** the device proxy slug, unique within this domain */
+            slug: /* @__PURE__ */ string(),
+            /** the device protocol, http or https */
+            scheme: /* @__PURE__ */ string(),
+            /** the device address, with an optional port */
+            host: /* @__PURE__ */ string(),
+            /**
+             * organisation selected for this REST request; all roles default to the authenticated
+             * domain owner when omitted
+             */
+            organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+            /** target domain when an organisation has multiple domains */
+            authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        },
+        ['slug', 'scheme', 'host'],
+    ),
+    body: null,
+    response: /* @__PURE__ */ nullable(ImagePayload),
+    name: 'url_proxy.fetchImageWithoutPath',
+});
 
 /**
  * Proxy the request to the provided URL, forwarding request headers.

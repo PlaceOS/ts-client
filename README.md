@@ -681,6 +681,15 @@ The generator changes some parts of the document. Each change has a comment in
   path with the same signature is an alias, such as `checkin` for `check_in` in the staff API. The
   client has only the first path. A path with more segments gets a name from them, such as
   `showInstance` for `bookings/{id}/instance/{instance}`.
+- **Pass-through routes.** The device proxy sends each HTTP method on to the device, so each
+  method has a function: `url_proxy.device` sends GET, and `devicePost`, `devicePut`,
+  `devicePatch` and `deviceDelete` send the others. POST, PUT and PATCH take a JSON `body`. The
+  data is the body of the device as a `Uint8Array`. A 401 or 511 can come from the device, so the
+  client does not renew the credential for these calls. `PASS_THROUGH_OPERATIONS` in
+  `scripts/generate.ts` has the list. Their `path` takes the rest of the path, as
+  `axis-cgi/jpg/image.cgi?resolution=640x480`: the client encodes each segment and keeps the
+  slashes, and sends the text after `?` as the query string of the device.
+  `GLOB_PATH_PARAMETERS` has the list.
 - **A query parameter named `body`.** `body` of the input is the request body, so the `body` query
   parameter of `staff.events.book` (the description of the meeting) is `body_text` in the input.
   The query keeps the name `body`.
