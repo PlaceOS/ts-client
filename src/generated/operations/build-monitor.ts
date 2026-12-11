@@ -14,7 +14,11 @@ import {
 import { array, nullable, parameters, string, union } from '../../core/schema.ts';
 import { BuildMonitorCancelStatus, BuildMonitorTaskStatus, State } from '../schemas.ts';
 
-/** `DELETE /api/engine/v2/build/cancel/{job}` */
+/**
+ * Cancels a pending or running driver compilation job.
+ *
+ * `DELETE /api/engine/v2/build/cancel/{job}`
+ */
 export function cancel(
     input: OperationInput<typeof CANCEL>,
     options?: CallOptions,
@@ -45,7 +49,13 @@ const CANCEL = /* @__PURE__ */ operation({
     name: 'build_monitor.cancel',
 });
 
-/** `GET /api/engine/v2/build/monitor` */
+/**
+ * Lists the driver compilation jobs in the given state, including the.
+ *
+ * driver, repository, commit and the compiler error message when a build fails
+ *
+ * `GET /api/engine/v2/build/monitor`
+ */
 export function monitor(
     input: OperationInput<typeof MONITOR> = {},
     options?: CallOptions,

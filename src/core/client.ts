@@ -191,6 +191,11 @@ export interface Operation<
      * `body` is an example, because `body` of the input is the request body.
      */
     readonly wire_names?: Readonly<Record<string, string>>;
+    /**
+     * The path keys that take the rest of the path, such as the path on a device for the device
+     * proxy. Their value can have slashes, which separate segments, and each segment is encoded.
+     */
+    readonly glob_keys?: readonly string[];
 }
 
 export type AnyOperation = Operation<AnySchema, AnySchema | null, AnySchema | RawResponse>;
@@ -322,6 +327,9 @@ export function operation<
         template_keys.join() === definition.path_keys.join(),
         `the path keys of ${definition.path} are in path_keys`,
     );
+    for (const key of definition.glob_keys ?? []) {
+        assert(definition.path_keys.includes(key), `the glob key "${key}" is a path key`);
+    }
     return definition;
 }
 
@@ -659,8 +667,14 @@ function buildUrl(
         // An empty segment sends the request to a different endpoint, such as the collection.
         // `encodeURIComponent` keeps dots, and URL parsing removes `.` and `..` segments.
         assert(text.length > 0, `the path parameter "${key}" is not empty`);
-        assert(text !== '.' && text !== '..', `the path parameter "${key}" is not . or ..`);
-        path = path.replace(`{${key}}`, () => encodeURIComponent(text));
+        const segments = operation.glob_keys?.includes(key) ? text.split('/') : [text];
+        for (const segment of segments) {
+            assert(
+                segment !== '.' && segment !== '..',
+                `the path parameter "${key}" has no . or .. segment`,
+            );
+        }
+        path = path.replace(`{${key}}`, () => segments.map(encodeURIComponent).join('/'));
     }
 
     const node = operation.params.node;

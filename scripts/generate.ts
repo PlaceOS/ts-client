@@ -209,6 +209,34 @@ const JSON_TEXT_FIELDS: ReadonlyMap<string, readonly string[]> = new Map([
 ]);
 
 /**
+ * Operations that forward each HTTP method to another server, such as the device proxy. The
+ * document numbers the methods of one path: `device`, `device_2` and so on. Each method gets its
+ * own function, named after the method: `device`, `devicePost`, `devicePut`. GET keeps the name of
+ * the action. The data is the body that the other server sent, as a `Uint8Array`. Each entry is
+ * the operation ID without its number, and comes from the source of PlaceOS/rest-api.
+ */
+const PASS_THROUGH_OPERATIONS: ReadonlySet<string> = new Set([
+    'PlaceOS::Api::UrlProxy_device',
+    'PlaceOS::Api::UrlProxy_device_without_path',
+]);
+
+/** The operation ID of a pass-through operation without its number, or `null`. */
+function passThroughOperation(operation_id: string): string | null {
+    const base = operation_id.replace(/_\d+$/, '');
+    return PASS_THROUGH_OPERATIONS.has(base) ? base : null;
+}
+
+/**
+ * Path parameters that take the rest of the path (`*:path` in the server routes), by operation ID
+ * without its number. Their value can have slashes, so the client encodes each segment. Each entry
+ * comes from the source of PlaceOS/rest-api.
+ */
+const GLOB_PATH_PARAMETERS: ReadonlyMap<string, string> = new Map([
+    ['PlaceOS::Api::UrlProxy_device', 'path'],
+    ['PlaceOS::Api::UrlProxy_fetch_image', 'path'],
+]);
+
+/**
  * Operations without a response schema that send binary data: files, images and redirects to
  * files. Their data is a `Uint8Array`. The data of the other operations without a schema is the
  * body as text, because they send text, such as `modules.logs`, or no body, such as `destroy`.
@@ -402,6 +430,8 @@ interface OperationPlan {
     readonly method: (typeof METHODS)[number];
     readonly path: string;
     readonly path_keys: readonly string[];
+    /** The path keys that take the rest of the path, see `GLOB_PATH_PARAMETERS`. */
+    readonly glob_keys: readonly string[];
     readonly summary: string;
     readonly description: string;
     /** Code of the expressions. */
@@ -672,7 +702,8 @@ function planOperation(
     const imports: Imports = { combinators: new Set(), schemas: new Set() };
     const success = asNode(field(responses, status), `${operation_id} ${status}`);
     const content = field(success, 'content');
-    const bytes = BYTES_RESPONSE_OPERATIONS.has(operation_id);
+    const bytes =
+        BYTES_RESPONSE_OPERATIONS.has(operation_id) || passThroughOperation(operation_id) !== null;
     assert(!bytes || content === undefined, `${operation_id} has no response schema`);
     let response = bytes ? "'bytes'" : "'text'";
     if (JSON_RESPONSE_OPERATIONS.has(operation_id)) {
@@ -692,6 +723,12 @@ function planOperation(
 
     // The parameters: one object schema with the path parameters and the query parameters.
     const path_keys = [...path.matchAll(/\{([^}]+)\}/g)].map((match) => match[1] ?? '');
+    const glob_key = GLOB_PATH_PARAMETERS.get(operation_id.replace(/_\d+$/, ''));
+    assert(
+        glob_key === undefined || path_keys[path_keys.length - 1] === glob_key,
+        `${operation_id} ends its path with ${glob_key}`,
+    );
+    const glob_keys = glob_key === undefined ? [] : [glob_key];
     const fields: string[] = [];
     const required: string[] = [];
     const parameter_names = new Set<string>();
@@ -746,6 +783,7 @@ function planOperation(
         method,
         path,
         path_keys,
+        glob_keys,
         summary: optionalString(field(operation, 'summary'), `${operation_id} summary`) ?? '',
         description: optionalString(field(operation, 'description'), operation_id) ?? '',
         params,
@@ -786,6 +824,19 @@ function mergeRoutes(operations: readonly OperationPlan[]): OperationPlan[] {
                 routes.push(first);
                 continue;
             }
+            if (passThroughOperation(first.operation_id) !== null) {
+                // Each method is its own function. They have the same signature, so they are not
+                // aliases of each other: the alias check below compares the method too.
+                for (const plan of plans) {
+                    assert(
+                        passThroughOperation(plan.operation_id) !== null,
+                        `${plan.operation_id} is a pass-through operation`,
+                    );
+                    const suffix = plan.method === 'get' ? '' : `_${plan.method}`;
+                    kept.push({ ...plan, action: `${action}${suffix}` });
+                }
+                continue;
+            }
             assert(plans.length === 2, `${first.operation_id} has at most two methods on its path`);
             assert(
                 sameSignature(first, second),
@@ -795,6 +846,8 @@ function mergeRoutes(operations: readonly OperationPlan[]): OperationPlan[] {
             assert(methods === 'patch,put', `${first.operation_id} is a PATCH and PUT pair`);
             routes.push(first.method === 'patch' ? first : second);
         }
+        // A group of pass-through operations has no route left: each method is kept above.
+        if (routes.length === 0) continue;
         const distinct: OperationPlan[] = [];
         for (const route of routes) {
             const alias = distinct.some(
@@ -1249,6 +1302,9 @@ function writeOperationsFile(
                 `name: '${api.name_prefix}${snakeCase(controllerWords(controller))}.${function_name}',\n` +
                 (Object.keys(plan.wire_names).length > 0
                     ? `wire_names: ${JSON.stringify(plan.wire_names)},\n`
+                    : '') +
+                (plan.glob_keys.length > 0
+                    ? `glob_keys: ${JSON.stringify(plan.glob_keys)},\n`
                     : '') +
                 `});\n`,
         );
