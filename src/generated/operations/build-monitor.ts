@@ -50,9 +50,9 @@ const CANCEL = /* @__PURE__ */ operation({
 });
 
 /**
- * Lists the driver compilation jobs in the given state, including the.
+ * Lists driver compilation jobs in the given state for support users and admins.
  *
- * driver, repository, commit and the compiler error message when a build fails
+ * Includes the driver, repository, commit and compiler error message when a build fails.
  *
  * `GET /api/engine/v2/build/monitor`
  */
