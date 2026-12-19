@@ -1946,6 +1946,34 @@ export interface LdapAuthenticationInput extends Input<typeof LdapAuthentication
 export const LdapAuthentication: Schema<LdapAuthentication, LdapAuthenticationInput> =
     LdapAuthenticationSchema;
 
+const LdapAuthenticationPublicResponseSchema = /* @__PURE__ */ object(
+    {
+        created_at: /* @__PURE__ */ integer(),
+        updated_at: /* @__PURE__ */ integer(),
+        name: /* @__PURE__ */ string(),
+        port: /* @__PURE__ */ integer('Int32'),
+        auth_method: /* @__PURE__ */ string(),
+        uid: /* @__PURE__ */ string(),
+        host: /* @__PURE__ */ string(),
+        base: /* @__PURE__ */ string(),
+        bind_dn: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        filter: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    },
+    ['created_at', 'updated_at', 'name', 'port', 'auth_method', 'uid', 'host', 'base'],
+);
+export interface LdapAuthenticationPublicResponse extends Output<
+    typeof LdapAuthenticationPublicResponseSchema
+> {}
+export interface LdapAuthenticationPublicResponseInput extends Input<
+    typeof LdapAuthenticationPublicResponseSchema
+> {}
+export const LdapAuthenticationPublicResponse: Schema<
+    LdapAuthenticationPublicResponse,
+    LdapAuthenticationPublicResponseInput
+> = LdapAuthenticationPublicResponseSchema;
+
 const LlmProviderCapabilitiesSchema = /* @__PURE__ */ object(
     {
         id: /* @__PURE__ */ string(),
@@ -2314,6 +2342,52 @@ export interface OauthAuthentication extends Output<typeof OauthAuthenticationSc
 export interface OauthAuthenticationInput extends Input<typeof OauthAuthenticationSchema> {}
 export const OauthAuthentication: Schema<OauthAuthentication, OauthAuthenticationInput> =
     OauthAuthenticationSchema;
+
+const OauthAuthenticationPublicResponseSchema = /* @__PURE__ */ object(
+    {
+        created_at: /* @__PURE__ */ integer(),
+        updated_at: /* @__PURE__ */ integer(),
+        name: /* @__PURE__ */ string(),
+        client_id: /* @__PURE__ */ string(),
+        info_mappings: /* @__PURE__ */ record(/* @__PURE__ */ string()),
+        authorize_params: /* @__PURE__ */ record(/* @__PURE__ */ string()),
+        ensure_matching: /* @__PURE__ */ record(/* @__PURE__ */ array(/* @__PURE__ */ string())),
+        site: /* @__PURE__ */ string(),
+        authorize_url: /* @__PURE__ */ string(),
+        token_method: /* @__PURE__ */ string(),
+        auth_scheme: /* @__PURE__ */ string(),
+        token_url: /* @__PURE__ */ string(),
+        scope: /* @__PURE__ */ string(),
+        raw_info_url: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    },
+    [
+        'created_at',
+        'updated_at',
+        'name',
+        'client_id',
+        'info_mappings',
+        'authorize_params',
+        'ensure_matching',
+        'site',
+        'authorize_url',
+        'token_method',
+        'auth_scheme',
+        'token_url',
+        'scope',
+    ],
+);
+export interface OauthAuthenticationPublicResponse extends Output<
+    typeof OauthAuthenticationPublicResponseSchema
+> {}
+export interface OauthAuthenticationPublicResponseInput extends Input<
+    typeof OauthAuthenticationPublicResponseSchema
+> {}
+export const OauthAuthenticationPublicResponse: Schema<
+    OauthAuthenticationPublicResponse,
+    OauthAuthenticationPublicResponseInput
+> = OauthAuthenticationPublicResponseSchema;
 
 const OrganisationSchema = /* @__PURE__ */ object({
     created_at: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
@@ -2748,6 +2822,62 @@ export interface SamlAuthentication extends Output<typeof SamlAuthenticationSche
 export interface SamlAuthenticationInput extends Input<typeof SamlAuthenticationSchema> {}
 export const SamlAuthentication: Schema<SamlAuthentication, SamlAuthenticationInput> =
     SamlAuthenticationSchema;
+
+const SamlAuthenticationPublicResponseSchema = /* @__PURE__ */ object(
+    {
+        created_at: /* @__PURE__ */ integer(),
+        updated_at: /* @__PURE__ */ integer(),
+        name: /* @__PURE__ */ string(),
+        issuer: /* @__PURE__ */ string(),
+        idp_sso_target_url_runtime_params: /* @__PURE__ */ record(/* @__PURE__ */ string()),
+        name_identifier_format: /* @__PURE__ */ string(),
+        uid_attribute: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        assertion_consumer_service_url: /* @__PURE__ */ string(),
+        idp_sso_target_url: /* @__PURE__ */ string(),
+        idp_cert: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        idp_cert_fingerprint: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        attribute_service_name: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        attribute_statements: /* @__PURE__ */ record(
+            /* @__PURE__ */ array(/* @__PURE__ */ string()),
+        ),
+        request_attributes: /* @__PURE__ */ array(
+            /* @__PURE__ */ object(
+                {
+                    name: /* @__PURE__ */ string(),
+                    name_format: /* @__PURE__ */ string(),
+                    friendly_name: /* @__PURE__ */ string(),
+                },
+                ['name', 'name_format', 'friendly_name'],
+            ),
+        ),
+        idp_slo_target_url: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        slo_default_relay_state: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+    },
+    [
+        'created_at',
+        'updated_at',
+        'name',
+        'issuer',
+        'idp_sso_target_url_runtime_params',
+        'name_identifier_format',
+        'assertion_consumer_service_url',
+        'idp_sso_target_url',
+        'attribute_statements',
+        'request_attributes',
+    ],
+);
+export interface SamlAuthenticationPublicResponse extends Output<
+    typeof SamlAuthenticationPublicResponseSchema
+> {}
+export interface SamlAuthenticationPublicResponseInput extends Input<
+    typeof SamlAuthenticationPublicResponseSchema
+> {}
+export const SamlAuthenticationPublicResponse: Schema<
+    SamlAuthenticationPublicResponse,
+    SamlAuthenticationPublicResponseInput
+> = SamlAuthenticationPublicResponseSchema;
 
 const ScreenshotFormatSchema = /* @__PURE__ */ literal(['png', 'jpeg', 'webp']);
 export type ScreenshotFormat = Output<typeof ScreenshotFormatSchema>;

@@ -13,7 +13,7 @@ import {
     type OperationInput,
 } from '../../core/client.ts';
 import { array, integer, nullable, parameters, string } from '../../core/schema.ts';
-import { OauthAuthentication } from '../schemas.ts';
+import { OauthAuthentication, OauthAuthenticationPublicResponse } from '../schemas.ts';
 
 /**
  * Creates a new authentication method.
@@ -41,7 +41,7 @@ const CREATE = /* @__PURE__ */ operation({
         authority_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: OauthAuthentication,
-    response: OauthAuthentication,
+    response: OauthAuthenticationPublicResponse,
     name: 'oauth_authentications.create',
 });
 
@@ -118,7 +118,7 @@ const QUERY = /* @__PURE__ */ operation({
         organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
     }),
     body: null,
-    response: /* @__PURE__ */ array(OauthAuthentication),
+    response: /* @__PURE__ */ array(OauthAuthenticationPublicResponse),
     name: 'oauth_authentications.query',
 });
 
@@ -152,7 +152,7 @@ const SHOW = /* @__PURE__ */ operation({
         ['id'],
     ),
     body: null,
-    response: OauthAuthentication,
+    response: OauthAuthenticationPublicResponse,
     name: 'oauth_authentications.show',
 });
 
@@ -186,6 +186,6 @@ const UPDATE = /* @__PURE__ */ operation({
         ['id'],
     ),
     body: OauthAuthentication,
-    response: OauthAuthentication,
+    response: OauthAuthenticationPublicResponse,
     name: 'oauth_authentications.update',
 });
