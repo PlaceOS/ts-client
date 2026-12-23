@@ -159,6 +159,8 @@ const ControlSystemSchema = /* @__PURE__ */ object(
         sign_width: /* @__PURE__ */ nullable(/* @__PURE__ */ integer('Int32')),
         playlists: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
         signage: /* @__PURE__ */ nullable(/* @__PURE__ */ boolean()),
+        sign_sync_zone_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
+        sign_sync_index: /* @__PURE__ */ nullable(/* @__PURE__ */ integer('Int32')),
         /** Unix time in seconds. */
         signage_last_seen: /* @__PURE__ */ nullable(/* @__PURE__ */ integer()),
         playlist_item_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
@@ -791,6 +793,7 @@ const ZoneSchema = /* @__PURE__ */ object(
         triggers: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
         images: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
         playlists: /* @__PURE__ */ nullable(/* @__PURE__ */ array(/* @__PURE__ */ string())),
+        sign_layout: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         organisation_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         place_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
         parent_id: /* @__PURE__ */ nullable(/* @__PURE__ */ string()),
